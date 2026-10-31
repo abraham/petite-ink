@@ -11,6 +11,26 @@ function cell(tag: 'td' | 'th', text: string): HTMLTableCellElement {
   return el;
 }
 
+let definitionCount = 0;
+
+/** Adds a visible definition; the header's name stays the short label so screen readers don't repeat it per cell. */
+function define(header: HTMLTableCellElement, label: string, definition: string | undefined): void {
+  if (!definition) return;
+  const small = document.createElement('small');
+  small.id = `matrix-definition-${++definitionCount}`;
+  small.append(
+    ...definition.split('`').map((part, i) => {
+      if (i % 2 === 0) return part;
+      const code = document.createElement('code');
+      code.textContent = part;
+      return code;
+    }),
+  );
+  header.append(small);
+  header.ariaLabel = label;
+  header.setAttribute('aria-describedby', small.id);
+}
+
 function columnHeader(fw: FrameworkDefinition): HTMLTableCellElement {
   const th = document.createElement('th');
   th.scope = 'col';
@@ -40,6 +60,7 @@ function buildTable(frameworks: readonly FrameworkDefinition[]): HTMLTableElemen
     const groupHeader = cell('th', group.label);
     groupHeader.scope = 'colgroup';
     groupHeader.colSpan = frameworks.length + 1;
+    define(groupHeader, group.label, group.definition);
     const groupRow = document.createElement('tr');
     groupRow.append(groupHeader);
     tbody.append(groupRow);
@@ -47,6 +68,7 @@ function buildTable(frameworks: readonly FrameworkDefinition[]): HTMLTableElemen
     for (const row of group.rows) {
       const rowHeader = cell('th', row.label);
       rowHeader.scope = 'row';
+      define(rowHeader, row.label, row.definition);
       const tr = document.createElement('tr');
       tr.append(
         rowHeader,
