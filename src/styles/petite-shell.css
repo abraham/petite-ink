@@ -1,0 +1,260 @@
+/*
+ * Petite Ink — Structural Shell Stylesheet
+ *
+ * Uses low-specificity :where([data-shell="..."]) selectors for workbench
+ * geometry so whichever CSS framework is active in the Global Host Switcher
+ * controls all typography, colors, borders, buttons, inputs, and tables.
+ */
+
+/* 1. Full-Width Workbench Escape Hatch (toggled via body[data-workbench-wide="true"]) */
+body[data-workbench-wide='true'] {
+  max-width: min(96vw, 1600px);
+  max-inline-size: min(96vw, 1600px);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  box-sizing: border-box;
+  grid-template-columns: 1fr min(96vw, 1600px) 1fr;
+}
+
+body[data-workbench-wide='true'] > header,
+body[data-workbench-wide='true'] > main,
+body[data-workbench-wide='true'] > footer {
+  max-width: min(96vw, 1600px);
+  max-inline-size: min(96vw, 1600px);
+  width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Prevent frameworks like Simple.css from hiding header/footer in print or narrow modes */
+:where([data-shell='site-header']),
+:where([data-shell='workbench-main']),
+:where([data-shell='site-footer']) {
+  display: block;
+  text-align: start;
+}
+
+/* Neutralize MVP.css's flex-wrap & centered text on structural workbench sections */
+section[data-shell] {
+  display: block;
+  text-align: start;
+}
+
+:where([data-shell='site-header']) nav {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+/* 2. Site Header & Global Host Theme Toolbar */
+:where([data-shell='header-bar']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+
+:where([data-shell='brand-group']) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+:where([data-shell='brand-title']) {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+:where([data-shell='brand-subtitle']) {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+:where([data-shell='host-controls']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+:where([data-shell='control-field']) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+:where([data-shell='control-field']) :where(select, input, button) {
+  width: auto;
+  margin: 0;
+  display: inline-block;
+}
+
+:where([data-shell='segmented-group']) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+:where([data-shell='segmented-group']) :where(button) {
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+:where([data-shell='segmented-group']) :where(button[aria-pressed='true']) {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+  outline-offset: -1px;
+}
+
+/* 3. Comparison Tray & Presets Bar */
+:where([data-shell='panel']) {
+  margin-block: 1.5rem;
+}
+
+:where([data-shell='panel-header']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+:where([data-shell='panel-header']) :where(h2, h3, p) {
+  margin: 0;
+}
+
+:where([data-shell='preset-bar']),
+:where([data-shell='active-chips']),
+:where([data-shell='filter-bar']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+:where([data-shell='chip']) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+}
+
+:where([data-shell='chip']) :where(button) {
+  margin: 0;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+:where([data-shell='badge']) {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Metrics Bar Chart & Responsive Comparison Tables */
+:where([data-shell='size-chart']) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+:where([data-shell='size-row']) {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr minmax(72px, auto);
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+:where([data-shell='size-bar-track']) {
+  width: 100%;
+  height: 0.85rem;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  overflow: hidden;
+}
+
+:where([data-shell='size-bar-fill']) {
+  height: 100%;
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 65%, transparent);
+  transition: width 0.2s ease;
+}
+
+:where([data-shell='table-scroll']) {
+  width: 100%;
+  overflow-x: auto;
+  margin-block: 1rem;
+}
+
+:where([data-shell='table-scroll']) :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* 5. Side-by-Side Isolated Component Specimen Grid */
+:where([data-shell='specimen-card']) {
+  margin-block: 1.75rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.5rem;
+}
+
+:where([data-shell='specimen-grid']) {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--petite-col-count, 4),
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: 1rem;
+  overflow-x: auto;
+  align-items: start;
+  margin-block-start: 0.75rem;
+}
+
+:where([data-shell='specimen-cell']) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+:where([data-shell='cell-toolbar']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 0.78rem;
+}
+
+:where([data-shell='sandbox-viewport']) {
+  padding: 0.75rem;
+  min-width: 0;
+  overflow-x: auto;
+}
