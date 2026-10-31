@@ -1,3 +1,4 @@
+import { mountFrameworkTray } from './components/FrameworkTray.ts';
 import { mountHostThemeSwitcher } from './components/HostThemeSwitcher.ts';
 import {
   createComparisonStore,
@@ -25,4 +26,9 @@ if (switcherMount) {
       store.set({ host: switcher.getState().hostId });
     }
   });
+}
+
+const trayMount = document.querySelector<HTMLElement>('#framework-tray');
+if (trayMount) {
+  mountFrameworkTray(trayMount, store);
 }

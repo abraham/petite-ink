@@ -64,5 +64,7 @@ export interface ComparisonPreset {
   readonly id: string;
   readonly label: string;
   readonly description: string;
-  readonly frameworkIds: readonly string[];
+  readonly frameworkIds?: readonly string[];
+  /** Selects every packaged framework under this measured gzip size instead of a fixed list. */
+  readonly maxGzipBytes?: number;
 }

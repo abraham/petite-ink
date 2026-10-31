@@ -25,8 +25,8 @@ export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
   {
     id: 'featherweights',
     label: 'Featherweights (< 4 KB Gzip)',
-    description: 'Ultra-compact stylesheets with the smallest transfer footprints.',
-    frameworkIds: ['modern-normalize', 'newcss', 'sakura', 'milligram', 'water', 'chota'],
+    description: 'Every packaged stylesheet under 4 KB gzip, smallest first.',
+    maxGzipBytes: 4096,
   },
   {
     id: 'paradigm-contrast',
