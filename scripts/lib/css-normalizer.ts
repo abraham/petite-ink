@@ -1,4 +1,5 @@
 import postcss, { type AtRule, type Root, type Rule } from 'postcss';
+import { propagateBodyBackground } from './normalizer/canvas-background.ts';
 import { flattenRootNestedRules } from './normalizer/nesting-flattener.ts';
 import {
   isHostOnlyRule,
@@ -107,13 +108,13 @@ export function normalizeCssForSandbox(
   }
 
   // 4. Append base host rules (unlayered so they override @layer theme)
+  propagateBodyBackground(root);
   const footerRules = postcss.parse(`
 :host {
   display: block;
   ${SANDBOX_REM_DECLARATION}
 }
 :host > .sandbox-body {
-  margin: 0;
   max-width: 100%;
   box-sizing: border-box;
 }

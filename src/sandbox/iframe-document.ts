@@ -2,6 +2,7 @@ import { frameworkStylesheetHref } from '../data/framework-assets.ts';
 import type { FrameworkDefinition } from '../data/frameworks.ts';
 import { canForceScheme } from '../host/color-scheme.ts';
 import type { ForcedScheme } from '../host/host-adapter.ts';
+import { SANDBOX_GUTTER } from './stylesheets.ts';
 
 function escapeAttribute(value: string): string {
   return value
@@ -41,6 +42,8 @@ export function buildSandboxSrcdoc(
     '<head>',
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    // Layered, so any root padding the framework sets still wins.
+    `<style>@layer petite-frame { html { padding: ${SANDBOX_GUTTER}; } }</style>`,
     `<link rel="stylesheet" href="${escapeAttribute(href)}">`,
     '</head>',
     `<body>${bodyHtml}</body>`,

@@ -93,6 +93,18 @@ describe('normalizeCssForSandbox', () => {
     expect(css).toContain('@keyframes spin { from { opacity: 0 } to { opacity: 1 } }');
   });
 
+  it('copies body backgrounds onto the host in the low canvas layer, keeping media context', () => {
+    const css = compact(
+      normalizeCssForSandbox(
+        'body, p { background: var(--bg) !important; color: red; } @media (prefers-color-scheme: dark) { body { background-color: #000; } } main { background: blue; }',
+      ).sandboxCss,
+    );
+    expect(css).toContain(
+      '@layer petite-canvas { :host { background: var(--bg); } @media (prefers-color-scheme: dark) { :host(:not([data-sandbox-theme="light"])) { background-color: #000; } } :host([data-sandbox-theme="dark"]) { background-color: #000; } }',
+    );
+    expect(css.slice(css.indexOf('@layer petite-canvas'))).not.toContain('blue');
+  });
+
   describe('rem units', () => {
     const rewrite = (css: string): string => compact(normalizeCssForSandbox(css).sandboxCss);
 

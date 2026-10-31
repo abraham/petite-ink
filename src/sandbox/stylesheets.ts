@@ -5,8 +5,21 @@ import { frameworkStylesheetHref } from '../data/framework-assets.ts';
 // Layered first so it loses to every framework rule, including frameworks' own @layer rules.
 // The explicit `font-size: medium` matters in WebKit: `all: initial` keeps the host page's
 // "size came from a keyword" flag, which decides whether generic monospace shrinks to 13px.
-const ISOLATION_CSS =
-  '@layer petite-isolation { :host { all: initial; font-size: medium; display: block; background-color: Canvas; color: CanvasText; } }';
+// petite-canvas holds body backgrounds copied to the host by the build (canvas propagation).
+const ISOLATION_CSS = `@layer petite-isolation, petite-canvas;
+@layer petite-isolation {
+  :host { all: initial; font-size: medium; display: block; background-color: Canvas; color: CanvasText; }
+}`;
+
+/** Inset painted with the framework's canvas so frameworks that zero body margins don't touch the cell edge. */
+export const SANDBOX_GUTTER = '12px';
+
+// Stands in for the root element and the UA's 8px body margin.
+const FRAMEWORK_HOST_CSS = `${ISOLATION_CSS}
+@layer petite-isolation {
+  :host { padding: ${SANDBOX_GUTTER}; }
+  .sandbox-body { margin: 8px; }
+}`;
 
 let isolationSheet: CSSStyleSheet | null = null;
 const frameworkSheets = new Map<string, Promise<CSSStyleSheet>>();
@@ -14,7 +27,7 @@ const frameworkSheets = new Map<string, Promise<CSSStyleSheet>>();
 function getIsolationSheet(): CSSStyleSheet {
   if (!isolationSheet) {
     isolationSheet = new CSSStyleSheet();
-    isolationSheet.replaceSync(ISOLATION_CSS);
+    isolationSheet.replaceSync(FRAMEWORK_HOST_CSS);
   }
   return isolationSheet;
 }
@@ -41,7 +54,9 @@ export async function loadSandboxSheets(frameworkId: string): Promise<CSSStyleSh
 
 // Layout containment makes this element the containing block for position: fixed (e.g. modal
 // overlays), so they cover only the sandbox; min-height lets a specimen reserve room for them.
+// The framework host is a flow root, like <html>, so body margins stay inside its background.
 export const OUTER_HOST_CSS = `${ISOLATION_CSS}
 :host { contain: layout; }
 div, iframe { display: block; min-height: inherit; }
+div { display: flow-root; }
 iframe { width: 100%; border: 0; }`;
