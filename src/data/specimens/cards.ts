@@ -1,0 +1,81 @@
+import type { SpecimenDefinition } from './types.ts';
+
+export const cardsSpecimen: SpecimenDefinition = {
+  id: 'cards',
+  title: 'Cards & Containers',
+  category: 'Cards',
+  description:
+    'Surface containers using semantic <article> (with <header> and <footer>) and <aside> callout blocks.',
+  semanticHtml: `<section>
+  <article>
+    <header>
+      <strong>Semantic Article Card</strong>
+    </header>
+    <p>Classless and semantic frameworks style <code>&lt;article&gt;</code> or <code>&lt;section&gt; &gt; &lt;aside&gt;</code> as elevated surface containers with balanced padding.</p>
+    <footer>
+      <small>Updated 2 hours ago</small>
+    </footer>
+  </article>
+  <aside>
+    <strong>Side Note:</strong> Bare <code>&lt;aside&gt;</code> elements act as callouts or secondary sidebars.
+  </aside>
+</section>`,
+  idiomaticOverrides: {
+    oat: {
+      note: 'Uses Oat .card container and [role="alert"] callout.',
+      requiredClasses: ['card'],
+      requiredAttributes: ['role=alert', 'data-variant=warning'],
+      html: `<div>
+  <article class="card">
+    <header>
+      <strong>Oat .card Surface</strong>
+    </header>
+    <p>Styled with Oat's <code>.card</code> component class and semantic header/footer slots.</p>
+    <footer>
+      <small>Updated 2 hours ago</small>
+    </footer>
+  </article>
+  <div role="alert" data-variant="warning">
+    <strong>Alert:</strong> Attribute-driven callout via <code>role="alert"</code>.
+  </div>
+</div>`,
+    },
+    missing: {
+      note: 'Uses Missing.css .box with .titlebar and .info/.ok callouts.',
+      requiredClasses: ['box', 'titlebar', 'info'],
+      html: `<div>
+  <article class="box">
+    <header class="titlebar">Missing.css .box Container</header>
+    <p>Composable <code>.box</code> surface with a semantic <code>.titlebar</code> header.</p>
+  </article>
+  <aside class="box info">
+    <strong>Info Box:</strong> Contextual callout using <code>.box.info</code>.
+  </aside>
+</div>`,
+    },
+    chota: {
+      note: 'Uses Chota .card container and .tag badge.',
+      requiredClasses: ['card', 'tag'],
+      html: `<div class="card">
+  <header>
+    <h4>Chota .card <span class="tag">v0.9</span></h4>
+  </header>
+  <p>Lightweight card container using Chota's <code>.card</code> class.</p>
+  <footer>
+    <small>Updated 2 hours ago</small>
+  </footer>
+</div>`,
+    },
+    simple: {
+      note: 'Uses Simple.css .notice callout alongside <article>.',
+      requiredClasses: ['notice'],
+      html: `<div>
+  <article>
+    <h3>Semantic Article</h3>
+    <p>Simple.css borders and pads every <code>&lt;article&gt;</code> and <code>&lt;aside&gt;</code> out of the box.</p>
+  </article>
+  <p class="notice"><strong>Notice:</strong> Styled with Simple.css's <code>.notice</code> helper class.</p>
+</div>`,
+    },
+  },
+};

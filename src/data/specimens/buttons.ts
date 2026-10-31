@@ -1,0 +1,124 @@
+import type { SpecimenDefinition } from './types.ts';
+
+export const buttonsSpecimen: SpecimenDefinition = {
+  id: 'buttons',
+  title: 'Buttons & Actions',
+  category: 'Buttons',
+  description:
+    'Primary, secondary, outline, danger, disabled, and loading action states across <button>, <input type="submit">, and <a role="button">.',
+  semanticHtml: `<div>
+  <p>
+    <button type="button">Primary Button</button>
+    <input type="submit" value="Submit Input" />
+    <input type="reset" value="Reset Input" />
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <a href="#action" role="button">Anchor Role Button</a>
+    <button type="button" aria-busy="true">Loading</button>
+  </p>
+</div>`,
+  idiomaticOverrides: {
+    pico: {
+      note: 'Uses Pico .secondary, .contrast, .outline classes and [aria-busy="true"].',
+      requiredClasses: ['secondary', 'contrast', 'outline'],
+      requiredAttributes: ['role=button', 'aria-busy=true'],
+      html: `<div>
+  <p>
+    <button type="button">Primary</button>
+    <button type="button" class="secondary">Secondary</button>
+    <button type="button" class="contrast">Contrast</button>
+    <button type="button" class="outline">Outline</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <a href="#action" role="button" class="secondary outline">Anchor Button</a>
+    <button type="button" aria-busy="true">Processing</button>
+  </p>
+</div>`,
+    },
+    oat: {
+      note: 'Uses Oat data-variant="secondary|danger" and .outline / .ghost / .small modifiers.',
+      requiredClasses: ['outline', 'ghost', 'small'],
+      requiredAttributes: ['data-variant=secondary', 'data-variant=danger', 'aria-busy=true'],
+      html: `<div>
+  <p>
+    <button type="button">Primary</button>
+    <button type="button" data-variant="secondary">Secondary</button>
+    <button type="button" data-variant="danger">Danger</button>
+    <button type="button" class="outline">Outline</button>
+    <button type="button" class="ghost small">Ghost Small</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <button type="button" aria-busy="true">Loading</button>
+  </p>
+</div>`,
+    },
+    missing: {
+      note: 'Uses Missing.css .<button> and semantic color tokens (.ok, .warn, .bad, .info).',
+      requiredClasses: ['<button>', 'ok', 'warn', 'bad', 'info'],
+      html: `<div>
+  <p>
+    <button type="button" class="info">Primary Info</button>
+    <button type="button" class="ok">Success</button>
+    <button type="button" class="warn">Warning</button>
+    <button type="button" class="bad">Danger</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <a href="#action" class="<button>">Anchor .&lt;button&gt;</a>
+  </p>
+</div>`,
+    },
+    chota: {
+      note: 'Uses Chota .button with .primary, .secondary, .dark, .error, .success, and .outline.',
+      requiredClasses: ['button', 'primary', 'secondary', 'error', 'outline', 'clear'],
+      html: `<div>
+  <p>
+    <button type="button" class="button primary">Primary</button>
+    <button type="button" class="button secondary">Secondary</button>
+    <button type="button" class="button error">Error</button>
+    <button type="button" class="button outline">Outline</button>
+    <button type="button" class="button clear">Clear</button>
+    <button type="button" class="button" disabled>Disabled</button>
+  </p>
+</div>`,
+    },
+    milligram: {
+      note: 'Uses Milligram .button, .button-outline, and .button-clear classes.',
+      requiredClasses: ['button', 'button-outline', 'button-clear'],
+      html: `<div>
+  <p>
+    <button type="button" class="button">Default</button>
+    <button type="button" class="button button-outline">Outline</button>
+    <button type="button" class="button button-clear">Clear</button>
+    <button type="button" class="button" disabled>Disabled</button>
+  </p>
+</div>`,
+    },
+    pure: {
+      note: 'Uses Pure.css .pure-button, .pure-button-primary, and .pure-button-disabled.',
+      requiredClasses: ['pure-button', 'pure-button-primary', 'pure-button-disabled'],
+      html: `<div>
+  <p>
+    <button type="button" class="pure-button pure-button-primary">Primary</button>
+    <button type="button" class="pure-button">Default</button>
+    <button type="button" class="pure-button pure-button-disabled" disabled>Disabled</button>
+  </p>
+</div>`,
+    },
+    simple: {
+      note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
+      requiredClasses: ['button'],
+      html: `<div>
+  <p>
+    <button type="button">Primary Button</button>
+    <input type="submit" value="Submit Input" />
+    <button type="button" disabled>Disabled</button>
+    <a href="#action" class="button">Anchor .button</a>
+  </p>
+</div>`,
+    },
+  },
+};

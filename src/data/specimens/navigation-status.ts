@@ -1,0 +1,98 @@
+import type { SpecimenDefinition } from './types.ts';
+
+export const navigationStatusSpecimen: SpecimenDefinition = {
+  id: 'navigation-status',
+  title: 'Navigation & Status',
+  category: 'Navigation',
+  description:
+    'Semantic <nav> bars, determinate and indeterminate <progress> bars, and <meter> gauges.',
+  semanticHtml: `<div>
+  <nav aria-label="Specimen navigation">
+    <ul>
+      <li><strong>Petite Ink</strong></li>
+    </ul>
+    <ul>
+      <li><a href="#overview" aria-current="page">Overview</a></li>
+      <li><a href="#matrix">Matrix</a></li>
+      <li><a href="#specimens">Specimens</a></li>
+    </ul>
+  </nav>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+  <p>
+    <label>Compression Ratio <meter min="0" max="100" low="30" high="80" optimum="90" value="84">84%</meter></label>
+  </p>
+</div>`,
+  idiomaticOverrides: {
+    oat: {
+      note: 'Adds Oat .badge variants alongside <nav> and <progress>.',
+      requiredClasses: ['badge'],
+      requiredAttributes: ['data-variant=success', 'data-variant=warning'],
+      html: `<div>
+  <p>
+    <span class="badge">Default Badge</span>
+    <span class="badge" data-variant="success">Verified</span>
+    <span class="badge" data-variant="warning">Pending</span>
+  </p>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
+    missing: {
+      note: 'Uses Missing.css .navbar and .chip status badges.',
+      requiredClasses: ['navbar', 'chip', 'ok', 'warn'],
+      html: `<div>
+  <nav class="navbar" aria-label="Specimen navigation">
+    <strong>Petite Ink</strong>
+    <a href="#overview" aria-current="page">Overview</a>
+    <a href="#specimens">Specimens</a>
+    <span class="chip ok">Stable</span>
+    <span class="chip warn">3.1 KB</span>
+  </nav>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
+    chota: {
+      note: 'Uses Chota .nav, .nav-left, .nav-right, and .tag classes.',
+      requiredClasses: ['nav', 'nav-left', 'nav-right', 'brand', 'tag'],
+      html: `<div>
+  <nav class="nav">
+    <div class="nav-left">
+      <a class="brand" href="#overview">Petite Ink</a>
+    </div>
+    <div class="nav-right">
+      <a href="#matrix">Matrix</a>
+      <span class="tag">3.2 KB</span>
+    </div>
+  </nav>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
+    pure: {
+      note: 'Uses Pure.css .pure-menu and .pure-menu-horizontal navigation.',
+      requiredClasses: [
+        'pure-menu',
+        'pure-menu-horizontal',
+        'pure-menu-heading',
+        'pure-menu-list',
+        'pure-menu-item',
+        'pure-menu-link',
+      ],
+      html: `<div>
+  <div class="pure-menu pure-menu-horizontal">
+    <a href="#overview" class="pure-menu-heading pure-menu-link">Petite Ink</a>
+    <ul class="pure-menu-list">
+      <li class="pure-menu-item"><a href="#matrix" class="pure-menu-link">Matrix</a></li>
+      <li class="pure-menu-item"><a href="#specimens" class="pure-menu-link">Specimens</a></li>
+    </ul>
+  </div>
+</div>`,
+    },
+  },
+};
