@@ -109,16 +109,23 @@ section[data-shell] {
   gap: 0.25rem;
 }
 
+/* Ties framework `[role=group] { width: 100% }` and wins by source order. */
+[data-shell='segmented-group'] {
+  width: auto;
+  margin-block-end: 0;
+}
+
 :where([data-shell='segmented-group']) :where(button) {
   margin: 0;
   padding: 0.3rem 0.65rem;
   font-size: 0.8125rem;
 }
 
-:where([data-shell='segmented-group']) :where(button[aria-pressed='true']) {
+/* Grouped framework buttons otherwise look identical, hiding the pressed state. */
+[data-shell='segmented-group'] > button[aria-pressed='true'] {
   font-weight: 700;
   outline: 2px solid currentColor;
-  outline-offset: -1px;
+  outline-offset: -4px;
 }
 
 :where([data-shell='host-status']) {
@@ -236,6 +243,8 @@ li[data-shell='picker-item'] {
   flex-direction: column;
   gap: 0.5rem;
   margin-block: 1rem;
+  padding: 0;
+  list-style: none;
 }
 
 :where([data-shell='size-row']) {
@@ -247,6 +256,7 @@ li[data-shell='picker-item'] {
 }
 
 :where([data-shell='size-bar-track']) {
+  display: block;
   width: 100%;
   height: 0.85rem;
   border-radius: 0.25rem;
@@ -255,10 +265,16 @@ li[data-shell='picker-item'] {
 }
 
 :where([data-shell='size-bar-fill']) {
+  display: block;
   height: 100%;
   border-radius: 0.25rem;
   background: color-mix(in srgb, currentColor 65%, transparent);
   transition: width 0.2s ease;
+}
+
+:where([data-shell='size-value']) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 
 :where([data-shell='table-scroll']) {
@@ -270,6 +286,16 @@ li[data-shell='picker-item'] {
 :where([data-shell='table-scroll']) :where(table) {
   width: 100%;
   border-collapse: collapse;
+}
+
+:where([data-shell='table-scroll']) :where(th, td) {
+  min-width: 10rem;
+  vertical-align: top;
+}
+
+:where([data-shell='table-scroll']) :where(caption) {
+  caption-side: top;
+  text-align: start;
 }
 
 /* 5. Side-by-Side Isolated Component Specimen Grid */

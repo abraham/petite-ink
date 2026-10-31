@@ -1,6 +1,11 @@
-import type { FrameworkMetricsEntry } from '../../scripts/lib/metrics-analyzer.ts';
+import type {
+  ByteMetrics,
+  FrameworkMetricsEntry,
+} from '../../scripts/lib/metrics-analyzer.ts';
 import { FRAMEWORKS, type ComparisonPreset } from './frameworks.ts';
 import generated from './generated-metrics.json' with { type: 'json' };
+
+export type { ByteMetrics, FrameworkMetricsEntry };
 
 // JSON imports infer tuples as number[]; build-frameworks.ts writes this file from FrameworkMetricsEntry.
 const metricsById = generated.frameworks as unknown as Readonly<

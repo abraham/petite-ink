@@ -1,5 +1,7 @@
+import { mountFeatureMatrix } from './components/FeatureMatrix.ts';
 import { mountFrameworkTray } from './components/FrameworkTray.ts';
 import { mountHostThemeSwitcher } from './components/HostThemeSwitcher.ts';
+import { mountSizeChart } from './components/SizeChart.ts';
 import {
   createComparisonStore,
   syncComparisonStoreWithLocation,
@@ -31,4 +33,14 @@ if (switcherMount) {
 const trayMount = document.querySelector<HTMLElement>('#framework-tray');
 if (trayMount) {
   mountFrameworkTray(trayMount, store);
+}
+
+const sizeChartMount = document.querySelector<HTMLElement>('#size-chart');
+if (sizeChartMount) {
+  mountSizeChart(sizeChartMount, store);
+}
+
+const matrixMount = document.querySelector<HTMLElement>('#feature-matrix');
+if (matrixMount) {
+  mountFeatureMatrix(matrixMount, store);
 }

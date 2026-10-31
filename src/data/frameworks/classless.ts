@@ -86,7 +86,7 @@ export const CLASSLESS_FRAMEWORKS: readonly FrameworkDefinition[] = [
     stylesheetPath: 'new.css',
     homepageUrl: 'https://newcss.net/',
     repoUrl: 'https://github.com/xz/new.css',
-    summary: 'Featherweight classless CSS framework (~4.5 KB) with clean document defaults and --nc-* tokens.',
+    summary: 'Featherweight classless CSS framework with clean document defaults and --nc-* tokens.',
     paradigm: 'classless',
     paradigmLabel: 'Pure Classless',
     selectorStrategy: 'Bare HTML tags (+ optional .button)',
