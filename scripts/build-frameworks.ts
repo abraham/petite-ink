@@ -85,16 +85,17 @@ export async function buildFrameworks(
       ...metrics,
     };
 
-    const rawOutPath = resolve(outputDir, `${fw.id}.raw.css`);
-    const sandboxOutPath = resolve(outputDir, `${fw.id}.sandbox.css`);
-
-    await writeOrVerifyFile(rawOutPath, rawCss, check, driftedFiles);
-    await writeOrVerifyFile(sandboxOutPath, sandboxCss, check, driftedFiles);
+    // Stylesheets are gitignored build output, so --check has nothing committed to compare them to.
+    if (!check) {
+      await writeFile(resolve(outputDir, `${fw.id}.raw.css`), rawCss, 'utf8');
+      await writeFile(resolve(outputDir, `${fw.id}.sandbox.css`), sandboxCss, 'utf8');
+    }
   }
 
-  const hoistedOutPath = resolve(outputDir, 'hoisted.css');
-  const hoistedContent = `${[SANDBOX_DOCUMENT_CSS, ...allHoistedAtRules].join('\n\n')}\n`;
-  await writeOrVerifyFile(hoistedOutPath, hoistedContent, check, driftedFiles);
+  if (!check) {
+    const hoistedContent = `${[SANDBOX_DOCUMENT_CSS, ...allHoistedAtRules].join('\n\n')}\n`;
+    await writeFile(resolve(outputDir, 'hoisted.css'), hoistedContent, 'utf8');
+  }
 
   const generatedPayload: GeneratedMetricsFile = {
     frameworks: frameworksMetrics,
@@ -105,7 +106,7 @@ export async function buildFrameworks(
 
   if (check && driftedFiles.length > 0) {
     throw new Error(
-      `Framework artifacts or metrics are out of date:\n  - ${driftedFiles.join('\n  - ')}\nRun \`node scripts/build-frameworks.ts\` to regenerate.`,
+      `Generated metrics are out of date:\n  - ${driftedFiles.join('\n  - ')}\nRun \`node scripts/build-frameworks.ts\` to regenerate.`,
     );
   }
 

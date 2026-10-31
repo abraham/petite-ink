@@ -6,3 +6,4 @@ public/frameworks/
 coverage/
 test-results/
 playwright-report/
+.firebase/
