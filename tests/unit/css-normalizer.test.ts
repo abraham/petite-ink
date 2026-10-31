@@ -47,9 +47,15 @@ describe('normalizeSelectorList', () => {
 describe('normalizeCssForSandbox', () => {
   it('returns host defaults for an empty stylesheet', () => {
     const { sandboxCss, hoistedAtRules } = normalizeCssForSandbox('');
-    expect(sandboxCss).toContain(':host { display: block; }');
-    expect(sandboxCss).toContain(':host([data-sandbox-theme="dark"]) { color-scheme: dark; }');
+    expect(sandboxCss).toBe(':host { display: block; }');
     expect(hoistedAtRules).toEqual([]);
+  });
+
+  it('forces the sandbox color-scheme only when the root opts into both schemes', () => {
+    const forced = ':host([data-sandbox-theme="dark"]) { color-scheme: dark; }';
+    expect(compact(normalizeCssForSandbox(':root { color-scheme: light dark; }').sandboxCss)).toContain(forced);
+    expect(compact(normalizeCssForSandbox('body { color: #333; }').sandboxCss)).not.toContain(forced);
+    expect(compact(normalizeCssForSandbox('.card { color-scheme: light dark; }').sandboxCss)).not.toContain(forced);
   });
 
   it('removes @charset and hoists @property and @font-face', () => {

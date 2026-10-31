@@ -15,6 +15,7 @@
     "validate": "node scripts/validate-frameworks.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "water.css": "^2.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.6",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.32",

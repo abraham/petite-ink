@@ -16,7 +16,7 @@ export const SANDBOX_REM_DECLARATION = '--petite-rem: 1em;';
 // A number directly followed by `rem`, not part of an identifier like `--space-2rem`.
 const REM_LENGTH = /(?<![\w.-])(-?(?:\d+\.?\d*|\.\d+))rem\b/g;
 
-function isHostOnlyRule(rule: Rule): boolean {
+export function isHostOnlyRule(rule: Rule): boolean {
   return rule.selectors.every((selector) => /^:host(\(.*\))?$/.test(selector.trim()));
 }
 

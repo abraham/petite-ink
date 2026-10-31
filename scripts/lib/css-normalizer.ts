@@ -1,6 +1,7 @@
 import postcss, { type AtRule, type Root, type Rule } from 'postcss';
 import { flattenRootNestedRules } from './normalizer/nesting-flattener.ts';
 import {
+  isHostOnlyRule,
   rewriteRemUnits,
   SANDBOX_DOCUMENT_CSS,
   SANDBOX_REM_DECLARATION,
@@ -23,11 +24,7 @@ export function normalizeCssForSandbox(
 ): NormalizeSandboxResult {
   if (!rawCss.trim()) {
     return {
-      sandboxCss: [
-        ':host { display: block; }',
-        ':host([data-sandbox-theme="light"]) { color-scheme: light; }',
-        ':host([data-sandbox-theme="dark"]) { color-scheme: dark; }',
-      ].join('\n'),
+      sandboxCss: ':host { display: block; }',
       hoistedAtRules: [],
     };
   }
@@ -59,6 +56,19 @@ export function normalizeCssForSandbox(
     rule.selector = normalizeSelectorList(rule.selector);
   });
   rewriteRemUnits(root);
+
+  // A root `color-scheme: light dark` follows the OS preference, which the sandbox theme stands in for.
+  let followsPreferredScheme = false;
+  root.walkDecls('color-scheme', (decl) => {
+    if (
+      decl.parent?.type === 'rule' &&
+      isHostOnlyRule(decl.parent as Rule) &&
+      /\blight\b/.test(decl.value) &&
+      /\bdark\b/.test(decl.value)
+    ) {
+      followsPreferredScheme = true;
+    }
+  });
 
   // 3. Transform @media (prefers-color-scheme: dark) so per-card theme overrides work
   const darkMediaRules: AtRule[] = [];
@@ -96,7 +106,7 @@ export function normalizeCssForSandbox(
     }
   }
 
-  // 4. Append base host display & color-scheme rules (unlayered so they override @layer theme)
+  // 4. Append base host rules (unlayered so they override @layer theme)
   const footerRules = postcss.parse(`
 :host {
   display: block;
@@ -107,14 +117,20 @@ export function normalizeCssForSandbox(
   max-width: 100%;
   box-sizing: border-box;
 }
+`);
+  root.append(footerRules.nodes);
+  if (followsPreferredScheme) {
+    root.append(
+      postcss.parse(`
 :host([data-sandbox-theme="light"]) {
   color-scheme: light;
 }
 :host([data-sandbox-theme="dark"]) {
   color-scheme: dark;
 }
-`);
-  root.append(footerRules.nodes);
+`).nodes,
+    );
+  }
 
   return {
     sandboxCss: root.toString(),

@@ -3,8 +3,10 @@ import { frameworkStylesheetHref } from '../data/framework-assets.ts';
 // Stops the host page's inherited font, color, and color-scheme from leaking into the sandbox,
 // and paints a canvas so unstyled baselines stay legible in dark mode.
 // Layered first so it loses to every framework rule, including frameworks' own @layer rules.
+// The explicit `font-size: medium` matters in WebKit: `all: initial` keeps the host page's
+// "size came from a keyword" flag, which decides whether generic monospace shrinks to 13px.
 const ISOLATION_CSS =
-  '@layer petite-isolation { :host { all: initial; display: block; background-color: Canvas; color: CanvasText; } }';
+  '@layer petite-isolation { :host { all: initial; font-size: medium; display: block; background-color: Canvas; color: CanvasText; } }';
 
 let isolationSheet: CSSStyleSheet | null = null;
 const frameworkSheets = new Map<string, Promise<CSSStyleSheet>>();
