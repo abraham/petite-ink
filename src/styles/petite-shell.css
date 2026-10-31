@@ -289,7 +289,7 @@ li[data-shell='picker-item'] {
 }
 
 :where([data-shell='table-scroll']) :where(th, td) {
-  min-width: 10rem;
+  min-width: 15rem;
   vertical-align: top;
 }
 
@@ -322,7 +322,7 @@ li[data-shell='picker-item'] {
   display: grid;
   grid-template-columns: repeat(
     var(--petite-col-count, 4),
-    minmax(min(100%, 280px), 1fr)
+    minmax(min(100%, 420px), 1fr)
   );
   gap: 1rem;
   overflow-x: auto;
