@@ -116,6 +116,17 @@ section[data-shell] {
   outline-offset: -1px;
 }
 
+:where([data-shell='host-status']) {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.85;
+}
+
+:where([data-shell='host-status']:empty) {
+  display: none;
+}
+
 /* 3. Comparison Tray & Presets Bar */
 :where([data-shell='panel']) {
   margin-block: 1.5rem;
