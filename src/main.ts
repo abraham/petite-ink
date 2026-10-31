@@ -12,6 +12,14 @@ import { parseComparisonState } from './state/url-state.ts';
 const store = createComparisonStore(parseComparisonState(location.search));
 syncComparisonStoreWithLocation(store);
 
+// Subscribed after the URL sync, so location.search is already current.
+const pageLinks = document.querySelectorAll<HTMLAnchorElement>('[data-shell="page-nav"] a');
+const updatePageLinks = (): void => {
+  for (const link of pageLinks) link.search = location.search;
+};
+store.subscribe(updatePageLinks);
+updatePageLinks();
+
 const switcherMount = document.querySelector<HTMLElement>('#host-switcher-mount');
 if (switcherMount) {
   const { host, theme } = store.get();

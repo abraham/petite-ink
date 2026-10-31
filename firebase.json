@@ -13,7 +13,7 @@
         "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
       },
       {
-        "source": "/",
+        "regex": "^/(components)?$",
         "headers": [{ "key": "Cache-Control", "value": "public, no-cache" }]
       }
     ]

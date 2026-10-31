@@ -43,7 +43,7 @@ test.describe('framework contracts in Shadow DOM sandboxes', () => {
   for (const fw of FRAMEWORKS) {
     test(`${fw.name} renders, stays legible, and handles dark mode`, async ({ page }) => {
       const compare = fw.id === BASELINE_ID ? BASELINE_ID : `${BASELINE_ID},${fw.id}`;
-      await page.goto(`/?compare=${compare}`);
+      await page.goto(`/components?compare=${compare}`);
       await waitForSandboxes(page);
 
       if (fw.id !== BASELINE_ID) {

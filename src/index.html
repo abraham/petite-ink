@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Petite Ink — Micro, Minimalist &amp; Semantic CSS Framework Comparator</title>
+    <title>Features — Petite Ink</title>
     <link id="host-hoisted-css" rel="stylesheet" href="/frameworks/hoisted.css" />
     <link
       id="host-framework-css"
@@ -17,21 +17,27 @@
     <header data-shell="site-header">
       <div data-shell="header-bar">
         <div data-shell="brand-group">
-          <h1 data-shell="brand-title">Petite Ink</h1>
+          <p data-shell="brand-title"><a href="/">Petite Ink</a></p>
           <p data-shell="brand-subtitle">
             Micro, minimalist, classless &amp; semantic CSS framework comparator
           </p>
         </div>
+        <nav aria-label="Pages" data-shell="page-nav">
+          <ul>
+            <li><a href="/" aria-current="page">Features</a></li>
+            <li><a href="/components">Components</a></li>
+          </ul>
+        </nav>
         <div id="host-switcher-mount" data-shell="host-controls"></div>
       </div>
     </header>
     <main id="app" data-shell="workbench-main">
+      <h1>Features</h1>
       <section id="framework-tray" data-shell="panel">
-        <p>Select frameworks to compare approaches, transfer sizes, AST features, and isolated components.</p>
+        <p>Select frameworks to compare their approaches, transfer sizes, and detected features.</p>
       </section>
       <section id="size-chart" data-shell="panel"></section>
       <section id="feature-matrix" data-shell="panel"></section>
-      <section id="specimens" data-shell="panel"></section>
     </main>
     <footer data-shell="site-footer">
       <small>Petite Ink • Zero-interference semantic CSS workbench</small>

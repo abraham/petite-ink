@@ -5,7 +5,7 @@ const cells = (page: import('@playwright/test').Page) => page.locator('#specimen
 
 test.describe('comparison tray', () => {
   test('adds and removes frameworks, updating the URL and the columns', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/components');
     await waitForSandboxes(page);
     await expect(cells(page)).toHaveCount(4);
 
@@ -21,12 +21,33 @@ test.describe('comparison tray', () => {
   });
 
   test('applies a preset', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/components');
     const preset = page.getByRole('button', { name: 'Pure Classless Showdown' });
     await preset.click();
     await expect(preset).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/compare=water,simple,sakura,mvp,newcss,holiday,pico-classless/);
     await expect(cells(page)).toHaveCount(7);
+  });
+});
+
+test.describe('pages', () => {
+  test('page links keep the comparison, host, and theme', async ({ page }) => {
+    await page.goto('/?compare=water,pico&host=sakura');
+    await expectHostLoaded(page, 'sakura');
+    await expect(page.locator('#feature-matrix table')).toBeVisible();
+    await expect(page.locator('petite-sandbox')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Remove Water.css' }).click();
+
+    const nav = page.getByRole('navigation', { name: 'Pages' });
+    await nav.getByRole('link', { name: 'Components' }).click();
+    await expect(page).toHaveURL(/\/components\?compare=pico&host=sakura$/);
+    await expect(nav.getByRole('link', { name: 'Components' })).toHaveAttribute('aria-current', 'page');
+    await waitForSandboxes(page);
+    await expect(cells(page)).toHaveCount(1);
+    await expect(page.locator('#feature-matrix')).toHaveCount(0);
+
+    await nav.getByRole('link', { name: 'Features' }).click();
+    await expect(page).toHaveURL(/\/\?compare=pico&host=sakura$/);
   });
 });
 
@@ -56,7 +77,7 @@ test.describe('host switching', () => {
     ];
     const snapshots = [];
     for (const host of ['pico', 'sakura', 'chota']) {
-      await page.goto(`/?compare=water&host=${host}`);
+      await page.goto(`/components?compare=water&host=${host}`);
       await expectHostLoaded(page, host);
       await waitForSandboxes(page);
       snapshots.push(await sandboxStyles(page, 'typography', 'water', selectors, properties));
@@ -68,7 +89,7 @@ test.describe('host switching', () => {
 
 test.describe('specimen workbench', () => {
   test('switches between strict semantic and idiomatic markup', async ({ page }) => {
-    await page.goto('/?compare=water,pico');
+    await page.goto('/components?compare=water,pico');
     await waitForSandboxes(page);
     const picoButtons = page.locator('#specimen-buttons petite-sandbox[framework="pico"]');
     await expect(picoButtons.locator('button.secondary')).toHaveCount(0);
@@ -82,7 +103,7 @@ test.describe('specimen workbench', () => {
   });
 
   test('renders every framework in iframes sized to their content', async ({ page }) => {
-    await page.goto('/?compare=water,pico&mode=idiomatic');
+    await page.goto('/components?compare=water,pico&mode=idiomatic');
     await page.getByRole('group', { name: 'Rendering' }).getByRole('button', { name: 'iframe' }).click();
     await page.getByRole('group', { name: 'Specimen color scheme' }).getByRole('button', { name: 'Dark' }).click();
     await waitForSandboxes(page, '#specimen-typography');
@@ -110,7 +131,7 @@ test.describe('specimen workbench', () => {
   });
 
   test('keeps open dialogs inside their sandbox', async ({ page }) => {
-    await page.goto('/?compare=pico,water');
+    await page.goto('/components?compare=pico,water');
     await waitForSandboxes(page);
     for (const framework of ['pico', 'water']) {
       const sandbox = page.locator(`#specimen-dialog petite-sandbox[framework="${framework}"]`);

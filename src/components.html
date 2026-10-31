@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Components — Petite Ink</title>
+    <link id="host-hoisted-css" rel="stylesheet" href="/frameworks/hoisted.css" />
+    <link
+      id="host-framework-css"
+      rel="stylesheet"
+      href="/frameworks/pico.raw.css"
+      data-host-id="pico"
+    />
+    <link rel="stylesheet" href="./styles/petite-shell.css" />
+  </head>
+  <body data-workbench-wide="true">
+    <header data-shell="site-header">
+      <div data-shell="header-bar">
+        <div data-shell="brand-group">
+          <p data-shell="brand-title"><a href="/">Petite Ink</a></p>
+          <p data-shell="brand-subtitle">
+            Micro, minimalist, classless &amp; semantic CSS framework comparator
+          </p>
+        </div>
+        <nav aria-label="Pages" data-shell="page-nav">
+          <ul>
+            <li><a href="/">Features</a></li>
+            <li><a href="/components" aria-current="page">Components</a></li>
+          </ul>
+        </nav>
+        <div id="host-switcher-mount" data-shell="host-controls"></div>
+      </div>
+    </header>
+    <main id="app" data-shell="workbench-main">
+      <h1>Components</h1>
+      <section id="framework-tray" data-shell="panel">
+        <p>Select frameworks to render each component side by side, each isolated in its own sandbox.</p>
+      </section>
+      <section id="specimens" data-shell="panel"></section>
+    </main>
+    <footer data-shell="site-footer">
+      <small>Petite Ink • Zero-interference semantic CSS workbench</small>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
