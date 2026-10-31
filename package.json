@@ -10,6 +10,7 @@
   "scripts": {
     "prebuild": "node scripts/build-frameworks.ts",
     "dev": "node scripts/build-frameworks.ts && vite",
+    "start": "npm run dev",
     "build": "vite build",
     "preview": "vite preview",
     "validate": "node scripts/validate-frameworks.ts",
