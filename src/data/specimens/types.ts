@@ -14,6 +14,8 @@ export interface SpecimenDefinition {
   readonly description: string;
   /** Pure zero-class semantic HTML5 markup fed into every framework in Strict Semantic Mode */
   readonly semanticHtml: string;
+  /** Room for out-of-flow content, such as a fixed-position modal overlay, that adds no height. */
+  readonly sandboxMinHeight?: string;
   /** Optional per-framework idiomatic markup overrides used in Idiomatic Mode */
   readonly idiomaticOverrides: Readonly<Record<string, IdiomaticOverride>>;
 }

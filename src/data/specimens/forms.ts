@@ -5,13 +5,26 @@ export const formsSpecimen: SpecimenDefinition = {
   title: 'Forms & Controls',
   category: 'Forms',
   description:
-    'Text inputs, selects, textareas, fieldsets, checkboxes, radios, range sliders, switches, and validation states.',
+    'Text, email, password, search, file, and date inputs; selects, textareas, checkboxes, radios, switches, range sliders, and disabled, read-only, and invalid states.',
   semanticHtml: `<form onsubmit="return false">
   <fieldset>
     <legend>Account Preferences</legend>
     <p>
       <label for="spec-name">Full Name</label>
       <input id="spec-name" type="text" placeholder="Ada Lovelace" />
+    </p>
+    <p>
+      <label for="spec-email">Email (invalid)</label>
+      <input id="spec-email" type="email" value="ada@" required aria-describedby="spec-email-error" />
+      <small id="spec-email-error">Enter a complete email address.</small>
+    </p>
+    <p>
+      <label for="spec-password">Password</label>
+      <input id="spec-password" type="password" value="hunter2" autocomplete="off" />
+    </p>
+    <p>
+      <label for="spec-search">Search</label>
+      <input id="spec-search" type="search" placeholder="Search frameworks" />
     </p>
     <p>
       <label for="spec-role">Role</label>
@@ -26,6 +39,14 @@ export const formsSpecimen: SpecimenDefinition = {
       <textarea id="spec-bio" rows="2" placeholder="Optional notes..."></textarea>
     </p>
     <p>
+      <label for="spec-date">Start date</label>
+      <input id="spec-date" type="date" value="2026-01-15" />
+    </p>
+    <p>
+      <label for="spec-file">Avatar</label>
+      <input id="spec-file" type="file" />
+    </p>
+    <p>
       <label><input type="checkbox" checked /> Enable telemetry</label>
       <label><input type="checkbox" role="switch" checked /> Dark appearance</label>
     </p>
@@ -37,6 +58,15 @@ export const formsSpecimen: SpecimenDefinition = {
       <label for="spec-range">Threshold</label>
       <input id="spec-range" type="range" min="0" max="100" value="65" />
     </p>
+    <p>
+      <label for="spec-readonly">Account ID (read-only)</label>
+      <input id="spec-readonly" type="text" value="PI-2048" readonly />
+    </p>
+    <p>
+      <label for="spec-disabled">Plan (disabled)</label>
+      <input id="spec-disabled" type="text" value="Free" disabled />
+    </p>
+    <button type="submit">Save preferences</button>
   </fieldset>
 </form>`,
   idiomaticOverrides: {

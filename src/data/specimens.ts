@@ -1,5 +1,6 @@
 import { buttonsSpecimen } from './specimens/buttons.ts';
 import { cardsSpecimen } from './specimens/cards.ts';
+import { dialogSpecimen } from './specimens/dialog.ts';
 import { disclosureSpecimen } from './specimens/disclosure.ts';
 import { formsSpecimen } from './specimens/forms.ts';
 import { miniPageSpecimen } from './specimens/mini-page.ts';
@@ -17,6 +18,7 @@ export const SPECIMENS: readonly SpecimenDefinition[] = [
   tablesSpecimen,
   cardsSpecimen,
   disclosureSpecimen,
+  dialogSpecimen,
   navigationStatusSpecimen,
   miniPageSpecimen,
 ];

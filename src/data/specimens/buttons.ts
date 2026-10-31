@@ -5,7 +5,7 @@ export const buttonsSpecimen: SpecimenDefinition = {
   title: 'Buttons & Actions',
   category: 'Buttons',
   description:
-    'Primary, secondary, outline, danger, disabled, and loading action states across <button>, <input type="submit">, and <a role="button">.',
+    'Primary, secondary, outline, danger, disabled, and loading action states across <button>, <input type="submit">, <a role="button">, and button groups.',
   semanticHtml: `<div>
   <p>
     <button type="button">Primary Button</button>
@@ -17,6 +17,11 @@ export const buttonsSpecimen: SpecimenDefinition = {
     <a href="#action" role="button">Anchor Role Button</a>
     <button type="button" aria-busy="true">Loading</button>
   </p>
+  <div role="group" aria-label="Text alignment">
+    <button type="button" aria-pressed="true">Left</button>
+    <button type="button" aria-pressed="false">Center</button>
+    <button type="button" aria-pressed="false">Right</button>
+  </div>
 </div>`,
   idiomaticOverrides: {
     pico: {

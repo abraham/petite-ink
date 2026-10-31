@@ -5,7 +5,7 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
   title: 'Navigation & Status',
   category: 'Navigation',
   description:
-    'Semantic <nav> bars, determinate and indeterminate <progress> bars, and <meter> gauges.',
+    'Semantic <nav> bars with links and an action, determinate and indeterminate <progress> bars, and <meter> gauges.',
   semanticHtml: `<div>
   <nav aria-label="Specimen navigation">
     <ul>
@@ -15,10 +15,14 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
       <li><a href="#overview" aria-current="page">Overview</a></li>
       <li><a href="#matrix">Matrix</a></li>
       <li><a href="#specimens">Specimens</a></li>
+      <li><button type="button">Sign in</button></li>
     </ul>
   </nav>
   <p>
     <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+  <p>
+    <label>Waiting for CI <progress>Pending</progress></label>
   </p>
   <p>
     <label>Compression Ratio <meter min="0" max="100" low="30" high="80" optimum="90" value="84">84%</meter></label>

@@ -27,7 +27,8 @@ function variantBadge(mode: MarkupMode, override: IdiomaticOverride | undefined)
   if (mode === 'semantic') return 'Strict semantic';
   if (!override) return 'No idiomatic variant';
   const classCount = extractClassesFromHtmlSnippet(override.html).length;
-  return classCount > 0 ? `+${classCount} classes` : 'Idiomatic attributes';
+  if (classCount === 0) return 'Idiomatic attributes';
+  return `+${classCount} ${classCount === 1 ? 'class' : 'classes'}`;
 }
 
 function codeBlock(text: string): HTMLPreElement {
@@ -161,6 +162,9 @@ export function createSpecimenCard(specimen: SpecimenDefinition): SpecimenCard {
           sandbox.dataset.sandboxTheme = next.theme;
         }
         sandbox.html = mode === 'idiomatic' && override ? override.html : specimen.semanticHtml;
+        if (specimen.sandboxMinHeight) {
+          sandbox.style.minHeight = specimen.sandboxMinHeight;
+        }
         sandboxes.push(sandbox);
 
         const name = document.createElement('strong');

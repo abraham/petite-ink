@@ -129,7 +129,7 @@ if (import.meta.main) {
     process.exitCode = 1;
   } else {
     console.log(
-      `Validated ${FRAMEWORKS.length} frameworks and ${SPECIMENS.length} specimen categories with 0 issues.`,
+      `Validated ${FRAMEWORKS.length} frameworks and ${SPECIMENS.length} specimens with 0 issues.`,
     );
   }
 }

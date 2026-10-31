@@ -37,4 +37,9 @@ export async function loadSandboxSheets(frameworkId: string): Promise<CSSStyleSh
   return [getIsolationSheet(), await sheet];
 }
 
-export const OUTER_HOST_CSS = `${ISOLATION_CSS} iframe { display: block; width: 100%; border: 0; }`;
+// Layout containment makes this element the containing block for position: fixed (e.g. modal
+// overlays), so they cover only the sandbox; min-height lets a specimen reserve room for them.
+export const OUTER_HOST_CSS = `${ISOLATION_CSS}
+:host { contain: layout; }
+div, iframe { display: block; min-height: inherit; }
+iframe { width: 100%; border: 0; }`;

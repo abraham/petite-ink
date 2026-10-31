@@ -5,13 +5,17 @@ export const cardsSpecimen: SpecimenDefinition = {
   title: 'Cards & Containers',
   category: 'Cards',
   description:
-    'Surface containers using semantic <article> (with <header> and <footer>) and <aside> callout blocks.',
+    'Surface containers using semantic <article> (with <header>, nested <section>, and <footer>) and <aside> callout blocks.',
   semanticHtml: `<section>
   <article>
     <header>
       <strong>Semantic Article Card</strong>
     </header>
     <p>Classless and semantic frameworks style <code>&lt;article&gt;</code> or <code>&lt;section&gt; &gt; &lt;aside&gt;</code> as elevated surface containers with balanced padding.</p>
+    <section>
+      <h4>Nested Section</h4>
+      <p>A section inside the card tests how frameworks handle nested containers.</p>
+    </section>
     <footer>
       <small>Updated 2 hours ago</small>
     </footer>
