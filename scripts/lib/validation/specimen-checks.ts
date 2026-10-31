@@ -1,23 +1,10 @@
 import type { FrameworkDefinition } from '../../../src/data/frameworks.ts';
+import { extractClassesFromHtmlSnippet } from '../../../src/data/specimens/html-classes.ts';
 import type { SpecimenDefinition } from '../../../src/data/specimens.ts';
 import type { ExtractedSelectorCatalog } from '../feature-detector.ts';
 import type { ValidationIssue } from './types.ts';
 
-export function extractClassesFromHtmlSnippet(html: string): string[] {
-  const found = new Set<string>();
-  const classAttrRegex = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
-  let match: RegExpExecArray | null;
-  while ((match = classAttrRegex.exec(html)) !== null) {
-    const rawValue = (match[1] ?? match[2] ?? '').trim();
-    if (!rawValue) continue;
-    for (const token of rawValue.split(/\s+/)) {
-      if (token) {
-        found.add(token);
-      }
-    }
-  }
-  return [...found];
-}
+export { extractClassesFromHtmlSnippet };
 
 export function validateSpecimensAgainstCatalogs(
   specimens: readonly SpecimenDefinition[],

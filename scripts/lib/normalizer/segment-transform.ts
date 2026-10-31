@@ -82,6 +82,9 @@ export function transformCompoundSegment(
   }
 
   if (hasRootOrHtml) {
+    // :has() is invalid inside :host() and would drop the whole rule; the document-level
+    // elements it tests (like <meta name=color-scheme>) can't exist in a shadow tree anyway.
+    const hostQualifiers = qualifiers.filter((q) => !q.toString().includes(':has('));
     const hostInnerNodes: SelectorNode[] = [];
     if (existingHostNode && existingHostNode.nodes.length > 0) {
       for (const innerSelector of existingHostNode.nodes) {
@@ -90,7 +93,7 @@ export function transformCompoundSegment(
         }
       }
     }
-    for (const q of qualifiers) {
+    for (const q of hostQualifiers) {
       hostInnerNodes.push(q);
     }
 

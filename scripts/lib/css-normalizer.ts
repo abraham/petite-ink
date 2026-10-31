@@ -1,11 +1,16 @@
 import postcss, { type AtRule, type Root, type Rule } from 'postcss';
 import { flattenRootNestedRules } from './normalizer/nesting-flattener.ts';
 import {
+  rewriteRemUnits,
+  SANDBOX_DOCUMENT_CSS,
+  SANDBOX_REM_DECLARATION,
+} from './normalizer/rem-units.ts';
+import {
   normalizeSelectorList,
   scopeSelectorWithHostAttr,
 } from './normalizer/selector-normalizer.ts';
 
-export { normalizeSelectorList };
+export { normalizeSelectorList, SANDBOX_DOCUMENT_CSS };
 
 export interface NormalizeSandboxResult {
   readonly sandboxCss: string;
@@ -53,6 +58,7 @@ export function normalizeCssForSandbox(
     }
     rule.selector = normalizeSelectorList(rule.selector);
   });
+  rewriteRemUnits(root);
 
   // 3. Transform @media (prefers-color-scheme: dark) so per-card theme overrides work
   const darkMediaRules: AtRule[] = [];
@@ -92,6 +98,7 @@ export function normalizeCssForSandbox(
   const footerRules = postcss.parse(`
 :host {
   display: block;
+  ${SANDBOX_REM_DECLARATION}
 }
 :host > .sandbox-body {
   margin: 0;

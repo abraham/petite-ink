@@ -2,6 +2,7 @@ import { mountFeatureMatrix } from './components/FeatureMatrix.ts';
 import { mountFrameworkTray } from './components/FrameworkTray.ts';
 import { mountHostThemeSwitcher } from './components/HostThemeSwitcher.ts';
 import { mountSizeChart } from './components/SizeChart.ts';
+import { mountSpecimenMatrix } from './components/SpecimenMatrix.ts';
 import {
   createComparisonStore,
   syncComparisonStoreWithLocation,
@@ -43,4 +44,9 @@ if (sizeChartMount) {
 const matrixMount = document.querySelector<HTMLElement>('#feature-matrix');
 if (matrixMount) {
   mountFeatureMatrix(matrixMount, store);
+}
+
+const specimensMount = document.querySelector<HTMLElement>('#specimens');
+if (specimensMount) {
+  mountSpecimenMatrix(specimensMount, store);
 }

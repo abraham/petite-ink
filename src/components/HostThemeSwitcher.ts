@@ -1,3 +1,4 @@
+import { frameworkStylesheetHref } from '../data/framework-assets.ts';
 import { FRAMEWORKS, FRAMEWORK_MAP, type FrameworkDefinition } from '../data/frameworks.ts';
 import {
   COLOR_SCHEME_PREFERENCES,
@@ -31,10 +32,6 @@ const SCHEME_LABELS: Readonly<Record<ColorSchemePreference, string>> = {
   light: 'Light',
   dark: 'Dark',
 };
-
-function stylesheetHref(frameworkId: string): string {
-  return `${import.meta.env.BASE_URL}frameworks/${encodeURIComponent(frameworkId)}.raw.css`;
-}
 
 function buildHostSelect(): HTMLSelectElement {
   const select = document.createElement('select');
@@ -148,7 +145,11 @@ export function mountHostThemeSwitcher(
     pending = controller;
     status.textContent = `Loading ${fw.name}…`;
     try {
-      activeLink = await swapStylesheet(activeLink, stylesheetHref(hostId), controller.signal);
+      activeLink = await swapStylesheet(
+        activeLink,
+        frameworkStylesheetHref(hostId, 'raw'),
+        controller.signal,
+      );
     } catch {
       if (!controller.signal.aborted) {
         pending = null;

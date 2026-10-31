@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { FRAMEWORKS } from '../src/data/frameworks.ts';
-import { normalizeCssForSandbox } from './lib/css-normalizer.ts';
+import { normalizeCssForSandbox, SANDBOX_DOCUMENT_CSS } from './lib/css-normalizer.ts';
 import { analyzeFrameworkCss, type FrameworkMetricsEntry } from './lib/metrics-analyzer.ts';
 import { validateFrameworks } from './validate-frameworks.ts';
 
@@ -93,8 +93,7 @@ export async function buildFrameworks(
   }
 
   const hoistedOutPath = resolve(outputDir, 'hoisted.css');
-  const hoistedContent =
-    allHoistedAtRules.length > 0 ? `${allHoistedAtRules.join('\n\n')}\n` : '/* No hoisted @property or @font-face rules */\n';
+  const hoistedContent = `${[SANDBOX_DOCUMENT_CSS, ...allHoistedAtRules].join('\n\n')}\n`;
   await writeOrVerifyFile(hoistedOutPath, hoistedContent, check, driftedFiles);
 
   const generatedPayload: GeneratedMetricsFile = {

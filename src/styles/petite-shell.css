@@ -344,3 +344,24 @@ li[data-shell='picker-item'] {
   min-width: 0;
   overflow-x: auto;
 }
+
+:where([data-shell='width-controls']) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:where([data-shell='width-controls']) :where(input[type='range']) {
+  width: 10rem;
+}
+
+:where([data-shell='width-controls']) :where(output) {
+  min-width: 4.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-shell='html-diff']) :where(ins, del, span) {
+  display: block;
+  text-decoration: none;
+}
