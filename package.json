@@ -2,6 +2,7 @@
   "name": "petite-ink",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Interactive comparison workbench for micro, minimalist, classless, and semantic CSS frameworks",
   "type": "module",
   "engines": {
