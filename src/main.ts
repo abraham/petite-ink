@@ -1,9 +1,28 @@
 import { mountHostThemeSwitcher } from './components/HostThemeSwitcher.ts';
-import { DEFAULT_HOST_FRAMEWORK_ID } from './data/frameworks.ts';
+import {
+  createComparisonStore,
+  syncComparisonStoreWithLocation,
+} from './state/comparison-store.ts';
+import { parseComparisonState } from './state/url-state.ts';
+
+const store = createComparisonStore(parseComparisonState(location.search));
+syncComparisonStoreWithLocation(store);
 
 const switcherMount = document.querySelector<HTMLElement>('#host-switcher-mount');
 if (switcherMount) {
-  mountHostThemeSwitcher(switcherMount, {
-    initial: { hostId: DEFAULT_HOST_FRAMEWORK_ID, scheme: 'system', nativeWidth: false },
+  const { host, theme } = store.get();
+  const switcher = mountHostThemeSwitcher(switcherMount, {
+    initial: { hostId: host, scheme: theme, nativeWidth: false },
+    onChange: ({ hostId, scheme }) => store.set({ host: hostId, theme: scheme }),
+  });
+
+  store.subscribe(async (state) => {
+    const current = switcher.getState();
+    if (state.host === current.hostId && state.theme === current.scheme) return;
+    await switcher.update({ hostId: state.host, scheme: state.theme });
+    // A host that failed to load leaves the previous one active, unless a newer change superseded it.
+    if (store.get() === state) {
+      store.set({ host: switcher.getState().hostId });
+    }
   });
 }
