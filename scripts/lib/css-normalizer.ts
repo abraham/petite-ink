@@ -89,8 +89,10 @@ export function normalizeCssForSandbox(
       );
     });
 
+    let anchor: AtRule | Rule = mediaRule;
     for (const clone of clonedNodes) {
-      mediaRule.parent?.insertAfter(mediaRule, clone);
+      mediaRule.parent?.insertAfter(anchor, clone);
+      anchor = clone;
     }
   }
 

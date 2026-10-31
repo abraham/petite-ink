@@ -1,0 +1,81 @@
+import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
+import selectorParser from 'postcss-selector-parser';
+import { describe, expect, it } from 'vitest';
+import { analyzeFrameworkCss, measureByteSizes } from '../../scripts/lib/metrics-analyzer.ts';
+import { computeSelectorSpecificity } from '../../scripts/lib/metrics/specificity.ts';
+
+function specificity(selector: string): readonly number[] {
+  const parsed = selectorParser().astSync(selector).nodes[0];
+  if (!parsed) throw new Error(`Unparseable selector ${selector}`);
+  return computeSelectorSpecificity(parsed);
+}
+
+describe('measureByteSizes', () => {
+  it('reports zero for an empty stylesheet', () => {
+    expect(measureByteSizes('   ').sizes).toEqual({
+      rawBytes: 0,
+      minifiedBytes: 0,
+      gzipBytes: 0,
+      brotliBytes: 0,
+    });
+  });
+
+  it('measures raw UTF-8 bytes and compresses the minified output', () => {
+    const raw = '/* café */\nbody {\n  color: red;\n  margin: 0px;\n}\n';
+    const { sizes, minifiedCss } = measureByteSizes(raw);
+    const minified = Buffer.from(minifiedCss);
+
+    expect(sizes.rawBytes).toBe(Buffer.byteLength(raw));
+    expect(sizes.minifiedBytes).toBe(minified.byteLength);
+    expect(sizes.minifiedBytes).toBeLessThan(sizes.rawBytes);
+    expect(sizes.gzipBytes).toBe(gzipSync(minified, { level: 9 }).byteLength);
+    expect(sizes.brotliBytes).toBe(
+      brotliCompressSync(minified, {
+        params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 11 },
+      }).byteLength,
+    );
+  });
+});
+
+describe('computeSelectorSpecificity', () => {
+  it.each([
+    ['p', [0, 0, 1]],
+    ['#app .card > p', [1, 1, 1]],
+    ['a[href]:hover', [0, 2, 1]],
+    ['p::before', [0, 0, 2]],
+    [':where(#app .card) p', [0, 0, 1]],
+    [':is(#app, .card) p', [1, 0, 1]],
+    [':not(.a, #b)', [1, 0, 0]],
+  ])('%s is %j', (selector, expected) => {
+    expect(specificity(selector)).toEqual(expected);
+  });
+});
+
+describe('analyzeFrameworkCss', () => {
+  it('counts rules, selectors, declarations, and stylesheet anatomy', () => {
+    const { metrics } = analyzeFrameworkCss(`
+      :root { --gap: 1rem; --fg: #111; }
+      body, main { margin: 0 !important; color: var(--fg); }
+      #app .card { --gap: 2rem; }
+      @media (min-width: 40rem) { .card { padding: var(--gap); } }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    `);
+    expect(metrics.ast).toEqual({
+      ruleCount: 4,
+      selectorCount: 5,
+      declarationCount: 8,
+      importantCount: 1,
+      customPropertyCount: 2,
+      uniqueClassCount: 1,
+      mediaQueryCount: 1,
+      maxSpecificity: [1, 1, 0],
+    });
+  });
+
+  it('includes detected features and dark mode in the metrics entry', () => {
+    const { metrics } = analyzeFrameworkCss('@media (prefers-color-scheme: dark) { dialog { color: white; } }');
+    expect(metrics.detectedDarkMode).toBe('media-query');
+    expect(metrics.features.stylesDialog).toBe(true);
+    expect(metrics.features.darkModeSupport).toBe(true);
+  });
+});

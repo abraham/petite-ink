@@ -2,7 +2,7 @@ import selectorParser, { type Selector } from 'postcss-selector-parser';
 import { transformSingleSelector } from './segment-transform.ts';
 
 const NEEDS_SELECTOR_NORMALIZATION =
-  /(^|[\s>+~(,:])(html|body|:root|:host|\.(holiday-css-dark|holiday-css-light|-dark-theme|-no-dark-theme)|\[data-theme)($|[\s>+~),:.\[#])/i;
+  /(^|[\s>+~(,:])(html|body|:root|:host|\.(holiday-css-dark|holiday-css-light|-dark-theme|-no-dark-theme))($|[\s>+~),:.[#])|\[data-theme\b/i;
 
 export function normalizeSelectorList(selectorText: string): string {
   if (!NEEDS_SELECTOR_NORMALIZATION.test(selectorText)) {
