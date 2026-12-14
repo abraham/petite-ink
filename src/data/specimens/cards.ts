@@ -114,6 +114,23 @@ export const cardsSpecimen: SpecimenDefinition = {
   </footer>
 </article>`,
     },
+    papercss: {
+      note: 'Uses PaperCSS .card (.card-header, .card-body, .card-title, .card-footer) and .alert-secondary.',
+      requiredClasses: ['card', 'card-header', 'card-body', 'card-title', 'card-footer', 'alert', 'alert-secondary'],
+      html: `<div>
+  <div class="card">
+    <div class="card-header">PaperCSS .card</div>
+    <div class="card-body">
+      <h4 class="card-title">Hand-Drawn Surface</h4>
+      <p>Informal bordered card using PaperCSS's <code>.card</code> slots.</p>
+    </div>
+    <div class="card-footer"><small>Updated 2 hours ago</small></div>
+  </div>
+  <div class="alert alert-secondary">
+    <strong>Note:</strong> Contextual callout via <code>.alert.alert-secondary</code>.
+  </div>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .notice callout alongside <article>.',
       requiredClasses: ['notice'],

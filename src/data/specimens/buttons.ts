@@ -220,6 +220,21 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    papercss: {
+      note: 'Uses PaperCSS .btn-primary, .btn-secondary, .btn-success, .btn-warning, .btn-danger, and .paper-btn.',
+      requiredClasses: ['btn-primary', 'btn-secondary', 'btn-success', 'btn-warning', 'btn-danger', 'paper-btn'],
+      html: `<div>
+  <p>
+    <button type="button" class="btn-primary">Primary</button>
+    <button type="button" class="btn-secondary">Secondary</button>
+    <button type="button" class="btn-success">Success</button>
+    <button type="button" class="btn-warning">Warning</button>
+    <button type="button" class="btn-danger">Danger</button>
+    <button type="button" disabled>Disabled</button>
+    <a href="#action" class="paper-btn">Anchor .paper-btn</a>
+  </p>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
       requiredClasses: ['button'],

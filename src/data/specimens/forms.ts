@@ -281,5 +281,28 @@ export const formsSpecimen: SpecimenDefinition = {
   <button type="submit">Save</button>
 </form>`,
     },
+    papercss: {
+      note: 'Uses PaperCSS .form-group, .paper-check, and .btn-secondary.',
+      requiredClasses: ['form-group', 'paper-check', 'btn-secondary'],
+      html: `<form onsubmit="return false">
+  <div class="form-group">
+    <label for="paper-name">Full Name</label>
+    <input id="paper-name" type="text" placeholder="Ada Lovelace" />
+  </div>
+  <div class="form-group">
+    <label for="paper-role">Role</label>
+    <select id="paper-role">
+      <option>Systems Architect</option>
+      <option>Design Engineer</option>
+    </select>
+  </div>
+  <fieldset class="form-group">
+    <label class="paper-check">
+      <input type="checkbox" checked /> <span>Enable telemetry</span>
+    </label>
+  </fieldset>
+  <button type="submit" class="btn-secondary">Save</button>
+</form>`,
+    },
   },
 };

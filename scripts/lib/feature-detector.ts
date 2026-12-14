@@ -44,6 +44,7 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
   let hasPrefersReducedMotion = false;
   let hasLightDarkFn = false;
   let hasColorSchemeLightDark = false;
+  let hasRootDarkClass = false;
   let hasFluidTypography = false;
   let hasSystemFontStack = false;
   let hasCustomProperties = false;
@@ -79,6 +80,9 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
       }
 
       if (rule.nodes && rule.nodes.length > 0) {
+        if (/(?:^|,)\s*(?:html|:root)\.dark(?=$|[\s>+~,:])/i.test(rule.selector)) {
+          hasRootDarkClass = true;
+        }
         collectSelectorTokens(rule.selector, classes, attributes, tags, pseudos);
       }
     });
@@ -132,6 +136,8 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     }
   } else if (attributes.has('data-theme=dark') || attributes.has('data-theme=light')) {
     detectedDarkMode = 'attribute';
+  } else if (hasRootDarkClass) {
+    detectedDarkMode = 'class';
   } else if (hasColorSchemeLightDark) {
     detectedDarkMode = 'color-scheme';
   }
