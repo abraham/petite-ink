@@ -116,9 +116,11 @@ section[data-shell] {
 }
 
 :where([data-shell='control-field']) :where(select, input, button) {
-  width: auto;
   margin: 0;
-  display: inline-block;
+}
+
+:where([data-shell='control-field']) :where(input:not([type='checkbox'], [type='radio'], [type='range']), button) {
+  width: auto;
 }
 
 /* Outranks framework `select { width: 100% }`, which overflows inline labels. */
@@ -236,7 +238,6 @@ li[data-shell='picker-item'] {
 }
 
 :where([data-shell='picker-option']) :where(input) {
-  width: auto;
   margin: 0;
 }
 
