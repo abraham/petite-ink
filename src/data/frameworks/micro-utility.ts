@@ -147,4 +147,29 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
     optionalJsNote: '0 B',
     hostAdapter: {},
   },
+  {
+    id: 'papercss',
+    name: 'PaperCSS',
+    packageName: 'papercss',
+    stylesheetPath: 'dist/paper.css',
+    homepageUrl: 'https://www.getpapercss.com/',
+    repoUrl: 'https://github.com/papercss/papercss',
+    summary:
+      'Hand-drawn, informal CSS framework with sketchy borders, Flexbox grid, cards, alerts, and html.dark theme.',
+    paradigm: 'micro-utility',
+    paradigmLabel: 'Micro Utility / Component',
+    selectorStrategy:
+      'Hand-drawn element defaults + component classes (.paper-btn, .btn-*, .card, .alert, .badge, .row/.col-*)',
+    layoutApproach: 'flex-12-col',
+    layoutSummary: '12-column Flexbox grid (.row, .col, .col-1..12, .col-fill) with responsive breakpoints.',
+    darkMode: 'class',
+    darkModeSummary: 'Opt-in dark palette via .dark class on <html> overriding CSS custom properties.',
+    optionalJsNote: '0 B',
+    hostAdapter: {
+      themeHtmlClasses: {
+        light: [],
+        dark: ['dark'],
+      },
+    },
+  },
 ];

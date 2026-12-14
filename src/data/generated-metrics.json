@@ -1780,6 +1780,67 @@
         "prefersReducedMotion": false,
         "rtlSupport": false
       }
+    },
+    "papercss": {
+      "id": "papercss",
+      "version": "1.9.2",
+      "license": "ISC",
+      "sizes": {
+        "rawBytes": 69392,
+        "minifiedBytes": 52882,
+        "gzipBytes": 10456,
+        "brotliBytes": 8597
+      },
+      "ast": {
+        "ruleCount": 597,
+        "selectorCount": 829,
+        "declarationCount": 1604,
+        "importantCount": 0,
+        "customPropertyCount": 48,
+        "uniqueClassCount": 352,
+        "mediaQueryCount": 21,
+        "mediaQueryBreakdown": {
+          "breakpoints": 21,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
+        "maxSpecificity": [
+          0,
+          5,
+          0
+        ],
+        "averageSpecificity": [
+          0,
+          1.71,
+          0.6
+        ]
+      },
+      "detectedDarkMode": "class",
+      "features": {
+        "darkModeSupport": true,
+        "fluidTypography": false,
+        "systemFontStack": false,
+        "cssCustomProperties": true,
+        "cssLayers": false,
+        "cssNesting": false,
+        "stylesDialog": false,
+        "stylesPopover": false,
+        "stylesDetailsSummary": true,
+        "stylesProgress": true,
+        "stylesMeter": false,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": true,
+        "stylesBlockquote": false,
+        "stylesRoleButton": false,
+        "stylesAriaBusy": false,
+        "stylesFocusVisible": false,
+        "stylesFormValidation": false,
+        "prefersReducedMotion": false,
+        "rtlSupport": false
+      }
     }
   }
 }

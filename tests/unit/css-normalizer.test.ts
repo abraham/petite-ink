@@ -88,11 +88,12 @@ describe('normalizeCssForSandbox', () => {
     expect(css).not.toContain('background-color: transparent');
   });
 
-  it('removes @charset and hoists @property and @font-face', () => {
+  it('removes @charset and @import and hoists @property and @font-face', () => {
     const { sandboxCss, hoistedAtRules } = normalizeCssForSandbox(
-      '@charset "utf-8"; @property --x { syntax: "<length>"; inherits: false; initial-value: 0px; } @font-face { font-family: X; src: url(x.woff2); }',
+      '@charset "utf-8"; @import url("https://example.com/font.css"); @property --x { syntax: "<length>"; inherits: false; initial-value: 0px; } @font-face { font-family: X; src: url(x.woff2); }',
     );
     expect(sandboxCss).not.toContain('@charset');
+    expect(sandboxCss).not.toContain('@import');
     expect(sandboxCss).not.toContain('@property');
     expect(sandboxCss).toContain('@font-face');
     expect(hoistedAtRules).toHaveLength(2);

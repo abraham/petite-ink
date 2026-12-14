@@ -156,5 +156,20 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    papercss: {
+      note: 'Uses PaperCSS .badge variants (.secondary, .success, .warning) alongside <progress>.',
+      requiredClasses: ['badge', 'secondary', 'success', 'warning'],
+      html: `<div>
+  <p>
+    <span class="badge">Default</span>
+    <span class="badge secondary">Sketchy</span>
+    <span class="badge success">Verified</span>
+    <span class="badge warning">10.5 KB</span>
+  </p>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
   },
 };

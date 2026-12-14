@@ -37,10 +37,10 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
   flattenRootNestedRules(root);
   const hoistedAtRules: string[] = [];
 
-  // 1. Extract @charset (must not remain mid-file) and hoist @font-face / @property
+  // 1. Extract @charset and @import (invalid in constructable Shadow DOM sheets) and hoist @font-face / @property
   root.walkAtRules((atRule: AtRule) => {
     const name = atRule.name.toLowerCase();
-    if (name === 'charset') {
+    if (name === 'charset' || name === 'import') {
       atRule.remove();
     } else if (name === 'property' || name === 'font-face') {
       hoistedAtRules.push(atRule.toString());
@@ -152,6 +152,13 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
 }
 `);
   root.append(footerRules.nodes);
+  let hasDarkSandboxRule = false;
+  root.walkRules((rule: Rule) => {
+    if (rule.selectors.some((s) => s.includes('[data-sandbox-theme="dark"]'))) {
+      hasDarkSandboxRule = true;
+    }
+  });
+
   if (followsPreferredScheme) {
     root.append(
       postcss.parse(`
@@ -160,6 +167,21 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
 }
 :host([data-sandbox-theme="dark"]) {
   color-scheme: dark;
+}
+`).nodes,
+    );
+  } else if (hasDarkSandboxRule) {
+    // Low-layer fallback so dark themes that only set text/tokens (like PaperCSS `html.dark`)
+    // still flip the host `Canvas` surface to dark.
+    root.append(
+      postcss.parse(`
+@layer petite-canvas {
+  :host([data-sandbox-theme="light"]) {
+    color-scheme: light;
+  }
+  :host([data-sandbox-theme="dark"]) {
+    color-scheme: dark;
+  }
 }
 `).nodes,
     );
