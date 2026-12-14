@@ -2,7 +2,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { FRAMEWORKS } from '../src/data/frameworks.ts';
 import { normalizeCssForSandbox, SANDBOX_DOCUMENT_CSS } from './lib/css-normalizer.ts';
-import { analyzeFrameworkCss, type FrameworkMetricsEntry } from './lib/metrics-analyzer.ts';
+import {
+  analyzeFrameworkCss,
+  measureAssetByteSizes,
+  type ByteMetrics,
+  type FrameworkMetricsEntry,
+} from './lib/metrics-analyzer.ts';
 import { validateFrameworks } from './validate-frameworks.ts';
 
 export interface BuildFrameworksOptions {
@@ -51,6 +56,7 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
 
   for (const fw of FRAMEWORKS) {
     let rawCss = '';
+    let jsSizes: ByteMetrics | undefined;
     let version = 'living';
     let license = 'WHATWG';
 
@@ -65,6 +71,10 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
       version = pkgJson.version;
       license = pkgJson.license ?? 'MIT';
       rawCss = await readFile(cssPath, 'utf8');
+      if (fw.optionalJsPath) {
+        const jsPath = resolve(rootDir, 'node_modules', fw.packageName, fw.optionalJsPath);
+        jsSizes = measureAssetByteSizes(await readFile(jsPath, 'utf8'));
+      }
     }
 
     const { metrics } = analyzeFrameworkCss(rawCss, fw.id);
@@ -81,6 +91,7 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
       version,
       license,
       ...metrics,
+      ...(jsSizes ? { jsSizes } : {}),
     };
 
     // Stylesheets are gitignored build output, so --check has nothing committed to compare them to.

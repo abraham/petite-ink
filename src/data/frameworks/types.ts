@@ -26,6 +26,7 @@ export interface FrameworkDefinition {
   readonly name: string;
   readonly packageName: string | null;
   readonly stylesheetPath: string | null;
+  readonly optionalJsPath?: string;
   readonly homepageUrl: string;
   readonly repoUrl: string;
   readonly summary: string;

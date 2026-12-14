@@ -263,10 +263,11 @@ li[data-shell='picker-item'] {
 }
 
 /* 4. Metrics Bar Chart & Responsive Comparison Tables */
-:where([data-shell='size-chart']) {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+:where([data-shell='size-chart']:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) 1fr auto;
+  row-gap: 0.5rem;
+  column-gap: 0.75rem;
   margin-block: 1rem;
   padding: 0;
   list-style: none;
@@ -274,14 +275,14 @@ li[data-shell='picker-item'] {
 
 :where([data-shell='size-row']) {
   display: grid;
-  grid-template-columns: minmax(120px, 170px) 1fr minmax(72px, auto);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 0.75rem;
   font-size: 0.875rem;
 }
 
 :where([data-shell='size-bar-track']) {
-  display: block;
+  display: flex;
   width: 100%;
   height: 0.85rem;
   border-radius: 0.25rem;
@@ -292,9 +293,49 @@ li[data-shell='picker-item'] {
 :where([data-shell='size-bar-fill']) {
   display: block;
   height: 100%;
-  border-radius: 0.25rem;
   background: color-mix(in srgb, currentColor 65%, transparent);
   transition: width 0.2s ease;
+}
+
+:where([data-shell='size-bar-js']) {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, currentColor 35%, transparent) 0 4px,
+    color-mix(in srgb, currentColor 18%, transparent) 4px 8px
+  );
+  transition: width 0.2s ease;
+}
+
+:where([data-shell='size-legend']:not([hidden])) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.25rem 0;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+:where([data-shell='size-swatch-css']),
+:where([data-shell='size-swatch-js']) {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.65rem;
+  border-radius: 0.15rem;
+}
+
+:where([data-shell='size-swatch-css']) {
+  background: color-mix(in srgb, currentColor 65%, transparent);
+}
+
+:where([data-shell='size-swatch-js']) {
+  margin-inline-start: 0.5rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, currentColor 35%, transparent) 0 3px,
+    color-mix(in srgb, currentColor 18%, transparent) 3px 6px
+  );
 }
 
 :where([data-shell='size-value']) {

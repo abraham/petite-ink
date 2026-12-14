@@ -3,7 +3,12 @@ import { resolve } from 'node:path';
 import { FRAMEWORKS, FRAMEWORK_MAP } from '../src/data/frameworks.ts';
 import { SPECIMENS } from '../src/data/specimens.ts';
 import type { ExtractedSelectorCatalog } from './lib/feature-detector.ts';
-import { analyzeFrameworkCss, type FrameworkMetricsEntry } from './lib/metrics-analyzer.ts';
+import {
+  analyzeFrameworkCss,
+  measureAssetByteSizes,
+  type ByteMetrics,
+  type FrameworkMetricsEntry,
+} from './lib/metrics-analyzer.ts';
 import { validateFrameworkCatalogAgainstContracts } from './lib/validation/contract-checks.ts';
 import { validateSpecimensAgainstCatalogs } from './lib/validation/specimen-checks.ts';
 import type { ValidationIssue, ValidationReport } from './lib/validation/types.ts';
@@ -19,6 +24,7 @@ export async function validateFrameworks(
 
   for (const fw of FRAMEWORKS) {
     let rawCss = '';
+    let jsSizes: ByteMetrics | undefined;
     let version = 'living';
     let license = 'WHATWG';
 
@@ -63,6 +69,19 @@ export async function validateFrameworks(
         });
         continue;
       }
+
+      if (fw.optionalJsPath) {
+        const jsPath = resolve(rootDir, 'node_modules', fw.packageName, fw.optionalJsPath);
+        try {
+          jsSizes = measureAssetByteSizes(await readFile(jsPath, 'utf8'));
+        } catch (err) {
+          issues.push({
+            frameworkId: fw.id,
+            category: 'package-resolution',
+            message: `Cannot read optional JS "${fw.optionalJsPath}" in "${fw.packageName}": ${String(err)}`,
+          });
+        }
+      }
     }
 
     const analysis = analyzeFrameworkCss(rawCss, fw.id);
@@ -72,6 +91,7 @@ export async function validateFrameworks(
       version,
       license,
       ...analysis.metrics,
+      ...(jsSizes ? { jsSizes } : {}),
     };
 
     issues.push(...validateFrameworkCatalogAgainstContracts(fw, analysis.catalog));

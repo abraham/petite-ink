@@ -1,5 +1,5 @@
 import type { DarkModeStrategy, FrameworkDefinition } from '../data/frameworks.ts';
-import type { FrameworkMetricsEntry } from '../data/metrics.ts';
+import { formatBytes, type FrameworkMetricsEntry } from '../data/metrics.ts';
 
 type FeatureKey = keyof FrameworkMetricsEntry['features'];
 
@@ -34,6 +34,20 @@ const feature = (label: string, key: FeatureKey, definition?: string): MatrixRow
   value: (_fw, m) => (m ? (m.features[key] ? 'Yes' : 'No') : '—'),
 });
 
+function formatMediaBreakdown(m: FrameworkMetricsEntry | undefined): string {
+  if (!m) return '—';
+  const { mediaQueryCount, mediaQueryBreakdown: b } = m.ast;
+  if (mediaQueryCount === 0) return '0';
+  const parts = [
+    b.breakpoints > 0 ? `${b.breakpoints} breakpoint` : '',
+    b.colorScheme > 0 ? `${b.colorScheme} color` : '',
+    b.reducedMotion > 0 ? `${b.reducedMotion} motion` : '',
+    b.print > 0 ? `${b.print} print` : '',
+    b.other > 0 ? `${b.other} other` : '',
+  ].filter(Boolean);
+  return `${mediaQueryCount.toLocaleString()} (${parts.join(', ')})`;
+}
+
 export const MATRIX_GROUPS: readonly MatrixGroup[] = [
   {
     label: 'Approach',
@@ -50,7 +64,11 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
       },
       { label: 'Layout', value: (fw) => fw.layoutSummary },
       { label: 'Dark mode', value: (fw) => fw.darkModeSummary },
-      { label: 'Optional JavaScript', value: (fw) => fw.optionalJsNote },
+      {
+        label: 'Optional JavaScript',
+        value: (fw, m) =>
+          m?.jsSizes ? `${fw.optionalJsNote} (${formatBytes(m.jsSizes.gzipBytes)} gzip)` : fw.optionalJsNote,
+      },
     ],
   },
   {
@@ -91,8 +109,8 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
       },
       {
         label: '@media queries',
-        definition: '`@media` blocks, for breakpoints, dark mode, motion, and print.',
-        value: count((m) => m.ast.mediaQueryCount),
+        definition: '`@media` blocks, broken down by breakpoints, color scheme, reduced motion, print, and other.',
+        value: (_fw, m) => formatMediaBreakdown(m),
       },
       {
         label: '!important',
@@ -104,6 +122,12 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
         definition:
           'The strongest single selector, as (IDs, classes/attributes/pseudo-classes, elements). Your selectors need at least this much weight to override every rule.',
         value: (_fw, m) => (m ? `(${m.ast.maxSpecificity.join(', ')})` : '—'),
+      },
+      {
+        label: 'Average specificity',
+        definition:
+          'Mean selector weight across the stylesheet, as (IDs, classes/attributes/pseudo-classes, elements).',
+        value: (_fw, m) => (m ? `(${m.ast.averageSpecificity.join(', ')})` : '—'),
       },
     ],
   },
@@ -143,6 +167,7 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
     definition: 'Yes when the stylesheet has a non-empty rule selecting the element.',
     rows: [
       feature('<dialog>', 'stylesDialog'),
+      feature('[popover]', 'stylesPopover'),
       feature('<details> / <summary>', 'stylesDetailsSummary'),
       feature('<progress>', 'stylesProgress'),
       feature('<meter>', 'stylesMeter'),
