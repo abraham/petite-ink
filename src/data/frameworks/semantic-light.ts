@@ -8,10 +8,12 @@ export const SEMANTIC_LIGHT_FRAMEWORKS: readonly FrameworkDefinition[] = [
     stylesheetPath: 'css/pico.css',
     homepageUrl: 'https://picocss.com/',
     repoUrl: 'https://github.com/picocss/pico',
-    summary: 'Minimal CSS framework for semantic HTML with optional layout and variant classes (.grid, .secondary, .outline).',
+    summary:
+      'Minimal CSS framework for semantic HTML with optional layout and variant classes (.grid, .secondary, .outline).',
     paradigm: 'semantic-light',
     paradigmLabel: 'Semantic + Light Classes',
-    selectorStrategy: 'Semantic HTML + ARIA hooks + modifier classes (.container, .grid, .secondary, .contrast, .outline)',
+    selectorStrategy:
+      'Semantic HTML + ARIA hooks + modifier classes (.container, .grid, .secondary, .contrast, .outline)',
     layoutApproach: 'semantic-grid',
     layoutSummary: 'Auto-column CSS Grid via .grid plus responsive .container / .container-fluid.',
     darkMode: 'media-and-attribute',
@@ -31,14 +33,18 @@ export const SEMANTIC_LIGHT_FRAMEWORKS: readonly FrameworkDefinition[] = [
     stylesheetPath: 'css/blades.css',
     homepageUrl: 'https://blades.dev/',
     repoUrl: 'https://github.com/open-sveti/blades',
-    summary: 'Modern drop-in fork of Pico CSS with light-dark() tokens, Popover dropdowns, float labels, timelines, and opt-in compact mode.',
+    summary:
+      'Modern drop-in fork of Pico CSS with light-dark() tokens, Popover dropdowns, float labels, timelines, and opt-in compact mode.',
     paradigm: 'semantic-light',
     paradigmLabel: 'Semantic + Light Classes',
-    selectorStrategy: 'Semantic HTML + ARIA/data hooks ([data-compact], [popover]) + Pico-compatible classes (.grid, .secondary, .outline, .columns)',
+    selectorStrategy:
+      'Semantic HTML + ARIA/data hooks ([data-compact], [popover]) + Pico-compatible classes (.grid, .secondary, .outline, .columns)',
     layoutApproach: 'semantic-grid',
-    layoutSummary: 'Auto-column CSS Grid (.grid), multi-column text (.columns), and responsive .container / .container-fluid.',
+    layoutSummary:
+      'Auto-column CSS Grid (.grid), multi-column text (.columns), and responsive .container / .container-fluid.',
     darkMode: 'light-dark-fn',
-    darkModeSummary: 'Native CSS light-dark() tokens following prefers-color-scheme, with [data-theme="dark" | "light"] overrides.',
+    darkModeSummary:
+      'Native CSS light-dark() tokens following prefers-color-scheme, with [data-theme="dark" | "light"] overrides.',
     optionalJsNote: '0 B (pure CSS)',
     hostAdapter: {
       themeHtmlAttributes: {

@@ -31,10 +31,7 @@ export function validateSpecimensAgainstCatalogs(
       const attrSet = new Set(catalog.attributeTokens);
 
       const htmlClasses = extractClassesFromHtmlSnippet(override.html);
-      const allRequiredClasses = new Set([
-        ...htmlClasses,
-        ...(override.requiredClasses ?? []),
-      ]);
+      const allRequiredClasses = new Set([...htmlClasses, ...(override.requiredClasses ?? [])]);
 
       for (const cls of allRequiredClasses) {
         if (!classSet.has(cls)) {

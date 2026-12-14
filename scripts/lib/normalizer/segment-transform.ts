@@ -9,11 +9,7 @@ function isPseudoElement(node: SelectorNode): node is Pseudo {
   if (node.type !== 'pseudo') return false;
   const val = node.value.toLowerCase();
   return (
-    val.startsWith('::') ||
-    val === ':before' ||
-    val === ':after' ||
-    val === ':first-line' ||
-    val === ':first-letter'
+    val.startsWith('::') || val === ':before' || val === ':after' || val === ':first-line' || val === ':first-letter'
   );
 }
 
@@ -39,10 +35,7 @@ export function transformInsideNestedContainers(node: SelectorNode): void {
 /**
  * Transforms a single compound segment (nodes between combinators) at the top level of a selector.
  */
-export function transformCompoundSegment(
-  segment: SelectorNode[],
-  isFirstSegment: boolean,
-): SelectorNode[] {
+export function transformCompoundSegment(segment: SelectorNode[], isFirstSegment: boolean): SelectorNode[] {
   if (
     segment.length === 1 &&
     segment[0]?.type === 'pseudo' &&
@@ -116,11 +109,7 @@ export function transformCompoundSegment(
     const sandboxClass = selectorParser.className({ value: 'sandbox-body' });
     const bodyNodes: SelectorNode[] = [sandboxClass, ...qualifiers, ...pseudoElements];
     if (isFirstSegment) {
-      return [
-        selectorParser.pseudo({ value: ':host' }),
-        selectorParser.combinator({ value: ' > ' }),
-        ...bodyNodes,
-      ];
+      return [selectorParser.pseudo({ value: ':host' }), selectorParser.combinator({ value: ' > ' }), ...bodyNodes];
     }
     return bodyNodes;
   }

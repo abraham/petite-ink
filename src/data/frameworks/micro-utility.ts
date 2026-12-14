@@ -47,7 +47,8 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
     summary: 'Yahoo’s modular, skin-free micro CSS modules (.pure-g, .pure-button, .pure-form, .pure-table).',
     paradigm: 'micro-utility',
     paradigmLabel: 'Micro Utility / Component',
-    selectorStrategy: 'Normalize.css base + explicit BEM-like .pure-* classes required on buttons, forms, tables, menus',
+    selectorStrategy:
+      'Normalize.css base + explicit BEM-like .pure-* classes required on buttons, forms, tables, menus',
     layoutApproach: 'flex-12-col',
     layoutSummary: '5- and 24-column responsive unit grid (.pure-g, .pure-u-1-3, etc.).',
     darkMode: 'none',

@@ -112,7 +112,8 @@ export const CLASSLESS_FRAMEWORKS: readonly FrameworkDefinition[] = [
     layoutApproach: 'centered-column',
     layoutSummary: 'Centers header, main, and footer via calc((100% - var(--max-width)) / 2) padding.',
     darkMode: 'media-and-class',
-    darkModeSummary: 'Auto via prefers-color-scheme: dark plus .holiday-css-dark / .holiday-css-light override classes.',
+    darkModeSummary:
+      'Auto via prefers-color-scheme: dark plus .holiday-css-dark / .holiday-css-light override classes.',
     optionalJsNote: '0 B',
     allowedClasses: ['hljs', 'holiday-css-light', 'holiday-css-dark'],
     hostAdapter: {

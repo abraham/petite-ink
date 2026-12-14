@@ -110,13 +110,15 @@ describe('validateSpecimensAgainstCatalogs', () => {
     idiomaticOverrides,
   });
   const frameworks = new Map([['demo', framework()]]);
-  const catalogs = new Map([
-    ['demo', catalog({ classNames: ['button'], attributeTokens: ['data-variant=danger'] })],
-  ]);
+  const catalogs = new Map([['demo', catalog({ classNames: ['button'], attributeTokens: ['data-variant=danger'] })]]);
 
   it('passes when every referenced class and attribute exists', () => {
     const issues = validateSpecimensAgainstCatalogs(
-      [specimen({ demo: { note: '', html: '<button class="button">Go</button>', requiredAttributes: ['data-variant=danger'] } })],
+      [
+        specimen({
+          demo: { note: '', html: '<button class="button">Go</button>', requiredAttributes: ['data-variant=danger'] },
+        }),
+      ],
       frameworks,
       catalogs,
     );
@@ -125,7 +127,15 @@ describe('validateSpecimensAgainstCatalogs', () => {
 
   it('flags classes in the markup and required attributes the stylesheet lacks', () => {
     const issues = validateSpecimensAgainstCatalogs(
-      [specimen({ demo: { note: '', html: '<button class="button outline">Go</button>', requiredAttributes: ['aria-busy=true'] } })],
+      [
+        specimen({
+          demo: {
+            note: '',
+            html: '<button class="button outline">Go</button>',
+            requiredAttributes: ['aria-busy=true'],
+          },
+        }),
+      ],
       frameworks,
       catalogs,
     );

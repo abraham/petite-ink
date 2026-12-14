@@ -29,18 +29,22 @@ describe('normalizeSelectorList', () => {
   });
 
   it.each([
-    ['[data-theme=dark] input', ['[data-theme=dark] input', ':host([data-theme=dark]) input', ':host([data-sandbox-theme="dark"]) input']],
+    [
+      '[data-theme=dark] input',
+      ['[data-theme=dark] input', ':host([data-theme=dark]) input', ':host([data-sandbox-theme="dark"]) input'],
+    ],
     ['[data-theme=light]', ['[data-theme=light]', ':host([data-theme=light])', ':host([data-sandbox-theme="light"])']],
-    ['.holiday-css-dark nav', ['.holiday-css-dark nav', ':host(.holiday-css-dark) nav', ':host([data-sandbox-theme="dark"]) nav']],
+    [
+      '.holiday-css-dark nav',
+      ['.holiday-css-dark nav', ':host(.holiday-css-dark) nav', ':host([data-sandbox-theme="dark"]) nav'],
+    ],
     ['.-no-dark-theme p', ['.-no-dark-theme p', ':host(.-no-dark-theme) p', ':host([data-sandbox-theme="light"]) p']],
   ])('adds host and sandbox-theme variants for %s', (input, expected) => {
     expect(normalizeSelectorList(input).split(',')).toEqual(expected);
   });
 
   it('drops :has() qualifiers that are invalid inside :host()', () => {
-    expect(normalizeSelectorList(':root:not(:has(meta[name=color-scheme])).-dark-theme')).toBe(
-      ':host(.-dark-theme)',
-    );
+    expect(normalizeSelectorList(':root:not(:has(meta[name=color-scheme])).-dark-theme')).toBe(':host(.-dark-theme)');
   });
 });
 

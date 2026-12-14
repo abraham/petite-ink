@@ -1,22 +1,8 @@
-export type FrameworkParadigm =
-  | 'baseline'
-  | 'classless'
-  | 'semantic-light'
-  | 'micro-utility';
+export type FrameworkParadigm = 'baseline' | 'classless' | 'semantic-light' | 'micro-utility';
 
-export type DarkModeStrategy =
-  | 'none'
-  | 'media-query'
-  | 'media-and-attribute'
-  | 'media-and-class'
-  | 'light-dark-fn';
+export type DarkModeStrategy = 'none' | 'media-query' | 'media-and-attribute' | 'media-and-class' | 'light-dark-fn';
 
-export type LayoutApproach =
-  | 'none'
-  | 'centered-column'
-  | 'css-grid-column'
-  | 'semantic-grid'
-  | 'flex-12-col';
+export type LayoutApproach = 'none' | 'centered-column' | 'css-grid-column' | 'semantic-grid' | 'flex-12-col';
 
 export interface HostThemeAdapter {
   /** Root attributes to set on <html> when this framework styles the host site */

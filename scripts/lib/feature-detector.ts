@@ -67,16 +67,12 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     });
 
     root.walkRules((rule: Rule) => {
-      const parentAtRule =
-        rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
+      const parentAtRule = rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
       if (parentAtRule === 'keyframes' || parentAtRule.endsWith('keyframes')) {
         return;
       }
 
-      if (
-        rule.parent?.type === 'rule' ||
-        (rule.parent?.type === 'atrule' && rule.parent.parent?.type === 'rule')
-      ) {
+      if (rule.parent?.type === 'rule' || (rule.parent?.type === 'atrule' && rule.parent.parent?.type === 'rule')) {
         hasCssNesting = true;
       }
 
@@ -122,15 +118,9 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
   if (hasLightDarkFn) {
     detectedDarkMode = 'light-dark-fn';
   } else if (hasPrefersColorSchemeDark) {
-    if (
-      attributes.has('data-theme=dark') ||
-      attributes.has('color-mode=user')
-    ) {
+    if (attributes.has('data-theme=dark') || attributes.has('color-mode=user')) {
       detectedDarkMode = 'media-and-attribute';
-    } else if (
-      classes.has('holiday-css-dark') ||
-      classes.has('holiday-css-light')
-    ) {
+    } else if (classes.has('holiday-css-dark') || classes.has('holiday-css-light')) {
       detectedDarkMode = 'media-and-class';
     } else {
       detectedDarkMode = 'media-query';

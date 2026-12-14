@@ -52,10 +52,7 @@ export function validateFrameworkCatalogAgainstContracts(
     }
   }
   if (hostAdapter.themeHtmlAttributes) {
-    for (const modeAttrs of [
-      hostAdapter.themeHtmlAttributes.light,
-      hostAdapter.themeHtmlAttributes.dark,
-    ]) {
+    for (const modeAttrs of [hostAdapter.themeHtmlAttributes.light, hostAdapter.themeHtmlAttributes.dark]) {
       if (!modeAttrs) continue;
       for (const [attr, val] of Object.entries(modeAttrs)) {
         const token = `${attr.toLowerCase()}=${val}`;
@@ -70,10 +67,7 @@ export function validateFrameworkCatalogAgainstContracts(
     }
   }
   if (hostAdapter.themeHtmlClasses) {
-    for (const modeClasses of [
-      hostAdapter.themeHtmlClasses.light,
-      hostAdapter.themeHtmlClasses.dark,
-    ]) {
+    for (const modeClasses of [hostAdapter.themeHtmlClasses.light, hostAdapter.themeHtmlClasses.dark]) {
       if (!modeClasses) continue;
       for (const cls of modeClasses) {
         if (!classSet.has(cls)) {

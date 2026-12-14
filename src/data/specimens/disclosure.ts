@@ -4,8 +4,7 @@ export const disclosureSpecimen: SpecimenDefinition = {
   id: 'disclosure',
   title: 'Disclosure & Tooltips',
   category: 'Interactive',
-  description:
-    'Native <details>/<summary> accordions and tooltips, which work without JavaScript.',
+  description: 'Native <details>/<summary> accordions and tooltips, which work without JavaScript.',
   semanticHtml: `<div>
   <details open>
     <summary>How does Shadow DOM isolation work?</summary>

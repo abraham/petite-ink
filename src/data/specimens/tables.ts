@@ -4,8 +4,7 @@ export const tablesSpecimen: SpecimenDefinition = {
   id: 'tables',
   title: 'Data Tables',
   category: 'Tables',
-  description:
-    'Structured tabular data with <caption>, <thead>, <tbody>, <tfoot>, and numeric alignment.',
+  description: 'Structured tabular data with <caption>, <thead>, <tbody>, <tfoot>, and numeric alignment.',
   semanticHtml: `<table>
   <caption>Quarterly Bundle Budget</caption>
   <thead>

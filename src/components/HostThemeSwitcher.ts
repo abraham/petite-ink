@@ -57,10 +57,7 @@ function labeled(text: string, control: HTMLElement, controlFirst = false): HTML
   return label;
 }
 
-export function mountHostThemeSwitcher(
-  mount: HTMLElement,
-  options: HostThemeSwitcherOptions,
-): HostThemeSwitcher {
+export function mountHostThemeSwitcher(mount: HTMLElement, options: HostThemeSwitcherOptions): HostThemeSwitcher {
   const initialLink = document.getElementById(HOST_LINK_ID);
   if (!(initialLink instanceof HTMLLinkElement)) {
     throw new Error(`Missing <link id="${HOST_LINK_ID}"> in the document head.`);
@@ -145,11 +142,7 @@ export function mountHostThemeSwitcher(
     pending = controller;
     status.textContent = `Loading ${fw.name}…`;
     try {
-      activeLink = await swapStylesheet(
-        activeLink,
-        frameworkStylesheetHref(hostId, 'raw'),
-        controller.signal,
-      );
+      activeLink = await swapStylesheet(activeLink, frameworkStylesheetHref(hostId, 'raw'), controller.signal);
     } catch {
       if (!controller.signal.aborted) {
         pending = null;

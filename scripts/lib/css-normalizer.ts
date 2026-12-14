@@ -7,10 +7,7 @@ import {
   SANDBOX_DOCUMENT_CSS,
   SANDBOX_REM_DECLARATION,
 } from './normalizer/rem-units.ts';
-import {
-  normalizeSelectorList,
-  scopeSelectorWithHostAttr,
-} from './normalizer/selector-normalizer.ts';
+import { normalizeSelectorList, scopeSelectorWithHostAttr } from './normalizer/selector-normalizer.ts';
 
 export { normalizeSelectorList, SANDBOX_DOCUMENT_CSS };
 
@@ -19,10 +16,7 @@ export interface NormalizeSandboxResult {
   readonly hoistedAtRules: readonly string[];
 }
 
-export function normalizeCssForSandbox(
-  rawCss: string,
-  _frameworkId = 'framework',
-): NormalizeSandboxResult {
+export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework'): NormalizeSandboxResult {
   if (!rawCss.trim()) {
     return {
       sandboxCss: ':host { display: block; }',
@@ -49,8 +43,7 @@ export function normalizeCssForSandbox(
 
   // 2. Normalize all rule selectors (:root, html -> :host; body -> :host > .sandbox-body)
   root.walkRules((rule: Rule) => {
-    const parentAtRule =
-      rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
+    const parentAtRule = rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
     if (parentAtRule === 'keyframes' || parentAtRule.endsWith('keyframes')) {
       return;
     }
@@ -84,20 +77,12 @@ export function normalizeCssForSandbox(
 
     mediaRule.walkRules((rule: Rule) => {
       const darkOverrideRule = rule.clone({
-        selector: scopeSelectorWithHostAttr(
-          rule.selector,
-          '[data-sandbox-theme="dark"]',
-          true,
-        ),
+        selector: scopeSelectorWithHostAttr(rule.selector, '[data-sandbox-theme="dark"]', true),
       });
       clonedNodes.push(darkOverrideRule);
 
       // Guard the native media query rule so data-sandbox-theme="light" suppresses OS dark mode
-      rule.selector = scopeSelectorWithHostAttr(
-        rule.selector,
-        ':not([data-sandbox-theme="light"])',
-        true,
-      );
+      rule.selector = scopeSelectorWithHostAttr(rule.selector, ':not([data-sandbox-theme="light"])', true);
     });
 
     let anchor: AtRule | Rule = mediaRule;

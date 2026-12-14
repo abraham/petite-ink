@@ -1,11 +1,6 @@
 import type { ComparisonPreset } from './types.ts';
 
-export const DEFAULT_COMPARISON_IDS: readonly string[] = [
-  'water',
-  'pico',
-  'oat',
-  'chota',
-];
+export const DEFAULT_COMPARISON_IDS: readonly string[] = ['water', 'pico', 'oat', 'chota'];
 
 export const DEFAULT_HOST_FRAMEWORK_ID = 'pico';
 

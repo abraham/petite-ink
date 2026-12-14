@@ -344,10 +344,7 @@ li[data-shell='picker-item'] {
 
 :where([data-shell='specimen-grid']) {
   display: grid;
-  grid-template-columns: repeat(
-    var(--petite-col-count, 4),
-    minmax(min(100%, 420px), 1fr)
-  );
+  grid-template-columns: repeat(var(--petite-col-count, 4), minmax(min(100%, 420px), 1fr));
   gap: 1rem;
   overflow-x: auto;
   align-items: start;

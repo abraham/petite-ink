@@ -1,9 +1,4 @@
-import {
-  parseComparisonState,
-  sameIds,
-  serializeComparisonState,
-  type ComparisonState,
-} from './url-state.ts';
+import { parseComparisonState, sameIds, serializeComparisonState, type ComparisonState } from './url-state.ts';
 
 export type ComparisonListener = (state: ComparisonState, previous: ComparisonState) => void;
 

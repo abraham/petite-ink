@@ -36,9 +36,7 @@ function buildParadigmSelect(): HTMLSelectElement {
   return select;
 }
 
-export function createFrameworkPicker(
-  onToggle: (frameworkId: string, selected: boolean) => void,
-): FrameworkPicker {
+export function createFrameworkPicker(onToggle: (frameworkId: string, selected: boolean) => void): FrameworkPicker {
   const details = document.createElement('details');
   details.dataset.shell = 'picker';
   const summary = document.createElement('summary');
