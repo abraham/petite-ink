@@ -8,13 +8,14 @@ Compare micro, minimalist, classless, and semantic CSS frameworks side by side.
 
 ## Development
 
-Requires Node 26 (see `.nvmrc`). Scripts run as TypeScript directly through Node's type stripping.
+Requires Node 26 (see `package.json`). Scripts run as TypeScript directly through Node's type stripping.
 
 ```sh
 npm ci
 npm start           # build framework stylesheets and start the dev server
 npm run build       # production build in dist/
 npm run typecheck
+npm run format:check
 npm test            # unit tests
 npm run test:e2e    # Playwright tests (Chromium and WebKit)
 npm run validate    # check framework data against the installed packages

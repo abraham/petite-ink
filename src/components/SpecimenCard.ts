@@ -39,10 +39,7 @@ function codeBlock(text: string): HTMLPreElement {
   return pre;
 }
 
-function buildCodeViewer(
-  specimen: SpecimenDefinition,
-  frameworks: readonly FrameworkDefinition[],
-): HTMLDetailsElement {
+function buildCodeViewer(specimen: SpecimenDefinition, frameworks: readonly FrameworkDefinition[]): HTMLDetailsElement {
   const details = document.createElement('details');
   const summary = document.createElement('summary');
   summary.textContent = 'View HTML';

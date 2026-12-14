@@ -21,8 +21,7 @@ export function normalizeSelectorList(selectorText: string): string {
       );
       if (text && !seen.has(text)) {
         seen.add(text);
-        const parsedNode =
-          text === rawText ? transformed : selectorParser().astSync(text).nodes[0];
+        const parsedNode = text === rawText ? transformed : selectorParser().astSync(text).nodes[0];
         if (parsedNode) {
           nextSelectors.push(parsedNode);
         }
@@ -36,9 +35,7 @@ export function normalizeSelectorList(selectorText: string): string {
         const prefix = themeMatch[1];
         const rest = text.slice(prefix.length);
         const isDark = prefix.includes('dark') && !prefix.includes('no-dark');
-        const sandboxAttr = isDark
-          ? '[data-sandbox-theme="dark"]'
-          : '[data-sandbox-theme="light"]';
+        const sandboxAttr = isDark ? '[data-sandbox-theme="dark"]' : '[data-sandbox-theme="light"]';
 
         for (const variantPrefix of [`:host(${prefix})`, `:host(${sandboxAttr})`]) {
           const hostVariantText = `${variantPrefix}${rest}`;
@@ -71,9 +68,7 @@ export function scopeSelectorWithHostAttr(
   hostAttrSelector: string,
   stripColorModeUser = false,
 ): string {
-  const cleanedSource = stripColorModeUser
-    ? selectorText.replace(/\[color-mode=["']?user["']?\]/g, '')
-    : selectorText;
+  const cleanedSource = stripColorModeUser ? selectorText.replace(/\[color-mode=["']?user["']?\]/g, '') : selectorText;
 
   const processor = selectorParser((root) => {
     const nextSelectors: Selector[] = [];

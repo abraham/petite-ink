@@ -3,10 +3,7 @@ import { mountFrameworkTray } from './components/FrameworkTray.ts';
 import { mountHostThemeSwitcher } from './components/HostThemeSwitcher.ts';
 import { mountSizeChart } from './components/SizeChart.ts';
 import { mountSpecimenMatrix } from './components/SpecimenMatrix.ts';
-import {
-  createComparisonStore,
-  syncComparisonStoreWithLocation,
-} from './state/comparison-store.ts';
+import { createComparisonStore, syncComparisonStoreWithLocation } from './state/comparison-store.ts';
 import { parseComparisonState } from './state/url-state.ts';
 
 const store = createComparisonStore(parseComparisonState(location.search));

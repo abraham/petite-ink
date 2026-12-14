@@ -60,14 +60,10 @@ test.describe('framework contracts in Shadow DOM sandboxes', () => {
 
       await setSpecimenTheme(page, 'Dark');
       const dark = await paragraphLegibility(page, fw.id);
-      expect(contrastRatio(dark.text, dark.background), 'dark text contrast').toBeGreaterThanOrEqual(
-        MIN_TEXT_CONTRAST,
-      );
+      expect(contrastRatio(dark.text, dark.background), 'dark text contrast').toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
 
       if (flipsToDark(fw)) {
-        expect(luminance(dark.background), 'dark background is darker').toBeLessThan(
-          luminance(light.background),
-        );
+        expect(luminance(dark.background), 'dark background is darker').toBeLessThan(luminance(light.background));
         expect(luminance(dark.text), 'dark text is lighter').toBeGreaterThan(luminance(light.text));
       } else {
         expect(dark.background, 'no dark theme, so the background stays the same').toEqual(light.background);
@@ -90,9 +86,7 @@ test.describe('framework as the site host', () => {
       await expect(hostSelect).toBeVisible();
       await expect(hostSelect).toBeEnabled();
 
-      const dark = page
-        .getByRole('group', { name: 'Color scheme', exact: true })
-        .getByRole('button', { name: 'Dark' });
+      const dark = page.getByRole('group', { name: 'Color scheme', exact: true }).getByRole('button', { name: 'Dark' });
       await dark.click();
       await expect(dark).toHaveAttribute('aria-pressed', 'true');
     });

@@ -92,7 +92,7 @@ export async function paragraphLegibility(page: Page, frameworkId: string): Prom
       const layer = toRgba(getComputedStyle(node).backgroundColor);
       if (layer[3] > 0) layers.push(layer);
       if (layer[3] >= 1) break;
-      node = node.parentElement ?? ((node.getRootNode() as ShadowRoot).host ?? null);
+      node = node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null;
     }
     let background: [number, number, number, number] = [255, 255, 255, 1];
     for (const layer of layers.reverse()) background = over(layer, background);

@@ -1,11 +1,7 @@
 import { BASELINE_FRAMEWORKS } from './frameworks/baseline.ts';
 import { CLASSLESS_FRAMEWORKS } from './frameworks/classless.ts';
 import { MICRO_UTILITY_FRAMEWORKS } from './frameworks/micro-utility.ts';
-import {
-  COMPARISON_PRESETS,
-  DEFAULT_COMPARISON_IDS,
-  DEFAULT_HOST_FRAMEWORK_ID,
-} from './frameworks/presets.ts';
+import { COMPARISON_PRESETS, DEFAULT_COMPARISON_IDS, DEFAULT_HOST_FRAMEWORK_ID } from './frameworks/presets.ts';
 import { SEMANTIC_LIGHT_FRAMEWORKS } from './frameworks/semantic-light.ts';
 import type {
   ComparisonPreset,
@@ -39,6 +35,4 @@ export const FRAMEWORKS: readonly FrameworkDefinition[] = [
   ...MICRO_UTILITY_FRAMEWORKS,
 ];
 
-export const FRAMEWORK_MAP: ReadonlyMap<string, FrameworkDefinition> = new Map(
-  FRAMEWORKS.map((fw) => [fw.id, fw]),
-);
+export const FRAMEWORK_MAP: ReadonlyMap<string, FrameworkDefinition> = new Map(FRAMEWORKS.map((fw) => [fw.id, fw]));

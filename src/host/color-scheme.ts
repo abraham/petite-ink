@@ -3,11 +3,7 @@ import type { ForcedScheme } from './host-adapter.ts';
 
 export type ColorSchemePreference = 'system' | ForcedScheme;
 
-export const COLOR_SCHEME_PREFERENCES: readonly ColorSchemePreference[] = [
-  'system',
-  'light',
-  'dark',
-];
+export const COLOR_SCHEME_PREFERENCES: readonly ColorSchemePreference[] = ['system', 'light', 'dark'];
 
 /** Whether the framework's unmodified stylesheet can be forced into `scheme` regardless of the OS setting. */
 export function canForceScheme(fw: FrameworkDefinition, scheme: ForcedScheme): boolean {

@@ -34,9 +34,7 @@ async function writeOrVerifyFile(
   await writeFile(filePath, expectedContent, 'utf8');
 }
 
-export async function buildFrameworks(
-  options: BuildFrameworksOptions = {},
-): Promise<GeneratedMetricsFile> {
+export async function buildFrameworks(options: BuildFrameworksOptions = {}): Promise<GeneratedMetricsFile> {
   const check = options.check ?? false;
   const rootDir = options.rootDir ?? resolve(import.meta.dirname, '..');
   const outputDir = resolve(rootDir, 'public/frameworks');
@@ -112,9 +110,7 @@ export async function buildFrameworks(
 
   const validation = await validateFrameworks(rootDir);
   if (!validation.ok) {
-    const formatted = validation.issues
-      .map((i) => `[${i.category}] (${i.frameworkId}): ${i.message}`)
-      .join('\n  - ');
+    const formatted = validation.issues.map((i) => `[${i.category}] (${i.frameworkId}): ${i.message}`).join('\n  - ');
     throw new Error(`Framework contract validation failed:\n  - ${formatted}`);
   }
 

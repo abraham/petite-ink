@@ -94,12 +94,15 @@ test.describe('specimen workbench', () => {
     const picoButtons = page.locator('#specimen-buttons petite-sandbox[framework="pico"]');
     await expect(picoButtons.locator('button.secondary')).toHaveCount(0);
 
-    await page.getByRole('group', { name: 'Markup for all specimens' }).getByRole('button', { name: 'Idiomatic' }).click();
+    await page
+      .getByRole('group', { name: 'Markup for all specimens' })
+      .getByRole('button', { name: 'Idiomatic' })
+      .click();
     await expect(page).toHaveURL(/mode=idiomatic/);
     await expect(picoButtons.locator('button.secondary')).not.toHaveCount(0);
-    await expect(page.locator('#specimen-buttons [data-shell="cell-toolbar"]').filter({ hasText: 'Pico CSS' })).toContainText(
-      /\+\d+ class/,
-    );
+    await expect(
+      page.locator('#specimen-buttons [data-shell="cell-toolbar"]').filter({ hasText: 'Pico CSS' }),
+    ).toContainText(/\+\d+ class/);
   });
 
   test('renders every framework in iframes sized to their content', async ({ page }) => {

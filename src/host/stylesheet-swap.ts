@@ -2,11 +2,7 @@
  * Loads `href` into a new <link> placed after `current`, and removes `current`
  * only once the new sheet has loaded, so the page is never unstyled.
  */
-export function swapStylesheet(
-  current: HTMLLinkElement,
-  href: string,
-  signal: AbortSignal,
-): Promise<HTMLLinkElement> {
+export function swapStylesheet(current: HTMLLinkElement, href: string, signal: AbortSignal): Promise<HTMLLinkElement> {
   return new Promise((resolve, reject) => {
     const next = document.createElement('link');
     next.rel = 'stylesheet';

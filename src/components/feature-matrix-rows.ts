@@ -23,10 +23,10 @@ const DARK_MODE_LABELS: Readonly<Record<DarkModeStrategy, string>> = {
   'light-dark-fn': 'light-dark()',
 };
 
-const count = (pick: (m: FrameworkMetricsEntry) => number) => (
-  _fw: FrameworkDefinition,
-  m: FrameworkMetricsEntry | undefined,
-): string => (m ? pick(m).toLocaleString() : '—');
+const count =
+  (pick: (m: FrameworkMetricsEntry) => number) =>
+  (_fw: FrameworkDefinition, m: FrameworkMetricsEntry | undefined): string =>
+    m ? pick(m).toLocaleString() : '—';
 
 const feature = (label: string, key: FeatureKey, definition?: string): MatrixRow => ({
   label,
@@ -160,11 +160,7 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
         'stylesRoleButton',
         'Styles non-button elements given `role="button"`, such as links, to look like buttons.',
       ),
-      feature(
-        '[aria-busy="true"]',
-        'stylesAriaBusy',
-        'Shows a loading state on elements marked `aria-busy="true"`.',
-      ),
+      feature('[aria-busy="true"]', 'stylesAriaBusy', 'Shows a loading state on elements marked `aria-busy="true"`.'),
       feature(
         ':focus-visible',
         'stylesFocusVisible',

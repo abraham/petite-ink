@@ -7,11 +7,7 @@ import {
   type FrameworkFeatureMatrix,
 } from './feature-detector.ts';
 import { measureByteSizes, type ByteMetrics } from './metrics/byte-sizes.ts';
-import {
-  compareSpecificity,
-  computeSelectorSpecificity,
-  type SpecificityTuple,
-} from './metrics/specificity.ts';
+import { compareSpecificity, computeSelectorSpecificity, type SpecificityTuple } from './metrics/specificity.ts';
 
 export { measureByteSizes, type ByteMetrics, type SpecificityTuple };
 
@@ -42,10 +38,7 @@ export interface AnalyzeFrameworkCssResult {
   readonly minifiedCss: string;
 }
 
-export function analyzeFrameworkCss(
-  rawCss: string,
-  frameworkId = 'framework',
-): AnalyzeFrameworkCssResult {
+export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): AnalyzeFrameworkCssResult {
   const { sizes, minifiedCss } = measureByteSizes(rawCss, `${frameworkId}.css`);
   const catalog = detectFrameworkFeatures(rawCss);
 
@@ -85,8 +78,7 @@ export function analyzeFrameworkCss(
   });
 
   root.walkRules((rule: Rule) => {
-    const parentAtRule =
-      rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
+    const parentAtRule = rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
     if (parentAtRule === 'keyframes' || parentAtRule.endsWith('keyframes')) {
       return;
     }

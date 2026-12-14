@@ -1,16 +1,11 @@
-import type {
-  ByteMetrics,
-  FrameworkMetricsEntry,
-} from '../../scripts/lib/metrics-analyzer.ts';
+import type { ByteMetrics, FrameworkMetricsEntry } from '../../scripts/lib/metrics-analyzer.ts';
 import { FRAMEWORKS, type ComparisonPreset } from './frameworks.ts';
 import generated from './generated-metrics.json' with { type: 'json' };
 
 export type { ByteMetrics, FrameworkMetricsEntry };
 
 // JSON imports infer tuples as number[]; build-frameworks.ts writes this file from FrameworkMetricsEntry.
-const metricsById = generated.frameworks as unknown as Readonly<
-  Record<string, FrameworkMetricsEntry>
->;
+const metricsById = generated.frameworks as unknown as Readonly<Record<string, FrameworkMetricsEntry>>;
 
 export function frameworkMetrics(id: string): FrameworkMetricsEntry | undefined {
   return metricsById[id];
@@ -23,9 +18,7 @@ export function presetFrameworkIds(preset: ComparisonPreset): readonly string[] 
   }
   return FRAMEWORKS.flatMap((fw) => {
     const gzip = frameworkMetrics(fw.id)?.sizes.gzipBytes;
-    return fw.packageName !== null && gzip !== undefined && gzip < maxGzipBytes
-      ? [{ id: fw.id, gzip }]
-      : [];
+    return fw.packageName !== null && gzip !== undefined && gzip < maxGzipBytes ? [{ id: fw.id, gzip }] : [];
   })
     .sort((a, b) => a.gzip - b.gzip)
     .map(({ id }) => id);

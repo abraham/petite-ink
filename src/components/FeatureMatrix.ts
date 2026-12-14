@@ -45,8 +45,7 @@ function columnHeader(fw: FrameworkDefinition): HTMLTableCellElement {
 function buildTable(frameworks: readonly FrameworkDefinition[]): HTMLTableElement {
   const table = document.createElement('table');
   const caption = document.createElement('caption');
-  caption.textContent =
-    'Curated approach notes alongside counts and features detected from each stylesheet.';
+  caption.textContent = 'Curated approach notes alongside counts and features detected from each stylesheet.';
 
   const headRow = document.createElement('tr');
   const corner = cell('td', '');
@@ -70,10 +69,7 @@ function buildTable(frameworks: readonly FrameworkDefinition[]): HTMLTableElemen
       rowHeader.scope = 'row';
       define(rowHeader, row.label, row.definition);
       const tr = document.createElement('tr');
-      tr.append(
-        rowHeader,
-        ...frameworks.map((fw) => cell('td', row.value(fw, frameworkMetrics(fw.id)))),
-      );
+      tr.append(rowHeader, ...frameworks.map((fw) => cell('td', row.value(fw, frameworkMetrics(fw.id)))));
       tbody.append(tr);
     }
     table.append(tbody);
@@ -97,12 +93,10 @@ export function mountFeatureMatrix(mount: HTMLElement, store: ComparisonStore): 
   emptyMessage.textContent = 'Select frameworks to compare their approaches and features.';
 
   const render = (): void => {
-    const frameworks = store
-      .get()
-      .compare.flatMap((id) => {
-        const fw = FRAMEWORK_MAP.get(id);
-        return fw ? [fw] : [];
-      });
+    const frameworks = store.get().compare.flatMap((id) => {
+      const fw = FRAMEWORK_MAP.get(id);
+      return fw ? [fw] : [];
+    });
     scroller.replaceChildren(...(frameworks.length > 0 ? [buildTable(frameworks)] : []));
     scroller.hidden = frameworks.length === 0;
     emptyMessage.hidden = frameworks.length > 0;

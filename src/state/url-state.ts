@@ -1,8 +1,4 @@
-import {
-  DEFAULT_COMPARISON_IDS,
-  DEFAULT_HOST_FRAMEWORK_ID,
-  FRAMEWORK_MAP,
-} from '../data/frameworks.ts';
+import { DEFAULT_COMPARISON_IDS, DEFAULT_HOST_FRAMEWORK_ID, FRAMEWORK_MAP } from '../data/frameworks.ts';
 import { COLOR_SCHEME_PREFERENCES, type ColorSchemePreference } from '../host/color-scheme.ts';
 
 export type MarkupMode = 'semantic' | 'idiomatic';

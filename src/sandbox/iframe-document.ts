@@ -5,11 +5,7 @@ import type { ForcedScheme } from '../host/host-adapter.ts';
 import { SANDBOX_GUTTER } from './stylesheets.ts';
 
 function escapeAttribute(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
 function rootAttributes(fw: FrameworkDefinition, theme: ForcedScheme | null): string {
@@ -30,11 +26,7 @@ function rootAttributes(fw: FrameworkDefinition, theme: ForcedScheme | null): st
 }
 
 /** A standalone document that loads the framework's unmodified stylesheet. */
-export function buildSandboxSrcdoc(
-  fw: FrameworkDefinition,
-  bodyHtml: string,
-  theme: ForcedScheme | null,
-): string {
+export function buildSandboxSrcdoc(fw: FrameworkDefinition, bodyHtml: string, theme: ForcedScheme | null): string {
   const href = new URL(frameworkStylesheetHref(fw.id, 'raw'), location.href).href;
   return [
     '<!doctype html>',

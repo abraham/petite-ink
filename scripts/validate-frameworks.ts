@@ -8,11 +8,7 @@ import { validateFrameworkCatalogAgainstContracts } from './lib/validation/contr
 import { validateSpecimensAgainstCatalogs } from './lib/validation/specimen-checks.ts';
 import type { ValidationIssue, ValidationReport } from './lib/validation/types.ts';
 
-export {
-  validateFrameworkCatalogAgainstContracts,
-  type ValidationIssue,
-  type ValidationReport,
-};
+export { validateFrameworkCatalogAgainstContracts, type ValidationIssue, type ValidationReport };
 
 export async function validateFrameworks(
   rootDir: string = resolve(import.meta.dirname, '..'),
@@ -81,9 +77,7 @@ export async function validateFrameworks(
     issues.push(...validateFrameworkCatalogAgainstContracts(fw, analysis.catalog));
   }
 
-  issues.push(
-    ...validateSpecimensAgainstCatalogs(SPECIMENS, FRAMEWORK_MAP, catalogsByFramework),
-  );
+  issues.push(...validateSpecimensAgainstCatalogs(SPECIMENS, FRAMEWORK_MAP, catalogsByFramework));
 
   const metricsPath = resolve(rootDir, 'src/data/generated-metrics.json');
   try {
@@ -92,11 +86,7 @@ export async function validateFrameworks(
       frameworks?: Record<string, FrameworkMetricsEntry>;
     };
     const expectedJson = JSON.stringify({ frameworks: computedMetrics }, null, 2);
-    const actualJson = JSON.stringify(
-      { frameworks: existingParsed.frameworks ?? {} },
-      null,
-      2,
-    );
+    const actualJson = JSON.stringify({ frameworks: existingParsed.frameworks ?? {} }, null, 2);
     if (expectedJson !== actualJson) {
       issues.push({
         frameworkId: 'all',
@@ -128,8 +118,6 @@ if (import.meta.main) {
     }
     process.exitCode = 1;
   } else {
-    console.log(
-      `Validated ${FRAMEWORKS.length} frameworks and ${SPECIMENS.length} specimens with 0 issues.`,
-    );
+    console.log(`Validated ${FRAMEWORKS.length} frameworks and ${SPECIMENS.length} specimens with 0 issues.`);
   }
 }
