@@ -154,6 +154,18 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    skeleton: {
+      note: 'Uses Skeleton .button-primary and .button classes on buttons and links.',
+      requiredClasses: ['button', 'button-primary'],
+      html: `<div>
+  <p>
+    <button type="button" class="button-primary">Primary</button>
+    <button type="button">Default</button>
+    <a href="#action" class="button">Anchor .button</a>
+    <button type="button" disabled>Disabled</button>
+  </p>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
       requiredClasses: ['button'],
