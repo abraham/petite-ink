@@ -85,6 +85,17 @@ test.describe('framework as the site host', () => {
       const hostSelect = page.getByRole('combobox', { name: 'Style this site with' });
       await expect(hostSelect).toBeVisible();
       await expect(hostSelect).toBeEnabled();
+      const selectLayout = await hostSelect.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return { appearance: style.appearance, display: style.display };
+      });
+      if (selectLayout.appearance === 'base-select') {
+        expect(selectLayout.display).toMatch(/flex$/);
+      }
+
+      const widthSwitch = page.getByRole('switch', { name: 'Native framework width' });
+      const switchBox = await widthSwitch.boundingBox();
+      expect(switchBox?.width ?? 0).toBeGreaterThanOrEqual(12);
 
       const dark = page.getByRole('group', { name: 'Color scheme', exact: true }).getByRole('button', { name: 'Dark' });
       await dark.click();
