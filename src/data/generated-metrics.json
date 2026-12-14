@@ -15,6 +15,7 @@
         "selectorCount": 0,
         "declarationCount": 0,
         "importantCount": 0,
+        "vendorPrefixCount": 0,
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 0,
@@ -36,6 +37,10 @@
           0
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -53,7 +58,9 @@
         "stylesFieldset": false,
         "stylesKbdMark": false,
         "stylesBlockquote": false,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -64,6 +71,7 @@
     "modern-normalize": {
       "id": "modern-normalize",
       "version": "3.0.1",
+      "released": "2024-09-05",
       "license": "MIT",
       "sizes": {
         "rawBytes": 3338,
@@ -76,6 +84,7 @@
         "selectorCount": 34,
         "declarationCount": 31,
         "importantCount": 0,
+        "vendorPrefixCount": 5,
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 0,
@@ -97,6 +106,10 @@
           0.85
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -114,7 +127,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": false,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -125,6 +140,7 @@
     "modern": {
       "id": "modern",
       "version": "0.1.1",
+      "released": "2026-11-14",
       "license": "MIT",
       "sizes": {
         "rawBytes": 58446,
@@ -137,6 +153,7 @@
         "selectorCount": 376,
         "declarationCount": 976,
         "importantCount": 0,
+        "vendorPrefixCount": 6,
         "customPropertyCount": 76,
         "uniqueClassCount": 0,
         "mediaQueryCount": 8,
@@ -158,6 +175,10 @@
           0.22
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -175,7 +196,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": true,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -186,6 +209,7 @@
     "water": {
       "id": "water",
       "version": "2.1.1",
+      "released": "2021-08-11",
       "license": "MIT",
       "sizes": {
         "rawBytes": 32368,
@@ -198,6 +222,7 @@
         "selectorCount": 284,
         "declarationCount": 624,
         "importantCount": 0,
+        "vendorPrefixCount": 6,
         "customPropertyCount": 21,
         "uniqueClassCount": 0,
         "mediaQueryCount": 92,
@@ -219,6 +244,10 @@
           1.17
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-query",
       "features": {
         "darkModeSupport": true,
@@ -236,7 +265,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -247,6 +278,7 @@
     "simple": {
       "id": "simple",
       "version": "2.3.7",
+      "released": "2025-05-29",
       "license": "MIT",
       "sizes": {
         "rawBytes": 13764,
@@ -259,6 +291,7 @@
         "selectorCount": 185,
         "declarationCount": 310,
         "importantCount": 0,
+        "vendorPrefixCount": 2,
         "customPropertyCount": 16,
         "uniqueClassCount": 3,
         "mediaQueryCount": 7,
@@ -280,6 +313,10 @@
           1.3
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-query",
       "features": {
         "darkModeSupport": true,
@@ -297,7 +334,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": true,
         "stylesFormValidation": false,
@@ -308,6 +347,7 @@
     "sakura": {
       "id": "sakura",
       "version": "1.5.1",
+      "released": "2025-06-24",
       "license": "MIT",
       "sizes": {
         "rawBytes": 4098,
@@ -320,6 +360,7 @@
         "selectorCount": 77,
         "declarationCount": 109,
         "importantCount": 0,
+        "vendorPrefixCount": 1,
         "customPropertyCount": 0,
         "uniqueClassCount": 1,
         "mediaQueryCount": 2,
@@ -341,6 +382,10 @@
           1
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -358,7 +403,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": true,
         "stylesFormValidation": false,
@@ -369,6 +416,7 @@
     "mvp": {
       "id": "mvp",
       "version": "1.18.0",
+      "released": "2026-09-14",
       "license": "MIT",
       "sizes": {
         "rawBytes": 10264,
@@ -381,6 +429,7 @@
         "selectorCount": 133,
         "declarationCount": 271,
         "importantCount": 0,
+        "vendorPrefixCount": 1,
         "customPropertyCount": 23,
         "uniqueClassCount": 0,
         "mediaQueryCount": 4,
@@ -402,6 +451,10 @@
           1.65
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-and-attribute",
       "features": {
         "darkModeSupport": true,
@@ -419,7 +472,9 @@
         "stylesFieldset": false,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -430,6 +485,7 @@
     "newcss": {
       "id": "newcss",
       "version": "1.1.3",
+      "released": "2020-05-20",
       "license": "MIT",
       "sizes": {
         "rawBytes": 7107,
@@ -442,6 +498,7 @@
         "selectorCount": 130,
         "declarationCount": 157,
         "importantCount": 0,
+        "vendorPrefixCount": 0,
         "customPropertyCount": 12,
         "uniqueClassCount": 1,
         "mediaQueryCount": 1,
@@ -463,6 +520,10 @@
           1.07
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-query",
       "features": {
         "darkModeSupport": true,
@@ -480,7 +541,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -491,6 +554,7 @@
     "holiday": {
       "id": "holiday",
       "version": "0.11.6",
+      "released": "2026-05-08",
       "license": "MIT",
       "sizes": {
         "rawBytes": 25574,
@@ -503,6 +567,7 @@
         "selectorCount": 306,
         "declarationCount": 404,
         "importantCount": 9,
+        "vendorPrefixCount": 5,
         "customPropertyCount": 60,
         "uniqueClassCount": 3,
         "mediaQueryCount": 5,
@@ -524,6 +589,10 @@
           0.77
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-and-class",
       "features": {
         "darkModeSupport": true,
@@ -541,7 +610,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": true,
@@ -552,6 +623,7 @@
     "awsm": {
       "id": "awsm",
       "version": "3.0.7",
+      "released": "2020-09-12",
       "license": "MIT",
       "sizes": {
         "rawBytes": 16319,
@@ -564,6 +636,7 @@
         "selectorCount": 285,
         "declarationCount": 377,
         "importantCount": 0,
+        "vendorPrefixCount": 15,
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 5,
@@ -585,6 +658,10 @@
           1.67
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -602,7 +679,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -613,6 +692,7 @@
     "marx": {
       "id": "marx",
       "version": "5.3.2",
+      "released": "2026-08-21",
       "license": "MIT",
       "sizes": {
         "rawBytes": 21300,
@@ -625,6 +705,7 @@
         "selectorCount": 165,
         "declarationCount": 401,
         "importantCount": 1,
+        "vendorPrefixCount": 6,
         "customPropertyCount": 38,
         "uniqueClassCount": 0,
         "mediaQueryCount": 5,
@@ -646,6 +727,10 @@
           0.24
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -663,7 +748,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -674,6 +761,7 @@
     "bahunya": {
       "id": "bahunya",
       "version": "2.0.0",
+      "released": "2026-10-02",
       "license": "MIT",
       "sizes": {
         "rawBytes": 22971,
@@ -686,6 +774,7 @@
         "selectorCount": 327,
         "declarationCount": 519,
         "importantCount": 4,
+        "vendorPrefixCount": 6,
         "customPropertyCount": 40,
         "uniqueClassCount": 0,
         "mediaQueryCount": 6,
@@ -707,6 +796,10 @@
           1.97
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "attribute",
       "features": {
         "darkModeSupport": true,
@@ -724,7 +817,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": true,
         "stylesFormValidation": false,
@@ -735,6 +830,7 @@
     "tacit": {
       "id": "tacit",
       "version": "1.9.7",
+      "released": "2026-06-21",
       "license": "MIT",
       "sizes": {
         "rawBytes": 6180,
@@ -747,6 +843,7 @@
         "selectorCount": 197,
         "declarationCount": 194,
         "importantCount": 1,
+        "vendorPrefixCount": 0,
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 6,
@@ -768,6 +865,10 @@
           1.33
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -785,7 +886,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -796,6 +899,7 @@
     "almond": {
       "id": "almond",
       "version": "1.2.2",
+      "released": "2023-02-09",
       "license": "GPL-3.0-or-later",
       "sizes": {
         "rawBytes": 23784,
@@ -808,6 +912,7 @@
         "selectorCount": 256,
         "declarationCount": 479,
         "importantCount": 0,
+        "vendorPrefixCount": 21,
         "customPropertyCount": 39,
         "uniqueClassCount": 0,
         "mediaQueryCount": 2,
@@ -829,6 +934,10 @@
           1.15
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -846,7 +955,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": true,
@@ -857,6 +968,7 @@
     "concrete": {
       "id": "concrete",
       "version": "3.1.0",
+      "released": "2025-03-15",
       "license": "MIT",
       "sizes": {
         "rawBytes": 8196,
@@ -869,6 +981,7 @@
         "selectorCount": 77,
         "declarationCount": 115,
         "importantCount": 0,
+        "vendorPrefixCount": 4,
         "customPropertyCount": 6,
         "uniqueClassCount": 0,
         "mediaQueryCount": 1,
@@ -890,6 +1003,10 @@
           1.16
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-query",
       "features": {
         "darkModeSupport": true,
@@ -907,7 +1024,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": false,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -918,6 +1037,7 @@
     "bedrocss": {
       "id": "bedrocss",
       "version": "1.0.1",
+      "released": "2022-04-29",
       "license": "MIT",
       "sizes": {
         "rawBytes": 2039,
@@ -930,6 +1050,7 @@
         "selectorCount": 55,
         "declarationCount": 52,
         "importantCount": 6,
+        "vendorPrefixCount": 4,
         "customPropertyCount": 0,
         "uniqueClassCount": 6,
         "mediaQueryCount": 1,
@@ -951,6 +1072,10 @@
           0.73
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "color-scheme",
       "features": {
         "darkModeSupport": true,
@@ -968,7 +1093,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": false,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -979,6 +1106,7 @@
     "pico-classless": {
       "id": "pico-classless",
       "version": "2.1.1",
+      "released": "2025-03-15",
       "license": "MIT",
       "sizes": {
         "rawBytes": 79697,
@@ -991,6 +1119,7 @@
         "selectorCount": 633,
         "declarationCount": 1172,
         "importantCount": 20,
+        "vendorPrefixCount": 36,
         "customPropertyCount": 141,
         "uniqueClassCount": 1,
         "mediaQueryCount": 17,
@@ -1012,6 +1141,10 @@
           0.9
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-and-attribute",
       "features": {
         "darkModeSupport": true,
@@ -1029,7 +1162,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": true,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -1040,6 +1175,7 @@
     "pico": {
       "id": "pico",
       "version": "2.1.1",
+      "released": "2025-03-15",
       "license": "MIT",
       "sizes": {
         "rawBytes": 93407,
@@ -1052,6 +1188,7 @@
         "selectorCount": 715,
         "declarationCount": 1350,
         "importantCount": 20,
+        "vendorPrefixCount": 40,
         "customPropertyCount": 148,
         "uniqueClassCount": 13,
         "mediaQueryCount": 18,
@@ -1073,6 +1210,10 @@
           0.96
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "media-and-attribute",
       "features": {
         "darkModeSupport": true,
@@ -1090,7 +1231,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": true,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -1101,6 +1244,7 @@
     "blades": {
       "id": "blades",
       "version": "3.1.4",
+      "released": "2026-11-18",
       "license": "MIT",
       "sizes": {
         "rawBytes": 89256,
@@ -1113,6 +1257,7 @@
         "selectorCount": 814,
         "declarationCount": 1259,
         "importantCount": 22,
+        "vendorPrefixCount": 36,
         "customPropertyCount": 155,
         "uniqueClassCount": 21,
         "mediaQueryCount": 22,
@@ -1134,6 +1279,10 @@
           0.89
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -1151,7 +1300,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": true,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -1162,6 +1313,7 @@
     "oat": {
       "id": "oat",
       "version": "1.0.1",
+      "released": "2026-10-30",
       "license": "MIT",
       "sizes": {
         "rawBytes": 32147,
@@ -1174,6 +1326,7 @@
         "selectorCount": 377,
         "declarationCount": 933,
         "importantCount": 4,
+        "vendorPrefixCount": 2,
         "customPropertyCount": 81,
         "uniqueClassCount": 70,
         "mediaQueryCount": 4,
@@ -1195,6 +1348,10 @@
           0.51
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -1212,7 +1369,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -1229,6 +1388,7 @@
     "missing": {
       "id": "missing",
       "version": "1.3.0",
+      "released": "2026-04-15",
       "license": "BSD 2-Clause",
       "sizes": {
         "rawBytes": 76016,
@@ -1241,6 +1401,7 @@
         "selectorCount": 991,
         "declarationCount": 1694,
         "importantCount": 5,
+        "vendorPrefixCount": 7,
         "customPropertyCount": 340,
         "uniqueClassCount": 218,
         "mediaQueryCount": 10,
@@ -1262,6 +1423,10 @@
           0.39
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -1279,7 +1444,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": false,
@@ -1296,6 +1463,7 @@
     "nimble": {
       "id": "nimble",
       "version": "0.25.0",
+      "released": "2026-10-27",
       "license": "MIT",
       "sizes": {
         "rawBytes": 38838,
@@ -1308,6 +1476,7 @@
         "selectorCount": 242,
         "declarationCount": 560,
         "importantCount": 6,
+        "vendorPrefixCount": 9,
         "customPropertyCount": 34,
         "uniqueClassCount": 15,
         "mediaQueryCount": 4,
@@ -1329,6 +1498,10 @@
           0.45
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "light-dark-fn",
       "features": {
         "darkModeSupport": true,
@@ -1346,7 +1519,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": true,
         "stylesAriaBusy": true,
         "stylesFocusVisible": true,
         "stylesFormValidation": true,
@@ -1357,6 +1532,7 @@
     "chota": {
       "id": "chota",
       "version": "0.9.2",
+      "released": "2023-03-22",
       "license": "MIT",
       "sizes": {
         "rawBytes": 24120,
@@ -1369,6 +1545,7 @@
         "selectorCount": 247,
         "declarationCount": 525,
         "importantCount": 36,
+        "vendorPrefixCount": 164,
         "customPropertyCount": 14,
         "uniqueClassCount": 113,
         "mediaQueryCount": 9,
@@ -1390,6 +1567,10 @@
           0.37
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1407,7 +1588,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -1418,6 +1601,7 @@
     "milligram": {
       "id": "milligram",
       "version": "1.4.1",
+      "released": "2020-06-18",
       "license": "MIT",
       "sizes": {
         "rawBytes": 10620,
@@ -1430,6 +1614,7 @@
         "selectorCount": 237,
         "declarationCount": 209,
         "importantCount": 0,
+        "vendorPrefixCount": 1,
         "customPropertyCount": 0,
         "uniqueClassCount": 46,
         "mediaQueryCount": 2,
@@ -1451,6 +1636,10 @@
           0.78
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1468,7 +1657,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": false,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -1479,6 +1670,7 @@
     "pure": {
       "id": "pure",
       "version": "3.1.0",
+      "released": "2026-09-28",
       "license": "BSD-3-Clause",
       "sizes": {
         "rawBytes": 26207,
@@ -1491,6 +1683,7 @@
         "selectorCount": 388,
         "declarationCount": 346,
         "importantCount": 1,
+        "vendorPrefixCount": 8,
         "customPropertyCount": 0,
         "uniqueClassCount": 96,
         "mediaQueryCount": 1,
@@ -1512,6 +1705,10 @@
           0.54
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1529,7 +1726,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": false,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": true,
@@ -1540,6 +1739,7 @@
     "skeleton": {
       "id": "skeleton",
       "version": "2.0.4",
+      "released": "2015-07-30",
       "license": "MIT",
       "sizes": {
         "rawBytes": 11452,
@@ -1552,6 +1752,7 @@
         "selectorCount": 179,
         "declarationCount": 168,
         "importantCount": 0,
+        "vendorPrefixCount": 2,
         "customPropertyCount": 0,
         "uniqueClassCount": 41,
         "mediaQueryCount": 8,
@@ -1573,6 +1774,10 @@
           0.66
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1590,7 +1795,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": false,
         "stylesBlockquote": true,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -1601,6 +1808,7 @@
     "spectre": {
       "id": "spectre",
       "version": "0.5.9",
+      "released": "2020-07-02",
       "license": "MIT",
       "sizes": {
         "rawBytes": 62359,
@@ -1613,6 +1821,7 @@
         "selectorCount": 970,
         "declarationCount": 1509,
         "importantCount": 89,
+        "vendorPrefixCount": 100,
         "customPropertyCount": 0,
         "uniqueClassCount": 380,
         "mediaQueryCount": 5,
@@ -1634,6 +1843,10 @@
           0.38
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1651,7 +1864,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": true,
@@ -1662,6 +1877,7 @@
     "mini": {
       "id": "mini",
       "version": "3.0.1",
+      "released": "2018-10-27",
       "license": "MIT",
       "sizes": {
         "rawBytes": 55307,
@@ -1674,6 +1890,7 @@
         "selectorCount": 650,
         "declarationCount": 978,
         "importantCount": 56,
+        "vendorPrefixCount": 25,
         "customPropertyCount": 78,
         "uniqueClassCount": 198,
         "mediaQueryCount": 23,
@@ -1695,6 +1912,10 @@
           0.69
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1712,7 +1933,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": true,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": true,
@@ -1723,6 +1946,7 @@
     "picnic": {
       "id": "picnic",
       "version": "7.1.1",
+      "released": "2026-10-24",
       "license": "MIT",
       "sizes": {
         "rawBytes": 58815,
@@ -1735,6 +1959,7 @@
         "selectorCount": 994,
         "declarationCount": 1302,
         "importantCount": 0,
+        "vendorPrefixCount": 15,
         "customPropertyCount": 0,
         "uniqueClassCount": 627,
         "mediaQueryCount": 66,
@@ -1756,6 +1981,10 @@
           0.33
         ]
       },
+      "external": {
+        "imports": [],
+        "urls": []
+      },
       "detectedDarkMode": "none",
       "features": {
         "darkModeSupport": false,
@@ -1773,7 +2002,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": true,
+        "stylesTooltip": true,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,
@@ -1784,6 +2015,7 @@
     "papercss": {
       "id": "papercss",
       "version": "1.9.2",
+      "released": "2023-05-29",
       "license": "ISC",
       "sizes": {
         "rawBytes": 69392,
@@ -1796,6 +2028,7 @@
         "selectorCount": 829,
         "declarationCount": 1604,
         "importantCount": 0,
+        "vendorPrefixCount": 14,
         "customPropertyCount": 48,
         "uniqueClassCount": 352,
         "mediaQueryCount": 21,
@@ -1817,6 +2050,12 @@
           0.6
         ]
       },
+      "external": {
+        "imports": [
+          "https://fonts.googleapis.com/css?family=Neucha|Patrick+Hand+SC&display=swap"
+        ],
+        "urls": []
+      },
       "detectedDarkMode": "class",
       "features": {
         "darkModeSupport": true,
@@ -1834,7 +2073,9 @@
         "stylesFieldset": true,
         "stylesKbdMark": true,
         "stylesBlockquote": false,
+        "stylesTooltip": false,
         "stylesRoleButton": false,
+        "stylesRoleSwitch": false,
         "stylesAriaBusy": false,
         "stylesFocusVisible": false,
         "stylesFormValidation": false,

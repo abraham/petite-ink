@@ -1,4 +1,5 @@
 import { frameworkStylesheetHref } from '../data/framework-assets.ts';
+import { frameworkMetrics } from '../data/metrics.ts';
 
 // Stops the host page's inherited font, color, and color-scheme from leaking into the sandbox,
 // and paints a canvas so unstyled baselines stay legible in dark mode.
@@ -23,6 +24,7 @@ const FRAMEWORK_HOST_CSS = `${ISOLATION_CSS}
 
 let isolationSheet: CSSStyleSheet | null = null;
 const frameworkSheets = new Map<string, Promise<CSSStyleSheet>>();
+const linkedImports = new Set<string>();
 
 function getIsolationSheet(): CSSStyleSheet {
   if (!isolationSheet) {
@@ -41,8 +43,25 @@ async function fetchSandboxSheet(frameworkId: string): Promise<CSSStyleSheet> {
   return new CSSStyleSheet().replace(await response.text());
 }
 
+/**
+ * Constructable sheets ignore `@import`, so link a framework's remote imports (such as web fonts)
+ * into the document, where their @font-face rules also reach shadow trees.
+ */
+function linkExternalImports(frameworkId: string): void {
+  for (const href of frameworkMetrics(frameworkId)?.external.imports ?? []) {
+    if (linkedImports.has(href)) continue;
+    linkedImports.add(href);
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.dataset.frameworkImport = frameworkId;
+    document.head.append(link);
+  }
+}
+
 /** One parsed sheet per framework, shared by every sandbox that renders it. */
 export async function loadSandboxSheets(frameworkId: string): Promise<CSSStyleSheet[]> {
+  linkExternalImports(frameworkId);
   let sheet = frameworkSheets.get(frameworkId);
   if (!sheet) {
     sheet = fetchSandboxSheet(frameworkId);

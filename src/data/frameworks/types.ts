@@ -1,4 +1,4 @@
-export type FrameworkParadigm = 'baseline' | 'classless' | 'semantic-light' | 'micro-utility';
+export type FrameworkParadigm = 'baseline' | 'classless' | 'semantic-light' | 'micro-grid' | 'component-kit';
 
 export type DarkModeStrategy =
   | 'none'
@@ -9,8 +9,6 @@ export type DarkModeStrategy =
   | 'media-and-attribute'
   | 'media-and-class'
   | 'light-dark-fn';
-
-export type LayoutApproach = 'none' | 'centered-column' | 'css-grid-column' | 'semantic-grid' | 'flex-12-col';
 
 export interface HostThemeAdapter {
   /** Root attributes to set on <html> when this framework styles the host site */
@@ -39,9 +37,7 @@ export interface FrameworkDefinition {
   readonly repoUrl: string;
   readonly summary: string;
   readonly paradigm: FrameworkParadigm;
-  readonly paradigmLabel: string;
   readonly selectorStrategy: string;
-  readonly layoutApproach: LayoutApproach;
   readonly layoutSummary: string;
   readonly darkMode: DarkModeStrategy;
   readonly darkModeSummary: string;
@@ -59,7 +55,9 @@ export interface ComparisonPreset {
   readonly id: string;
   readonly label: string;
   readonly description: string;
+  /** A fixed list; when omitted, the preset selects every packaged framework matching the filters below. */
   readonly frameworkIds?: readonly string[];
-  /** Selects every packaged framework under this measured gzip size instead of a fixed list. */
+  readonly paradigm?: FrameworkParadigm;
+  /** Keeps frameworks under this measured gzip size, smallest first. */
   readonly maxGzipBytes?: number;
 }

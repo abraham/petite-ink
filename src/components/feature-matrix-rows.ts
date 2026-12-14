@@ -1,4 +1,4 @@
-import type { DarkModeStrategy, FrameworkDefinition } from '../data/frameworks.ts';
+import { PARADIGM_LABELS, type DarkModeStrategy, type FrameworkDefinition } from '../data/frameworks.ts';
 import { formatBytes, type FrameworkMetricsEntry } from '../data/metrics.ts';
 
 type FeatureKey = keyof FrameworkMetricsEntry['features'];
@@ -51,6 +51,21 @@ function formatMediaBreakdown(m: FrameworkMetricsEntry | undefined): string {
   return `${mediaQueryCount.toLocaleString()} (${parts.join(', ')})`;
 }
 
+function formatReleased(m: FrameworkMetricsEntry | undefined): string {
+  if (!m?.released) return '—';
+  return new Date(`${m.released}T00:00:00Z`).toLocaleDateString(undefined, {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
+}
+
+function formatExternal(m: FrameworkMetricsEntry | undefined): string {
+  if (!m) return '—';
+  const hosts = new Set([...m.external.imports, ...m.external.urls].map((url) => new URL(url, 'https://_').host));
+  return hosts.size > 0 ? [...hosts].join(', ') : 'None';
+}
+
 export const MATRIX_GROUPS: readonly MatrixGroup[] = [
   {
     label: 'Approach',
@@ -58,7 +73,7 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
       {
         label: 'Paradigm',
         definition: 'How much the framework expects you to add classes to plain HTML.',
-        value: (fw) => fw.paradigmLabel,
+        value: (fw) => PARADIGM_LABELS[fw.paradigm],
       },
       {
         label: 'Selector strategy',
@@ -78,6 +93,11 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
     label: 'Package',
     rows: [
       { label: 'Version', value: (_fw, m) => m?.version ?? '—' },
+      {
+        label: 'Released',
+        definition: 'When this version was published. Years without a release can mean the project is unmaintained.',
+        value: (_fw, m) => formatReleased(m),
+      },
       { label: 'License', value: (_fw, m) => m?.license ?? '—' },
     ],
   },
@@ -121,6 +141,12 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
         value: count((m) => m.ast.importantCount),
       },
       {
+        label: 'Vendor prefixes',
+        definition:
+          'Declarations using `-webkit-`, `-moz-`, `-ms-`, or `-o-` properties or values, mostly fallbacks for older browsers.',
+        value: count((m) => m.ast.vendorPrefixCount),
+      },
+      {
         label: 'Max specificity',
         definition:
           'The strongest single selector, as (IDs, classes/attributes/pseudo-classes, elements). Your selectors need at least this much weight to override every rule.',
@@ -131,6 +157,12 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
         definition:
           'Mean selector weight across the stylesheet, as (IDs, classes/attributes/pseudo-classes, elements).',
         value: (_fw, m) => (m ? `(${m.ast.averageSpecificity.join(', ')})` : '—'),
+      },
+      {
+        label: 'External requests',
+        definition:
+          'Hosts the stylesheet loads more files from through `@import` or `url()`. Their bytes aren’t counted in its size.',
+        value: (_fw, m) => formatExternal(m),
       },
     ],
   },
@@ -181,12 +213,27 @@ export const MATRIX_GROUPS: readonly MatrixGroup[] = [
     ],
   },
   {
+    label: 'Components',
+    rows: [
+      feature(
+        'Tooltips',
+        'stylesTooltip',
+        'Styles tooltip hooks such as `[data-tooltip]` or a `.tooltip` class. Some need the framework’s JavaScript.',
+      ),
+    ],
+  },
+  {
     label: 'Accessibility & states',
     rows: [
       feature(
         '[role="button"]',
         'stylesRoleButton',
         'Styles non-button elements given `role="button"`, such as links, to look like buttons.',
+      ),
+      feature(
+        '[role="switch"]',
+        'stylesRoleSwitch',
+        'Styles checkboxes marked `role="switch"` or `switch` as toggle switches.',
       ),
       feature('[aria-busy="true"]', 'stylesAriaBusy', 'Shows a loading state on elements marked `aria-busy="true"`.'),
       feature(

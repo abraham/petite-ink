@@ -12,14 +12,19 @@ export function frameworkMetrics(id: string): FrameworkMetricsEntry | undefined 
 }
 
 export function presetFrameworkIds(preset: ComparisonPreset): readonly string[] {
-  const { maxGzipBytes } = preset;
-  if (maxGzipBytes === undefined) {
-    return preset.frameworkIds ?? [];
+  const { frameworkIds, paradigm, maxGzipBytes } = preset;
+  if (frameworkIds) {
+    return frameworkIds;
   }
-  return FRAMEWORKS.flatMap((fw) => {
-    const gzip = frameworkMetrics(fw.id)?.sizes.gzipBytes;
-    return fw.packageName !== null && gzip !== undefined && gzip < maxGzipBytes ? [{ id: fw.id, gzip }] : [];
-  })
+  const matches = FRAMEWORKS.filter((fw) => fw.packageName !== null && (!paradigm || fw.paradigm === paradigm));
+  if (maxGzipBytes === undefined) {
+    return matches.map((fw) => fw.id);
+  }
+  return matches
+    .flatMap((fw) => {
+      const gzip = frameworkMetrics(fw.id)?.sizes.gzipBytes;
+      return gzip !== undefined && gzip < maxGzipBytes ? [{ id: fw.id, gzip }] : [];
+    })
     .sort((a, b) => a.gzip - b.gzip)
     .map(({ id }) => id);
 }
