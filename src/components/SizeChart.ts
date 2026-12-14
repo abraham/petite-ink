@@ -53,6 +53,14 @@ export function mountSizeChart(mount: HTMLElement, store: ComparisonStore): void
   const chart = document.createElement('ul');
   chart.dataset.shell = 'size-chart';
   chart.ariaLabel = 'Stylesheet sizes';
+  const legend = document.createElement('p');
+  legend.dataset.shell = 'size-legend';
+  const cssSwatch = span('size-swatch-css');
+  cssSwatch.ariaHidden = 'true';
+  const jsSwatch = span('size-swatch-js');
+  jsSwatch.ariaHidden = 'true';
+  legend.append(cssSwatch, ' CSS ', jsSwatch, ' Optional JS');
+
   const emptyMessage = document.createElement('p');
   emptyMessage.textContent = 'Select frameworks to compare their sizes.';
 
@@ -61,31 +69,47 @@ export function mountSizeChart(mount: HTMLElement, store: ComparisonStore): void
     for (const { key, button } of metricButtons) {
       button.ariaPressed = String(key === metric);
     }
-    const rows = compare.map((id) => ({
-      name: FRAMEWORK_MAP.get(id)?.name ?? id,
-      bytes: frameworkMetrics(id)?.sizes[metric] ?? 0,
-    }));
-    const max = Math.max(0, ...rows.map(({ bytes }) => bytes));
+    const rows = compare.map((id) => {
+      const m = frameworkMetrics(id);
+      return {
+        name: FRAMEWORK_MAP.get(id)?.name ?? id,
+        cssBytes: m?.sizes[metric] ?? 0,
+        jsBytes: m?.jsSizes?.[metric] ?? 0,
+      };
+    });
+    const max = Math.max(0, ...rows.map(({ cssBytes, jsBytes }) => cssBytes + jsBytes));
+    const hasOptionalJs = rows.some(({ jsBytes }) => jsBytes > 0);
 
     chart.replaceChildren(
-      ...rows.map(({ name, bytes }) => {
+      ...rows.map(({ name, cssBytes, jsBytes }) => {
         const fill = span('size-bar-fill');
-        fill.style.width = `${max > 0 ? (bytes / max) * 100 : 0}%`;
+        fill.style.width = `${max > 0 ? (cssBytes / max) * 100 : 0}%`;
         const track = span('size-bar-track');
         track.ariaHidden = 'true';
         track.append(fill);
+        if (jsBytes > 0) {
+          const jsFill = span('size-bar-js');
+          jsFill.style.width = `${max > 0 ? (jsBytes / max) * 100 : 0}%`;
+          track.append(jsFill);
+        }
+        const label = jsBytes > 0 ? `${formatBytes(cssBytes)} + ${formatBytes(jsBytes)} JS` : formatBytes(cssBytes);
+        const value = span('size-value', label);
+        if (jsBytes > 0) {
+          value.title = `${formatBytes(cssBytes)} CSS + ${formatBytes(jsBytes)} optional JS (${formatBytes(cssBytes + jsBytes)} total)`;
+        }
         const row = document.createElement('li');
         row.dataset.shell = 'size-row';
-        row.append(span('size-label', name), track, span('size-value', formatBytes(bytes)));
+        row.append(span('size-label', name), track, value);
         return row;
       }),
     );
     chart.hidden = rows.length === 0;
+    legend.hidden = rows.length === 0 || !hasOptionalJs;
     emptyMessage.hidden = rows.length > 0;
   }
 
   mount.setAttribute('aria-labelledby', HEADING_ID);
-  mount.replaceChildren(header, note, chart, emptyMessage);
+  mount.replaceChildren(header, note, chart, legend, emptyMessage);
   store.subscribe(render);
   render();
 }

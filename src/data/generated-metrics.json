@@ -18,7 +18,19 @@
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 0,
+        "mediaQueryBreakdown": {
+          "breakpoints": 0,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
+          0,
+          0,
+          0
+        ],
+        "averageSpecificity": [
           0,
           0,
           0
@@ -33,6 +45,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": false,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -66,10 +79,22 @@
         "customPropertyCount": 0,
         "uniqueClassCount": 0,
         "mediaQueryCount": 0,
+        "mediaQueryBreakdown": {
+          "breakpoints": 0,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           1,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          0.12,
+          0.85
         ]
       },
       "detectedDarkMode": "none",
@@ -81,6 +106,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,
@@ -114,10 +140,22 @@
         "customPropertyCount": 76,
         "uniqueClassCount": 0,
         "mediaQueryCount": 8,
+        "mediaQueryBreakdown": {
+          "breakpoints": 1,
+          "colorScheme": 0,
+          "reducedMotion": 3,
+          "print": 1,
+          "other": 3
+        },
         "maxSpecificity": [
           0,
           2,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          0.36,
+          0.22
         ]
       },
       "detectedDarkMode": "light-dark-fn",
@@ -129,6 +167,7 @@
         "cssLayers": true,
         "cssNesting": true,
         "stylesDialog": true,
+        "stylesPopover": true,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -162,10 +201,22 @@
         "customPropertyCount": 21,
         "uniqueClassCount": 0,
         "mediaQueryCount": 92,
+        "mediaQueryBreakdown": {
+          "breakpoints": 0,
+          "colorScheme": 91,
+          "reducedMotion": 0,
+          "print": 1,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           2,
           3
+        ],
+        "averageSpecificity": [
+          0,
+          0.42,
+          1.17
         ]
       },
       "detectedDarkMode": "media-query",
@@ -177,6 +228,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -210,10 +262,22 @@
         "customPropertyCount": 16,
         "uniqueClassCount": 3,
         "mediaQueryCount": 7,
+        "mediaQueryBreakdown": {
+          "breakpoints": 5,
+          "colorScheme": 1,
+          "reducedMotion": 0,
+          "print": 1,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           3,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          0.43,
+          1.3
         ]
       },
       "detectedDarkMode": "media-query",
@@ -225,6 +289,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,
@@ -258,10 +323,22 @@
         "customPropertyCount": 0,
         "uniqueClassCount": 1,
         "mediaQueryCount": 2,
+        "mediaQueryBreakdown": {
+          "breakpoints": 2,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           2,
           2
+        ],
+        "averageSpecificity": [
+          0,
+          0.61,
+          1
         ]
       },
       "detectedDarkMode": "none",
@@ -273,6 +350,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": false,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -306,10 +384,22 @@
         "customPropertyCount": 23,
         "uniqueClassCount": 0,
         "mediaQueryCount": 4,
+        "mediaQueryBreakdown": {
+          "breakpoints": 2,
+          "colorScheme": 1,
+          "reducedMotion": 1,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           3,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          0.33,
+          1.65
         ]
       },
       "detectedDarkMode": "media-and-attribute",
@@ -321,6 +411,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -354,10 +445,22 @@
         "customPropertyCount": 12,
         "uniqueClassCount": 1,
         "mediaQueryCount": 1,
+        "mediaQueryBreakdown": {
+          "breakpoints": 0,
+          "colorScheme": 1,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           2,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          0.32,
+          1.07
         ]
       },
       "detectedDarkMode": "media-query",
@@ -369,6 +472,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -402,10 +506,22 @@
         "customPropertyCount": 60,
         "uniqueClassCount": 3,
         "mediaQueryCount": 5,
+        "mediaQueryBreakdown": {
+          "breakpoints": 1,
+          "colorScheme": 2,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 2
+        },
         "maxSpecificity": [
           0,
           4,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          0.96,
+          0.77
         ]
       },
       "detectedDarkMode": "media-and-class",
@@ -417,6 +533,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -450,10 +567,22 @@
         "customPropertyCount": 141,
         "uniqueClassCount": 1,
         "mediaQueryCount": 17,
+        "mediaQueryBreakdown": {
+          "breakpoints": 12,
+          "colorScheme": 1,
+          "reducedMotion": 3,
+          "print": 0,
+          "other": 1
+        },
         "maxSpecificity": [
           0,
           5,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          1.35,
+          0.9
         ]
       },
       "detectedDarkMode": "media-and-attribute",
@@ -465,6 +594,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,
@@ -498,10 +628,22 @@
         "customPropertyCount": 148,
         "uniqueClassCount": 13,
         "mediaQueryCount": 18,
+        "mediaQueryBreakdown": {
+          "breakpoints": 13,
+          "colorScheme": 1,
+          "reducedMotion": 3,
+          "print": 0,
+          "other": 1
+        },
         "maxSpecificity": [
           0,
           6,
           2
+        ],
+        "averageSpecificity": [
+          0,
+          1.51,
+          0.96
         ]
       },
       "detectedDarkMode": "media-and-attribute",
@@ -513,6 +655,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,
@@ -546,10 +689,22 @@
         "customPropertyCount": 155,
         "uniqueClassCount": 21,
         "mediaQueryCount": 22,
+        "mediaQueryBreakdown": {
+          "breakpoints": 16,
+          "colorScheme": 2,
+          "reducedMotion": 3,
+          "print": 0,
+          "other": 1
+        },
         "maxSpecificity": [
           0,
           6,
           2
+        ],
+        "averageSpecificity": [
+          0,
+          1.45,
+          0.89
         ]
       },
       "detectedDarkMode": "light-dark-fn",
@@ -561,6 +716,7 @@
         "cssLayers": false,
         "cssNesting": true,
         "stylesDialog": true,
+        "stylesPopover": true,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,
@@ -594,10 +750,22 @@
         "customPropertyCount": 81,
         "uniqueClassCount": 70,
         "mediaQueryCount": 4,
+        "mediaQueryBreakdown": {
+          "breakpoints": 3,
+          "colorScheme": 0,
+          "reducedMotion": 1,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           3,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          1.02,
+          0.51
         ]
       },
       "detectedDarkMode": "light-dark-fn",
@@ -609,6 +777,7 @@
         "cssLayers": true,
         "cssNesting": true,
         "stylesDialog": true,
+        "stylesPopover": true,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -622,6 +791,12 @@
         "stylesFormValidation": true,
         "prefersReducedMotion": true,
         "rtlSupport": true
+      },
+      "jsSizes": {
+        "rawBytes": 11021,
+        "minifiedBytes": 11021,
+        "gzipBytes": 3960,
+        "brotliBytes": 3466
       }
     },
     "missing": {
@@ -642,10 +817,22 @@
         "customPropertyCount": 340,
         "uniqueClassCount": 218,
         "mediaQueryCount": 10,
+        "mediaQueryBreakdown": {
+          "breakpoints": 5,
+          "colorScheme": 0,
+          "reducedMotion": 1,
+          "print": 3,
+          "other": 1
+        },
         "maxSpecificity": [
           1,
           1,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          1.03,
+          0.39
         ]
       },
       "detectedDarkMode": "light-dark-fn",
@@ -657,6 +844,7 @@
         "cssLayers": false,
         "cssNesting": true,
         "stylesDialog": true,
+        "stylesPopover": true,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -670,6 +858,12 @@
         "stylesFormValidation": false,
         "prefersReducedMotion": true,
         "rtlSupport": true
+      },
+      "jsSizes": {
+        "rawBytes": 2096,
+        "minifiedBytes": 2096,
+        "gzipBytes": 902,
+        "brotliBytes": 733
       }
     },
     "nimble": {
@@ -690,10 +884,22 @@
         "customPropertyCount": 34,
         "uniqueClassCount": 15,
         "mediaQueryCount": 4,
+        "mediaQueryBreakdown": {
+          "breakpoints": 1,
+          "colorScheme": 0,
+          "reducedMotion": 1,
+          "print": 2,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           6,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          0.57,
+          0.45
         ]
       },
       "detectedDarkMode": "light-dark-fn",
@@ -705,6 +911,7 @@
         "cssLayers": true,
         "cssNesting": false,
         "stylesDialog": true,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": true,
@@ -738,10 +945,22 @@
         "customPropertyCount": 14,
         "uniqueClassCount": 113,
         "mediaQueryCount": 9,
+        "mediaQueryBreakdown": {
+          "breakpoints": 8,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 1,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           3,
           0
+        ],
+        "averageSpecificity": [
+          0,
+          1.09,
+          0.37
         ]
       },
       "detectedDarkMode": "none",
@@ -753,6 +972,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -786,10 +1006,22 @@
         "customPropertyCount": 0,
         "uniqueClassCount": 46,
         "mediaQueryCount": 2,
+        "mediaQueryBreakdown": {
+          "breakpoints": 2,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           4,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          1.6,
+          0.78
         ]
       },
       "detectedDarkMode": "none",
@@ -801,6 +1033,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": false,
         "stylesProgress": false,
         "stylesMeter": false,
@@ -834,10 +1067,22 @@
         "customPropertyCount": 0,
         "uniqueClassCount": 96,
         "mediaQueryCount": 1,
+        "mediaQueryBreakdown": {
+          "breakpoints": 1,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
         "maxSpecificity": [
           0,
           5,
           1
+        ],
+        "averageSpecificity": [
+          0,
+          1.53,
+          0.54
         ]
       },
       "detectedDarkMode": "none",
@@ -849,6 +1094,7 @@
         "cssLayers": false,
         "cssNesting": false,
         "stylesDialog": false,
+        "stylesPopover": false,
         "stylesDetailsSummary": true,
         "stylesProgress": true,
         "stylesMeter": false,

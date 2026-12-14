@@ -10,6 +10,7 @@ export interface FrameworkFeatureMatrix {
   readonly cssLayers: boolean;
   readonly cssNesting: boolean;
   readonly stylesDialog: boolean;
+  readonly stylesPopover: boolean;
   readonly stylesDetailsSummary: boolean;
   readonly stylesProgress: boolean;
   readonly stylesMeter: boolean;
@@ -135,6 +136,7 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     cssLayers: hasCssLayers,
     cssNesting: hasCssNesting,
     stylesDialog: tags.has('dialog'),
+    stylesPopover: attributes.has('popover') || pseudos.has(':popover-open'),
     stylesDetailsSummary: tags.has('details') || tags.has('summary'),
     stylesProgress: tags.has('progress'),
     stylesMeter: tags.has('meter'),

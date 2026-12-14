@@ -37,6 +37,7 @@ describe('detectFrameworkFeatures', () => {
   it('detects styled native elements and states', () => {
     const { features } = detectFrameworkFeatures(`
       dialog { padding: 1rem; }
+      [popover] { border: 1px solid; }
       summary { cursor: pointer; }
       progress, meter { width: 100%; }
       td { padding: 0; }
@@ -52,6 +53,7 @@ describe('detectFrameworkFeatures', () => {
     `);
     expect(features).toMatchObject({
       stylesDialog: true,
+      stylesPopover: true,
       stylesDetailsSummary: true,
       stylesProgress: true,
       stylesMeter: true,

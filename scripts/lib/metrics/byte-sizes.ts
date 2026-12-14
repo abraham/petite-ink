@@ -51,3 +51,27 @@ export function measureByteSizes(
     minifiedCss: minBuffer.toString('utf8'),
   };
 }
+
+export function measureAssetByteSizes(rawContent: string): ByteMetrics {
+  if (!rawContent.trim()) {
+    return {
+      rawBytes: 0,
+      minifiedBytes: 0,
+      gzipBytes: 0,
+      brotliBytes: 0,
+    };
+  }
+  const buffer = Buffer.from(rawContent, 'utf8');
+  const gzipBuffer = gzipSync(buffer, { level: 9 });
+  const brotliBuffer = brotliCompressSync(buffer, {
+    params: {
+      [zlibConstants.BROTLI_PARAM_QUALITY]: 11,
+    },
+  });
+  return {
+    rawBytes: buffer.byteLength,
+    minifiedBytes: buffer.byteLength,
+    gzipBytes: gzipBuffer.byteLength,
+    brotliBytes: brotliBuffer.byteLength,
+  };
+}

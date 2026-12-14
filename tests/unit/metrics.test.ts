@@ -1,7 +1,7 @@
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib';
 import selectorParser from 'postcss-selector-parser';
 import { describe, expect, it } from 'vitest';
-import { analyzeFrameworkCss, measureByteSizes } from '../../scripts/lib/metrics-analyzer.ts';
+import { analyzeFrameworkCss, measureAssetByteSizes, measureByteSizes } from '../../scripts/lib/metrics-analyzer.ts';
 import { computeSelectorSpecificity } from '../../scripts/lib/metrics/specificity.ts';
 
 function specificity(selector: string): readonly number[] {
@@ -58,17 +58,44 @@ describe('analyzeFrameworkCss', () => {
       body, main { margin: 0 !important; color: var(--fg); }
       #app .card { --gap: 2rem; }
       @media (min-width: 40rem) { .card { padding: var(--gap); } }
+      @media (prefers-color-scheme: dark) { :root { --fg: #fff; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+      @media print { body { color: black; } }
+      @media (hover: hover) { a:hover { opacity: 0.8; } }
       @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     `);
     expect(metrics.ast).toEqual({
-      ruleCount: 4,
-      selectorCount: 5,
-      declarationCount: 8,
+      ruleCount: 8,
+      selectorCount: 9,
+      declarationCount: 12,
       importantCount: 1,
       customPropertyCount: 2,
       uniqueClassCount: 1,
-      mediaQueryCount: 1,
+      mediaQueryCount: 5,
+      mediaQueryBreakdown: {
+        breakpoints: 1,
+        colorScheme: 1,
+        reducedMotion: 1,
+        print: 1,
+        other: 1,
+      },
       maxSpecificity: [1, 1, 0],
+      averageSpecificity: [0.11, 0.56, 0.44],
+    });
+  });
+
+  it('measures raw, gzip, and brotli sizes for optional JS assets', () => {
+    const js = 'export function init(){return "hello world".repeat(10);}\n';
+    const sizes = measureAssetByteSizes(js);
+    expect(sizes.rawBytes).toBe(Buffer.byteLength(js));
+    expect(sizes.minifiedBytes).toBe(sizes.rawBytes);
+    expect(sizes.gzipBytes).toBeGreaterThan(0);
+    expect(sizes.brotliBytes).toBeGreaterThan(0);
+    expect(measureAssetByteSizes('   ')).toEqual({
+      rawBytes: 0,
+      minifiedBytes: 0,
+      gzipBytes: 0,
+      brotliBytes: 0,
     });
   });
 
