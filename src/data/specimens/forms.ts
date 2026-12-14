@@ -101,6 +101,37 @@ export const formsSpecimen: SpecimenDefinition = {
   </fieldset>
 </form>`,
     },
+    blades: {
+      note: 'Uses Blades .grid, .has-float-label fields, [role="switch"], and [aria-invalid].',
+      requiredClasses: ['grid', 'has-float-label'],
+      requiredAttributes: ['role=switch', 'aria-invalid=true', 'aria-invalid=false'],
+      html: `<form onsubmit="return false">
+  <fieldset>
+    <legend>Account Preferences</legend>
+    <div class="grid">
+      <label class="has-float-label">
+        <span>Full Name</span>
+        <input type="text" value="Ada Lovelace" placeholder="Ada Lovelace" aria-invalid="false" />
+      </label>
+      <label class="has-float-label">
+        <span>Role</span>
+        <select>
+          <option>Systems Architect</option>
+          <option>Design Engineer</option>
+        </select>
+      </label>
+    </div>
+    <label class="has-float-label">
+      <span>Invalid Handle</span>
+      <input type="text" value="@ada!" placeholder="@handle" aria-invalid="true" />
+    </label>
+    <fieldset>
+      <label><input type="checkbox" checked /> Enable telemetry</label>
+      <label><input type="checkbox" role="switch" checked /> Dark appearance</label>
+    </fieldset>
+  </fieldset>
+</form>`,
+    },
     oat: {
       note: 'Uses Oat [data-field], [data-hint], [role="switch"], and [aria-invalid="true"].',
       requiredAttributes: ['data-field', 'data-hint', 'role=switch', 'aria-invalid=true'],
