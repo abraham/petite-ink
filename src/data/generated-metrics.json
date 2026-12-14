@@ -480,6 +480,54 @@
         "rtlSupport": true
       }
     },
+    "blades": {
+      "id": "blades",
+      "version": "3.1.4",
+      "license": "MIT",
+      "sizes": {
+        "rawBytes": 89256,
+        "minifiedBytes": 77947,
+        "gzipBytes": 12414,
+        "brotliBytes": 10908
+      },
+      "ast": {
+        "ruleCount": 441,
+        "selectorCount": 814,
+        "declarationCount": 1259,
+        "importantCount": 22,
+        "customPropertyCount": 155,
+        "uniqueClassCount": 21,
+        "mediaQueryCount": 22,
+        "maxSpecificity": [
+          0,
+          6,
+          2
+        ]
+      },
+      "detectedDarkMode": "light-dark-fn",
+      "features": {
+        "darkModeSupport": true,
+        "fluidTypography": false,
+        "systemFontStack": true,
+        "cssCustomProperties": true,
+        "cssLayers": false,
+        "cssNesting": true,
+        "stylesDialog": true,
+        "stylesDetailsSummary": true,
+        "stylesProgress": true,
+        "stylesMeter": false,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": true,
+        "stylesBlockquote": true,
+        "stylesRoleButton": true,
+        "stylesAriaBusy": true,
+        "stylesFocusVisible": true,
+        "stylesFormValidation": true,
+        "prefersReducedMotion": true,
+        "rtlSupport": true
+      }
+    },
     "oat": {
       "id": "oat",
       "version": "1.0.1",

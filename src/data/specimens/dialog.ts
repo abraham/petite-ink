@@ -48,5 +48,28 @@ export const dialogSpecimen: SpecimenDefinition = {
   </dialog>
 </div>`,
     },
+    blades: {
+      note: 'Uses Blades rel="prev" close button and .secondary for the cancel action.',
+      requiredClasses: ['secondary'],
+      requiredAttributes: ['rel=prev'],
+      html: `<div>
+  <p>Page content behind the dialog.</p>
+  <dialog open>
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev"></button>
+        <h3>Delete this comparison?</h3>
+      </header>
+      <p>The selected frameworks and presets will be cleared. This can't be undone.</p>
+      <footer>
+        <form method="dialog">
+          <button class="secondary" value="cancel">Cancel</button>
+          <button value="confirm">Delete</button>
+        </form>
+      </footer>
+    </article>
+  </dialog>
+</div>`,
+    },
   },
 };

@@ -42,6 +42,24 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    blades: {
+      note: 'Uses Blades .secondary, .contrast, .outline classes and [aria-busy="true"].',
+      requiredClasses: ['secondary', 'contrast', 'outline'],
+      requiredAttributes: ['role=button', 'aria-busy=true'],
+      html: `<div>
+  <p>
+    <button type="button">Primary</button>
+    <button type="button" class="secondary">Secondary</button>
+    <button type="button" class="contrast">Contrast</button>
+    <button type="button" class="outline">Outline</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <a href="#action" role="button" class="secondary outline">Anchor Button</a>
+    <button type="button" aria-busy="true">Processing</button>
+  </p>
+</div>`,
+    },
     oat: {
       note: 'Uses Oat data-variant="secondary|danger" and .outline / .ghost / .small modifiers.',
       requiredClasses: ['outline', 'ghost', 'small'],
