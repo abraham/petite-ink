@@ -142,5 +142,19 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    picnic: {
+      note: 'Uses Picnic CSS .label status badges (.success, .warning) alongside <progress>.',
+      requiredClasses: ['label', 'success', 'warning'],
+      html: `<div>
+  <p>
+    <span class="label">Default</span>
+    <span class="label success">Verified</span>
+    <span class="label warning">7.2 KB</span>
+  </p>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
   },
 };

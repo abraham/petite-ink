@@ -126,4 +126,25 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
     optionalJsNote: '0 B',
     hostAdapter: {},
   },
+  {
+    id: 'picnic',
+    name: 'Picnic CSS',
+    packageName: 'picnic',
+    stylesheetPath: 'picnic.css',
+    homepageUrl: 'https://picnicss.com/',
+    repoUrl: 'https://github.com/franciscop/picnic',
+    summary:
+      'Lightweight CSS library with semantic element defaults, CSS-only modals/tabs/tooltips, and a responsive flex grid.',
+    paradigm: 'micro-utility',
+    paradigmLabel: 'Micro Utility / Component',
+    selectorStrategy:
+      'Styled HTML tags + concise classes (.button, .success, .warning, .error, .card, .label, .checkable, .flex)',
+    layoutApproach: 'flex-12-col',
+    layoutSummary:
+      'Responsive Flexbox grid (.flex, .one..twelve, .half/.third/.fourth, breakpoint suffixes -500..-2000).',
+    darkMode: 'none',
+    darkModeSummary: 'Light-only hardcoded palette (#0074d9 primary, #111 text).',
+    optionalJsNote: '0 B',
+    hostAdapter: {},
+  },
 ];

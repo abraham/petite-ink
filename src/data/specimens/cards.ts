@@ -99,6 +99,21 @@ export const cardsSpecimen: SpecimenDefinition = {
   </div>
 </div>`,
     },
+    picnic: {
+      note: 'Uses Picnic CSS .card with semantic <header>, <section>, and <footer> slots.',
+      requiredClasses: ['card'],
+      html: `<article class="card">
+  <header>
+    <h3>Picnic CSS .card</h3>
+  </header>
+  <section>
+    <p>Clean bordered card surface using Picnic's <code>.card</code> class.</p>
+  </section>
+  <footer>
+    <small>Updated 2 hours ago</small>
+  </footer>
+</article>`,
+    },
     simple: {
       note: 'Uses Simple.css .notice callout alongside <article>.',
       requiredClasses: ['notice'],

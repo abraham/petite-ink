@@ -205,6 +205,21 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </div>
 </div>`,
     },
+    picnic: {
+      note: 'Uses Picnic CSS .success, .warning, .error, .pseudo, and .button classes.',
+      requiredClasses: ['success', 'warning', 'error', 'pseudo', 'button'],
+      html: `<div>
+  <p>
+    <button type="button">Primary</button>
+    <button type="button" class="success">Success</button>
+    <button type="button" class="warning">Warning</button>
+    <button type="button" class="error">Error</button>
+    <button type="button" class="pseudo">Pseudo</button>
+    <button type="button" disabled>Disabled</button>
+    <a href="#action" class="button">Anchor .button</a>
+  </p>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
       requiredClasses: ['button'],

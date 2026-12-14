@@ -261,5 +261,25 @@ export const formsSpecimen: SpecimenDefinition = {
   <button type="submit" class="btn btn-primary">Save</button>
 </form>`,
     },
+    picnic: {
+      note: 'Uses Picnic CSS .flex.two grid and .checkable spans for custom checkboxes and radios.',
+      requiredClasses: ['flex', 'two', 'checkable'],
+      html: `<form onsubmit="return false">
+  <div class="flex two">
+    <label>Full Name <input type="text" placeholder="Ada Lovelace" /></label>
+    <label>Role
+      <select>
+        <option>Systems Architect</option>
+        <option>Design Engineer</option>
+      </select>
+    </label>
+  </div>
+  <p>
+    <label><input type="checkbox" checked /><span class="checkable">Enable telemetry</span></label>
+    <label><input type="radio" name="picnic-tier" checked /><span class="checkable">Standard</span></label>
+  </p>
+  <button type="submit">Save</button>
+</form>`,
+    },
   },
 };

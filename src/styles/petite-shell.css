@@ -60,6 +60,16 @@ header[data-shell] {
   padding-block: 0;
 }
 
+/* Prevent frameworks like Picnic CSS (`nav { position: fixed; top: 0; z-index: 10000 }`) from detaching the page nav */
+nav[data-shell='page-nav'] {
+  position: static;
+  height: auto;
+  width: auto;
+  z-index: auto;
+  background: transparent;
+  box-shadow: none;
+}
+
 /* 2. Site Header & Global Host Theme Toolbar */
 :where([data-shell='header-bar']) {
   display: flex;
@@ -135,6 +145,14 @@ header[data-shell] {
 
 :where([data-shell='control-field']) :where(input:not([type='checkbox'], [type='radio'], [type='range']), button) {
   width: auto;
+}
+
+/* Keep shell checkboxes visible when frameworks like Picnic hide bare inputs (`opacity: 0; width: 0; position: absolute`) */
+:is([data-shell='control-field'], [data-shell='picker-option']) > input[type='checkbox'] {
+  position: static;
+  opacity: 1;
+  min-width: 1em;
+  min-height: 1em;
 }
 
 /* Outranks framework `select { width: 100% }`, which overflows inline labels. */
