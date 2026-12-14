@@ -22,6 +22,7 @@ export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
       'bahunya',
       'tacit',
       'almond',
+      'concrete',
       'pico-classless',
     ],
   },
