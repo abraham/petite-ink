@@ -24,6 +24,7 @@ export interface AstMetrics {
   readonly selectorCount: number;
   readonly declarationCount: number;
   readonly importantCount: number;
+  readonly vendorPrefixCount: number;
   readonly customPropertyCount: number;
   readonly uniqueClassCount: number;
   readonly mediaQueryCount: number;
@@ -32,25 +33,51 @@ export interface AstMetrics {
   readonly averageSpecificity: SpecificityTuple;
 }
 
+export interface ExternalResources {
+  /** Absolute `@import` URLs, which constructable Shadow DOM stylesheets ignore. */
+  readonly imports: readonly string[];
+  /** Other absolute `url()` references, such as fonts and images. */
+  readonly urls: readonly string[];
+}
+
 export interface FrameworkMetricsEntry {
   readonly id: string;
   readonly version: string;
+  /** Publish date (YYYY-MM-DD) of the installed version. */
+  readonly released?: string;
   readonly license: string;
   readonly sizes: ByteMetrics;
   readonly jsSizes?: ByteMetrics;
   readonly ast: AstMetrics;
+  readonly external: ExternalResources;
   readonly detectedDarkMode: DarkModeStrategy;
   readonly features: FrameworkFeatureMatrix;
 }
 
 export interface AnalyzeFrameworkCssResult {
-  readonly metrics: Omit<FrameworkMetricsEntry, 'id' | 'version' | 'license'>;
+  readonly metrics: Omit<FrameworkMetricsEntry, 'id' | 'version' | 'released' | 'license'>;
   readonly catalog: ExtractedSelectorCatalog;
   readonly minifiedCss: string;
 }
 
 function round2(value: number): number {
   return Math.round(value * 100) / 100;
+}
+
+const VENDOR_PREFIX = /^-(?:webkit|moz|ms|o)-/i;
+const VENDOR_PREFIXED_VALUE = /(?:^|[\s,(])-(?:webkit|moz|ms|o)-/i;
+const ABSOLUTE_URL = /^(?:https?:)?\/\//i;
+
+function isVendorPrefixed(decl: Declaration): boolean {
+  return !decl.prop.startsWith('--') && (VENDOR_PREFIX.test(decl.prop) || VENDOR_PREFIXED_VALUE.test(decl.value));
+}
+
+function urlsIn(value: string): string[] {
+  return [...value.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi)].map((m) => m[2]!.trim());
+}
+
+function importUrl(params: string): string | undefined {
+  return /^\s*(?:url\(\s*)?(["']?)([^"')\s]+)\1/i.exec(params)?.[2];
 }
 
 function classifyMediaQuery(params: string): keyof MediaQueryBreakdown {
@@ -74,6 +101,7 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
           selectorCount: 0,
           declarationCount: 0,
           importantCount: 0,
+          vendorPrefixCount: 0,
           customPropertyCount: 0,
           uniqueClassCount: 0,
           mediaQueryCount: 0,
@@ -87,6 +115,7 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
           maxSpecificity: [0, 0, 0],
           averageSpecificity: [0, 0, 0],
         },
+        external: { imports: [], urls: [] },
         detectedDarkMode: catalog.detectedDarkMode,
         features: catalog.features,
       },
@@ -101,6 +130,9 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
   let parsedSelectorCount = 0;
   let declarationCount = 0;
   let importantCount = 0;
+  let vendorPrefixCount = 0;
+  const externalImports = new Set<string>();
+  const externalUrls = new Set<string>();
   let mediaQueryCount = 0;
   const mediaQueryBreakdown = {
     breakpoints: 0,
@@ -118,6 +150,11 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
   root.walkAtRules('media', (atRule: AtRule) => {
     mediaQueryCount++;
     mediaQueryBreakdown[classifyMediaQuery(atRule.params)]++;
+  });
+
+  root.walkAtRules('import', (atRule: AtRule) => {
+    const url = importUrl(atRule.params);
+    if (url && ABSOLUTE_URL.test(url)) externalImports.add(url);
   });
 
   root.walkRules((rule: Rule) => {
@@ -161,8 +198,14 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
     if (decl.important) {
       importantCount++;
     }
+    if (isVendorPrefixed(decl)) {
+      vendorPrefixCount++;
+    }
     if (decl.prop.startsWith('--')) {
       customProperties.add(decl.prop);
+    }
+    for (const url of urlsIn(decl.value)) {
+      if (ABSOLUTE_URL.test(url)) externalUrls.add(url);
     }
   });
 
@@ -174,6 +217,7 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
         selectorCount,
         declarationCount,
         importantCount,
+        vendorPrefixCount,
         customPropertyCount: customProperties.size,
         uniqueClassCount: catalog.classNames.length,
         mediaQueryCount,
@@ -181,6 +225,7 @@ export function analyzeFrameworkCss(rawCss: string, frameworkId = 'framework'): 
         maxSpecificity,
         averageSpecificity,
       },
+      external: { imports: [...externalImports], urls: [...externalUrls] },
       detectedDarkMode: catalog.detectedDarkMode,
       features: catalog.features,
     },

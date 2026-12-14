@@ -1,4 +1,4 @@
-import { FRAMEWORKS, type FrameworkDefinition } from '../data/frameworks.ts';
+import { FRAMEWORKS, PARADIGM_LABELS, type FrameworkDefinition } from '../data/frameworks.ts';
 import { formatBytes, frameworkMetrics } from '../data/metrics.ts';
 
 export interface FrameworkPicker {
@@ -20,7 +20,7 @@ export function gzipBadge(frameworkId: string): HTMLSpanElement {
 }
 
 function searchText(fw: FrameworkDefinition): string {
-  return [fw.name, fw.id, fw.packageName ?? '', fw.paradigmLabel, fw.summary].join(' ').toLowerCase();
+  return [fw.name, fw.id, fw.packageName ?? '', PARADIGM_LABELS[fw.paradigm], fw.summary].join(' ').toLowerCase();
 }
 
 function buildParadigmSelect(): HTMLSelectElement {
@@ -31,7 +31,7 @@ function buildParadigmSelect(): HTMLSelectElement {
   for (const fw of FRAMEWORKS) {
     if (seen.has(fw.paradigm)) continue;
     seen.add(fw.paradigm);
-    select.append(new Option(fw.paradigmLabel, fw.paradigm));
+    select.append(new Option(PARADIGM_LABELS[fw.paradigm], fw.paradigm));
   }
   return select;
 }
@@ -76,7 +76,7 @@ export function createFrameworkPicker(onToggle: (frameworkId: string, selected: 
 
     const option = document.createElement('label');
     option.dataset.shell = 'picker-option';
-    option.append(checkbox, name, badge(fw.paradigmLabel), gzipBadge(fw.id));
+    option.append(checkbox, name, badge(PARADIGM_LABELS[fw.paradigm]), gzipBadge(fw.id));
 
     const description = document.createElement('small');
     description.textContent = fw.summary;

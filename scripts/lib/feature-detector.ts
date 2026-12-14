@@ -18,7 +18,9 @@ export interface FrameworkFeatureMatrix {
   readonly stylesFieldset: boolean;
   readonly stylesKbdMark: boolean;
   readonly stylesBlockquote: boolean;
+  readonly stylesTooltip: boolean;
   readonly stylesRoleButton: boolean;
+  readonly stylesRoleSwitch: boolean;
   readonly stylesAriaBusy: boolean;
   readonly stylesFocusVisible: boolean;
   readonly stylesFormValidation: boolean;
@@ -158,7 +160,12 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     stylesFieldset: tags.has('fieldset') || tags.has('legend'),
     stylesKbdMark: tags.has('kbd') || tags.has('mark'),
     stylesBlockquote: tags.has('blockquote'),
+    stylesTooltip:
+      [...attributes].some((a) => a.startsWith('data-tooltip')) ||
+      [...classes].some((c) => /(?:^|-)tooltip(?:-|$)/.test(c)),
     stylesRoleButton: attributes.has('role=button'),
+    // `switch` is the native <input type="checkbox" switch> attribute.
+    stylesRoleSwitch: attributes.has('role=switch') || attributes.has('switch'),
     stylesAriaBusy: attributes.has('aria-busy=true'),
     stylesFocusVisible: pseudos.has(':focus-visible'),
     stylesFormValidation:

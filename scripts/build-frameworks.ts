@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { FRAMEWORKS } from '../src/data/frameworks.ts';
+import { FRAMEWORKS, type FrameworkDefinition } from '../src/data/frameworks.ts';
 import { normalizeCssForSandbox, SANDBOX_DOCUMENT_CSS } from './lib/css-normalizer.ts';
 import {
   analyzeFrameworkCss,
@@ -8,6 +8,7 @@ import {
   type ByteMetrics,
   type FrameworkMetricsEntry,
 } from './lib/metrics-analyzer.ts';
+import { fetchReleaseDate } from './lib/release-date.ts';
 import { validateFrameworks } from './validate-frameworks.ts';
 
 export interface BuildFrameworksOptions {
@@ -17,6 +18,14 @@ export interface BuildFrameworksOptions {
 
 export interface GeneratedMetricsFile {
   readonly frameworks: Readonly<Record<string, FrameworkMetricsEntry>>;
+}
+
+async function readJson<T>(filePath: string): Promise<T | undefined> {
+  try {
+    return JSON.parse(await readFile(filePath, 'utf8')) as T;
+  } catch {
+    return undefined;
+  }
 }
 
 async function writeOrVerifyFile(
@@ -50,6 +59,32 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
     await mkdir(dataDir, { recursive: true });
   }
 
+  const metricsJsonPath = resolve(dataDir, 'generated-metrics.json');
+  const previous = await readJson<GeneratedMetricsFile>(metricsJsonPath);
+  const lockfile = await readJson<{ packages?: Record<string, { resolved?: string }> }>(
+    resolve(rootDir, 'package-lock.json'),
+  );
+  const releaseDates = new Map<string, Promise<string | undefined>>();
+
+  // Release dates need the network, so reuse the committed date until the installed version changes.
+  const releaseDate = (fw: FrameworkDefinition, packageName: string, version: string): Promise<string | undefined> => {
+    const prior = previous?.frameworks[fw.id];
+    if (prior?.version === version && prior.released) {
+      return Promise.resolve(prior.released);
+    }
+    const key = `${packageName}@${version}`;
+    let date = releaseDates.get(key);
+    if (!date) {
+      const resolved = lockfile?.packages?.[`node_modules/${packageName}`]?.resolved;
+      date = fetchReleaseDate(packageName, version, resolved).catch((error: unknown) => {
+        console.warn(`Skipping release date for ${key}: ${error instanceof Error ? error.message : String(error)}`);
+        return undefined;
+      });
+      releaseDates.set(key, date);
+    }
+    return date;
+  };
+
   const frameworksMetrics: Record<string, FrameworkMetricsEntry> = {};
   const allHoistedAtRules: string[] = [];
   const driftedFiles: string[] = [];
@@ -58,6 +93,7 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
     let rawCss = '';
     let jsSizes: ByteMetrics | undefined;
     let version = 'living';
+    let released: string | undefined;
     let license = 'WHATWG';
 
     if (fw.packageName !== null && fw.stylesheetPath !== null) {
@@ -69,6 +105,7 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
         license?: string;
       };
       version = pkgJson.version;
+      released = await releaseDate(fw, fw.packageName, version);
       license = pkgJson.license ?? 'MIT';
       rawCss = await readFile(cssPath, 'utf8');
       if (fw.optionalJsPath) {
@@ -89,6 +126,7 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
     frameworksMetrics[fw.id] = {
       id: fw.id,
       version,
+      ...(released ? { released } : {}),
       license,
       ...metrics,
       ...(jsSizes ? { jsSizes } : {}),
@@ -109,7 +147,6 @@ export async function buildFrameworks(options: BuildFrameworksOptions = {}): Pro
   const generatedPayload: GeneratedMetricsFile = {
     frameworks: frameworksMetrics,
   };
-  const metricsJsonPath = resolve(dataDir, 'generated-metrics.json');
   const metricsJsonContent = `${JSON.stringify(generatedPayload, null, 2)}\n`;
   await writeOrVerifyFile(metricsJsonPath, metricsJsonContent, check, driftedFiles);
 

@@ -77,6 +77,23 @@ describe('detectFrameworkFeatures', () => {
     });
   });
 
+  it('detects tooltip hooks and switch toggles', () => {
+    expect(detectFrameworkFeatures('[data-tooltip]::after { content: attr(data-tooltip); }').features).toMatchObject({
+      stylesTooltip: true,
+      stylesRoleSwitch: false,
+    });
+    expect(
+      detectFrameworkFeatures('.ot-tooltip { position: fixed; } [switch] { appearance: none; }').features,
+    ).toMatchObject({
+      stylesTooltip: true,
+      stylesRoleSwitch: true,
+    });
+    expect(detectFrameworkFeatures('.tooltips-list, [role="switch"] { color: red; }').features).toMatchObject({
+      stylesTooltip: false,
+      stylesRoleSwitch: true,
+    });
+  });
+
   it('detects modern CSS features', () => {
     const { features } = detectFrameworkFeatures(`
       @layer base { :root { --gap: 1rem; } }

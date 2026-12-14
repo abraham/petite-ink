@@ -69,6 +69,7 @@ describe('analyzeFrameworkCss', () => {
       selectorCount: 9,
       declarationCount: 12,
       importantCount: 1,
+      vendorPrefixCount: 0,
       customPropertyCount: 2,
       uniqueClassCount: 1,
       mediaQueryCount: 5,
@@ -81,6 +82,27 @@ describe('analyzeFrameworkCss', () => {
       },
       maxSpecificity: [1, 1, 0],
       averageSpecificity: [0.11, 0.56, 0.44],
+    });
+  });
+
+  it('counts vendor-prefixed properties and values, ignoring custom properties', () => {
+    const { metrics } = analyzeFrameworkCss(`
+      a { -webkit-appearance: none; display: -ms-flexbox; background: -moz-linear-gradient(red, blue); }
+      b { --webkit-like: -webkit-thing; margin-inline: 0; }
+    `);
+    expect(metrics.ast.vendorPrefixCount).toBe(3);
+  });
+
+  it('lists absolute @import and url() references, skipping relative and data URLs', () => {
+    const { metrics } = analyzeFrameworkCss(`
+      @import url("https://fonts.example/css?family=A|B");
+      @import 'local.css';
+      @font-face { font-family: X; src: url(//cdn.example/x.woff2) format('woff2'), url(x.woff); }
+      i { background: url('data:image/svg+xml,%3Csvg%3E'); }
+    `);
+    expect(metrics.external).toEqual({
+      imports: ['https://fonts.example/css?family=A|B'],
+      urls: ['//cdn.example/x.woff2'],
     });
   });
 

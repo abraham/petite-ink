@@ -22,6 +22,17 @@ export async function validateFrameworks(
   const catalogsByFramework = new Map<string, ExtractedSelectorCatalog>();
   const computedMetrics: Record<string, FrameworkMetricsEntry> = {};
 
+  const metricsPath = resolve(rootDir, 'src/data/generated-metrics.json');
+  let existingFrameworks: Record<string, FrameworkMetricsEntry> | undefined;
+  try {
+    const existingParsed = JSON.parse(await readFile(metricsPath, 'utf8')) as {
+      frameworks?: Record<string, FrameworkMetricsEntry>;
+    };
+    existingFrameworks = existingParsed.frameworks ?? {};
+  } catch {
+    existingFrameworks = undefined;
+  }
+
   for (const fw of FRAMEWORKS) {
     let rawCss = '';
     let jsSizes: ByteMetrics | undefined;
@@ -86,9 +97,13 @@ export async function validateFrameworks(
 
     const analysis = analyzeFrameworkCss(rawCss, fw.id);
     catalogsByFramework.set(fw.id, analysis.catalog);
+    // Release dates are fetched by the build, so validation trusts them while the version is unchanged.
+    const prior = existingFrameworks?.[fw.id];
+    const released = prior?.version === version ? prior.released : undefined;
     computedMetrics[fw.id] = {
       id: fw.id,
       version,
+      ...(released ? { released } : {}),
       license,
       ...analysis.metrics,
       ...(jsSizes ? { jsSizes } : {}),
@@ -99,14 +114,9 @@ export async function validateFrameworks(
 
   issues.push(...validateSpecimensAgainstCatalogs(SPECIMENS, FRAMEWORK_MAP, catalogsByFramework));
 
-  const metricsPath = resolve(rootDir, 'src/data/generated-metrics.json');
-  try {
-    const existingRaw = await readFile(metricsPath, 'utf8');
-    const existingParsed = JSON.parse(existingRaw) as {
-      frameworks?: Record<string, FrameworkMetricsEntry>;
-    };
+  if (existingFrameworks) {
     const expectedJson = JSON.stringify({ frameworks: computedMetrics }, null, 2);
-    const actualJson = JSON.stringify({ frameworks: existingParsed.frameworks ?? {} }, null, 2);
+    const actualJson = JSON.stringify({ frameworks: existingFrameworks }, null, 2);
     if (expectedJson !== actualJson) {
       issues.push({
         frameworkId: 'all',
@@ -115,7 +125,7 @@ export async function validateFrameworks(
           'src/data/generated-metrics.json is out of sync with installed packages. Run `node scripts/build-frameworks.ts` to update.',
       });
     }
-  } catch {
+  } else {
     issues.push({
       frameworkId: 'all',
       category: 'metrics-drift',

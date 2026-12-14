@@ -1,5 +1,5 @@
 import { frameworkStylesheetHref } from '../data/framework-assets.ts';
-import { FRAMEWORKS, FRAMEWORK_MAP, type FrameworkDefinition } from '../data/frameworks.ts';
+import { FRAMEWORKS, FRAMEWORK_MAP, PARADIGM_LABELS, type FrameworkDefinition } from '../data/frameworks.ts';
 import {
   COLOR_SCHEME_PREFERENCES,
   canForceScheme,
@@ -38,11 +38,11 @@ function buildHostSelect(): HTMLSelectElement {
   select.name = 'host-framework';
   const groups = new Map<string, HTMLOptGroupElement>();
   for (const fw of FRAMEWORKS) {
-    let group = groups.get(fw.paradigmLabel);
+    let group = groups.get(PARADIGM_LABELS[fw.paradigm]);
     if (!group) {
       group = document.createElement('optgroup');
-      group.label = fw.paradigmLabel;
-      groups.set(fw.paradigmLabel, group);
+      group.label = PARADIGM_LABELS[fw.paradigm];
+      groups.set(PARADIGM_LABELS[fw.paradigm], group);
       select.append(group);
     }
     group.append(new Option(fw.name, fw.id));
