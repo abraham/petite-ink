@@ -48,6 +48,13 @@ section[data-shell] {
   text-align: start;
 }
 
+/* Prevent frameworks like mini.css (`header { height: 3.1875rem; overflow-y: hidden }`) from clipping shell headers */
+header[data-shell] {
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+}
+
 :where([data-shell='site-header']) nav {
   margin-block: 0;
   padding-block: 0;

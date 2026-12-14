@@ -84,6 +84,21 @@ export const cardsSpecimen: SpecimenDefinition = {
   </div>
 </div>`,
     },
+    mini: {
+      note: 'Uses mini.css .card.fluid with .section and .section.dark slots.',
+      requiredClasses: ['card', 'fluid', 'section', 'dark'],
+      html: `<div class="card fluid">
+  <div class="section dark">
+    <h4>mini.css .card</h4>
+  </div>
+  <div class="section">
+    <p>Flexible card surface composed with <code>.card.fluid</code> and <code>.section</code> blocks.</p>
+  </div>
+  <div class="section">
+    <small>Updated 2 hours ago</small>
+  </div>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .notice callout alongside <article>.',
       requiredClasses: ['notice'],

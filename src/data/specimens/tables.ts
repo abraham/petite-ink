@@ -242,5 +242,31 @@ export const tablesSpecimen: SpecimenDefinition = {
   </tbody>
 </table>`,
     },
+    mini: {
+      note: 'Uses mini.css .striped and .hoverable table modifiers.',
+      requiredClasses: ['striped', 'hoverable'],
+      html: `<table class="striped hoverable">
+  <caption>Quarterly Bundle Budget</caption>
+  <thead>
+    <tr>
+      <th scope="col">Layer</th>
+      <th scope="col">Strategy</th>
+      <th scope="col">Gzip</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base Reset</td>
+      <td>Bare Tag Normalization</td>
+      <td>0.8 KB</td>
+    </tr>
+    <tr>
+      <td>Typography</td>
+      <td>Fluid Clamp Scale</td>
+      <td>1.2 KB</td>
+    </tr>
+  </tbody>
+</table>`,
+    },
   },
 };

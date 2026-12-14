@@ -127,5 +127,20 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    mini: {
+      note: 'Uses mini.css <header> bar with .logo, .button links, and .tag badges.',
+      requiredClasses: ['logo', 'button', 'tag'],
+      html: `<div>
+  <header>
+    <a href="#overview" class="logo">Petite Ink</a>
+    <a href="#matrix" class="button">Matrix</a>
+    <a href="#specimens" class="button">Specimens</a>
+  </header>
+  <p>
+    <span class="tag">v3.0</span>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
   },
 };
