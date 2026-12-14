@@ -22,6 +22,8 @@ npm run validate    # check framework data against the installed packages
 
 Framework sizes, versions, and features are generated from `node_modules` into `src/data/generated-metrics.json`. After updating a framework package, run `node scripts/build-frameworks.ts` and commit the result; CI runs it with `--check` to catch drift.
 
+Dependabot checks npm dependencies and GitHub Actions weekly. When an Actions update changes a workflow reference, run `gh actions-lock` and commit the updated lockfile.
+
 ## License
 
 [MIT](LICENSE)
