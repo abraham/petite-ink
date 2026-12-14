@@ -146,6 +146,8 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
 }
 :host > .sandbox-body {
   max-width: 100%;
+  min-height: 0;
+  min-block-size: 0;
   box-sizing: border-box;
 }
 `);
