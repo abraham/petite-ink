@@ -126,6 +126,8 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     } else {
       detectedDarkMode = 'media-query';
     }
+  } else if (attributes.has('data-theme=dark') || attributes.has('data-theme=light')) {
+    detectedDarkMode = 'attribute';
   }
 
   const features: FrameworkFeatureMatrix = {
