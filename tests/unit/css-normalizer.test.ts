@@ -36,6 +36,7 @@ describe('normalizeSelectorList', () => {
       ['[data-theme=dark] input', ':host([data-theme=dark]) input', ':host([data-sandbox-theme="dark"]) input'],
     ],
     ['[data-theme=light]', ['[data-theme=light]', ':host([data-theme=light])', ':host([data-sandbox-theme="light"])']],
+    [':root[data-theme="light"]', [':host([data-theme="light"])', ':host([data-sandbox-theme="light"])']],
     [
       ':where([data-theme="dark"])',
       [':where([data-theme="dark"])', ':host([data-theme="dark"])', ':host([data-sandbox-theme="dark"])'],
@@ -50,7 +51,9 @@ describe('normalizeSelectorList', () => {
   });
 
   it('drops :has() qualifiers that are invalid inside :host()', () => {
-    expect(normalizeSelectorList(':root:not(:has(meta[name=color-scheme])).-dark-theme')).toBe(':host(.-dark-theme)');
+    expect(normalizeSelectorList(':root:not(:has(meta[name=color-scheme])).-dark-theme')).toBe(
+      ':host(.-dark-theme),:host([data-sandbox-theme="dark"])',
+    );
   });
 });
 

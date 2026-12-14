@@ -191,6 +191,31 @@ export const CLASSLESS_FRAMEWORKS: readonly FrameworkDefinition[] = [
     hostAdapter: {},
   },
   {
+    id: 'bahunya',
+    name: 'Bahunya',
+    packageName: 'bahunya',
+    stylesheetPath: 'dist/bahunya.css',
+    homepageUrl: 'https://kimeiga.github.io/bahunya/',
+    repoUrl: 'https://github.com/Kimeiga/bahunya',
+    summary:
+      'Dark-first classless CSS framework with a fixed top navbar, fluid clamp() headings, and light-theme opt-in.',
+    paradigm: 'classless',
+    paradigmLabel: 'Pure Classless',
+    selectorStrategy: '100% bare HTML tags + [data-theme="light"] root override (0 classes)',
+    layoutApproach: 'centered-column',
+    layoutSummary: 'Centers body at max-width: 46rem with a fixed top navbar for top-level <nav> or header > <nav>.',
+    darkMode: 'attribute',
+    darkModeSummary: 'Dark by default (:root color-scheme: dark), with opt-in [data-theme="light"] attribute.',
+    optionalJsNote: '0 B',
+    allowedClasses: [],
+    hostAdapter: {
+      themeHtmlAttributes: {
+        light: { 'data-theme': 'light' },
+        dark: {},
+      },
+    },
+  },
+  {
     id: 'pico-classless',
     name: 'Pico Classless',
     packageName: '@picocss/pico',

@@ -5,6 +5,11 @@ describe('detectFrameworkFeatures', () => {
   describe('dark mode strategy', () => {
     it.each([
       ['no dark rules', 'body { color: #111; }', 'none'],
+      [
+        'attribute-only theme toggle',
+        ':root { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }',
+        'attribute',
+      ],
       ['prefers-color-scheme only', '@media (prefers-color-scheme: dark) { :root { --bg: #000; } }', 'media-query'],
       [
         'media query plus [data-theme]',

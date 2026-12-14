@@ -47,7 +47,7 @@ function extractThemeMatch(text: string): { prefix: string; rest: string } | nul
   if (direct?.[1]) {
     return { prefix: direct[1], rest: text.slice(direct[1].length) };
   }
-  const wrapped = /^:(?:where|is)\(([^,)]+)\)(.*)$/.exec(text);
+  const wrapped = /^:(?:where|is|host)\(([^,)]+)\)(.*)$/.exec(text);
   if (wrapped?.[1]) {
     const inner = wrapped[1].trim();
     const innerMatch = THEME_PREFIX_RE.exec(inner);
