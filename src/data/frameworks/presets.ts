@@ -9,7 +9,7 @@ export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
     id: 'classless-showdown',
     label: 'Pure Classless Showdown',
     description: 'Zero-class frameworks that style bare HTML5 tags directly.',
-    frameworkIds: ['modern', 'water', 'simple', 'sakura', 'mvp', 'newcss', 'holiday', 'awsm', 'pico-classless'],
+    frameworkIds: ['modern', 'water', 'simple', 'sakura', 'mvp', 'newcss', 'holiday', 'awsm', 'marx', 'pico-classless'],
   },
   {
     id: 'semantic-weights',

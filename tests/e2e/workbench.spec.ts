@@ -25,8 +25,8 @@ test.describe('comparison tray', () => {
     const preset = page.getByRole('button', { name: 'Pure Classless Showdown' });
     await preset.click();
     await expect(preset).toHaveAttribute('aria-pressed', 'true');
-    await expect(page).toHaveURL(/compare=modern,water,simple,sakura,mvp,newcss,holiday,awsm,pico-classless/);
-    await expect(cells(page)).toHaveCount(9);
+    await expect(page).toHaveURL(/compare=modern,water,simple,sakura,mvp,newcss,holiday,awsm,marx,pico-classless/);
+    await expect(cells(page)).toHaveCount(10);
   });
 });
 

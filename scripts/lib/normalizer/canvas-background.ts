@@ -3,7 +3,7 @@ import postcss, { type AtRule, type Container, type Declaration, type Root, type
 /** Declared before every framework layer so a framework's own root background always wins. */
 export const CANVAS_LAYER = 'petite-canvas';
 
-const BODY_SELECTOR = /^(:host(?:\(.*\))?)\s*>\s*\.sandbox-body$/;
+const BODY_SELECTOR = /^(?:(:host(?:\(.*\))?)\s*>\s*\.sandbox-body|:(?:where|is)\(\.sandbox-body\))$/;
 const BACKGROUND_PROPERTY = /^background(-|$)/i;
 
 function wrapInAncestors(rule: Rule, node: Rule): Container {
@@ -26,7 +26,7 @@ export function propagateBodyBackground(root: Root): void {
     if (rule.parent?.type === 'atrule' && /keyframes$/i.test((rule.parent as AtRule).name)) return;
     const hosts = rule.selectors.flatMap((selector) => {
       const match = BODY_SELECTOR.exec(selector.trim());
-      return match?.[1] ? [match[1]] : [];
+      return match ? [match[1] ?? ':host'] : [];
     });
     if (hosts.length === 0) return;
     const backgrounds = rule.nodes.filter(
