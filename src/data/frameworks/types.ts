@@ -1,7 +1,7 @@
 export type FrameworkParadigm = 'baseline' | 'classless' | 'semantic-light' | 'micro-utility';
 
 export type DarkModeStrategy =
-  'none' | 'attribute' | 'media-query' | 'media-and-attribute' | 'media-and-class' | 'light-dark-fn';
+  'none' | 'attribute' | 'color-scheme' | 'media-query' | 'media-and-attribute' | 'media-and-class' | 'light-dark-fn';
 
 export type LayoutApproach = 'none' | 'centered-column' | 'css-grid-column' | 'semantic-grid' | 'flex-12-col';
 
