@@ -20,6 +20,7 @@ export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
       'awsm',
       'marx',
       'bahunya',
+      'tacit',
       'pico-classless',
     ],
   },

@@ -27,8 +27,9 @@ body[data-workbench-wide='true'] > footer {
   box-sizing: border-box;
 }
 
-/* Prevent frameworks like awsm.css (`body header, body article { max-width: 40rem }`) from squeezing nested shell blocks */
-body[data-workbench-wide='true'] :is(header, article)[data-shell] {
+/* Prevent frameworks like awsm.css (`body header, body article { max-width: 40rem }`) and Tacit (`section { width: 56.25rem }`) from squeezing nested shell blocks */
+body[data-workbench-wide='true'] :is(header, article, section)[data-shell] {
+  width: auto;
   max-width: none;
   max-inline-size: none;
 }
