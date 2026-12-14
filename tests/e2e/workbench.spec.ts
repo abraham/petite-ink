@@ -11,11 +11,11 @@ test.describe('comparison tray', () => {
 
     await page.getByText('Add or remove frameworks').click();
     await page.getByRole('checkbox', { name: /^Sakura/ }).check();
-    await expect(page).toHaveURL(/compare=water,pico,oat,chota,sakura/);
+    await expect(page).toHaveURL(/compare=modern,pico,oat,chota,sakura/);
     await expect(cells(page)).toHaveCount(5);
     await expect(page.locator('#specimen-buttons petite-sandbox[framework="sakura"]')).toBeAttached();
 
-    await page.getByRole('button', { name: 'Remove Water.css' }).click();
+    await page.getByRole('button', { name: 'Remove modern.css' }).click();
     await expect(page).toHaveURL(/compare=pico,oat,chota,sakura/);
     await expect(cells(page)).toHaveCount(4);
   });
@@ -25,8 +25,8 @@ test.describe('comparison tray', () => {
     const preset = page.getByRole('button', { name: 'Pure Classless Showdown' });
     await preset.click();
     await expect(preset).toHaveAttribute('aria-pressed', 'true');
-    await expect(page).toHaveURL(/compare=water,simple,sakura,mvp,newcss,holiday,pico-classless/);
-    await expect(cells(page)).toHaveCount(7);
+    await expect(page).toHaveURL(/compare=modern,water,simple,sakura,mvp,newcss,holiday,pico-classless/);
+    await expect(cells(page)).toHaveCount(8);
   });
 });
 
@@ -109,6 +109,7 @@ test.describe('specimen workbench', () => {
     await page.goto('/components?compare=water,pico&mode=idiomatic');
     await page.getByRole('group', { name: 'Rendering' }).getByRole('button', { name: 'iframe' }).click();
     await page.getByRole('group', { name: 'Specimen color scheme' }).getByRole('button', { name: 'Dark' }).click();
+    await page.locator('#specimen-typography').scrollIntoViewIfNeeded();
     await waitForSandboxes(page, '#specimen-typography');
 
     const frames = await page.locator('#specimen-typography petite-sandbox').evaluateAll((sandboxes) =>

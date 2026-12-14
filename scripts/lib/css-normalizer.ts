@@ -1,12 +1,7 @@
 import postcss, { type AtRule, type Root, type Rule } from 'postcss';
 import { propagateBodyBackground } from './normalizer/canvas-background.ts';
 import { flattenRootNestedRules } from './normalizer/nesting-flattener.ts';
-import {
-  isHostOnlyRule,
-  rewriteRemUnits,
-  SANDBOX_DOCUMENT_CSS,
-  SANDBOX_REM_DECLARATION,
-} from './normalizer/rem-units.ts';
+import { rewriteRemUnits, SANDBOX_DOCUMENT_CSS, SANDBOX_REM_DECLARATION } from './normalizer/rem-units.ts';
 import { normalizeSelectorList, scopeSelectorWithHostAttr } from './normalizer/selector-normalizer.ts';
 
 export { normalizeSelectorList, SANDBOX_DOCUMENT_CSS };
@@ -14,6 +9,20 @@ export { normalizeSelectorList, SANDBOX_DOCUMENT_CSS };
 export interface NormalizeSandboxResult {
   readonly sandboxCss: string;
   readonly hoistedAtRules: readonly string[];
+}
+
+function isBareHtmlSelector(selector: string): boolean {
+  const s = selector.trim().toLowerCase();
+  return s === 'html' || s === ':where(html)' || s === ':is(html)';
+}
+
+function isBareHostSelector(selector: string): boolean {
+  const s = selector.trim().toLowerCase();
+  return s === ':host' || s === ':where(:host)' || s === ':is(:host)';
+}
+
+function hasHostSelector(rule: Rule): boolean {
+  return rule.selectors.some((selector) => /^:host(\(.*\))?$/.test(selector.trim()));
 }
 
 export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework'): NormalizeSandboxResult {
@@ -41,6 +50,22 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
     }
   });
 
+  // When a stylesheet defines standalone document `html` styles AND a separate embedded-component
+  // `:host` fallback, drop the bare `:host` rule so the document's `html` surface wins in sandboxes.
+  let hasDocumentHtmlRule = false;
+  root.walkRules((rule: Rule) => {
+    if (rule.selectors.some(isBareHtmlSelector)) {
+      hasDocumentHtmlRule = true;
+    }
+  });
+  if (hasDocumentHtmlRule) {
+    root.walkRules((rule: Rule) => {
+      if (rule.selectors.length > 0 && rule.selectors.every(isBareHostSelector)) {
+        rule.remove();
+      }
+    });
+  }
+
   // 2. Normalize all rule selectors (:root, html -> :host; body -> :host > .sandbox-body)
   root.walkRules((rule: Rule) => {
     const parentAtRule = rule.parent?.type === 'atrule' ? (rule.parent as AtRule).name.toLowerCase() : '';
@@ -51,12 +76,32 @@ export function normalizeCssForSandbox(rawCss: string, _frameworkId = 'framework
   });
   rewriteRemUnits(root);
 
+  // Reset conditional theme custom properties (e.g. `--_m-scheme` defined only on `[data-theme=...]`)
+  // so a matching framework active on the host page cannot leak its forced theme across the shadow boundary.
+  const hostCustomProps = new Set<string>();
+  const themeOnlyCustomProps = new Set<string>();
+  root.walkRules((rule: Rule) => {
+    const targetsPlainHost = rule.selectors.some((s) => s.trim() === ':host');
+    const targetsThemeHost = rule.selectors.some((s) => /:host\(\[data-sandbox-theme=/.test(s));
+    if (!targetsPlainHost && !targetsThemeHost) return;
+    rule.each((node) => {
+      if (node.type !== 'decl' || !node.prop.startsWith('--')) return;
+      if (targetsPlainHost) hostCustomProps.add(node.prop);
+      if (targetsThemeHost) themeOnlyCustomProps.add(node.prop);
+    });
+  });
+  const leakedThemeProps = [...themeOnlyCustomProps].filter((prop) => !hostCustomProps.has(prop));
+  if (leakedThemeProps.length > 0) {
+    const decls = leakedThemeProps.map((prop) => `  ${prop}: initial;`).join('\n');
+    root.prepend(postcss.parse(`@layer petite-isolation {\n  :host {\n${decls}\n  }\n}`).nodes);
+  }
+
   // A root `color-scheme: light dark` follows the OS preference, which the sandbox theme stands in for.
   let followsPreferredScheme = false;
   root.walkDecls('color-scheme', (decl) => {
     if (
       decl.parent?.type === 'rule' &&
-      isHostOnlyRule(decl.parent as Rule) &&
+      hasHostSelector(decl.parent as Rule) &&
       /\blight\b/.test(decl.value) &&
       /\bdark\b/.test(decl.value)
     ) {
