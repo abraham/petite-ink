@@ -10,6 +10,7 @@ describe('detectFrameworkFeatures', () => {
         ':root { color-scheme: dark; } :root[data-theme="light"] { color-scheme: light; }',
         'attribute',
       ],
+      ['native color-scheme: light dark', 'html { color-scheme: light dark; }', 'color-scheme'],
       ['prefers-color-scheme only', '@media (prefers-color-scheme: dark) { :root { --bg: #000; } }', 'media-query'],
       [
         'media query plus [data-theme]',

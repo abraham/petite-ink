@@ -26,9 +26,9 @@ test.describe('comparison tray', () => {
     await preset.click();
     await expect(preset).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(
-      /compare=modern,water,simple,sakura,mvp,newcss,holiday,awsm,marx,bahunya,tacit,almond,concrete,pico-classless/,
+      /compare=modern,water,simple,sakura,mvp,newcss,holiday,awsm,marx,bahunya,tacit,almond,concrete,bedrocss,pico-classless/,
     );
-    await expect(cells(page)).toHaveCount(14);
+    await expect(cells(page)).toHaveCount(15);
   });
 });
 

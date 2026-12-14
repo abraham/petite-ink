@@ -18,6 +18,7 @@ export interface MatrixGroup {
 const DARK_MODE_LABELS: Readonly<Record<DarkModeStrategy, string>> = {
   none: 'None',
   attribute: 'attribute',
+  'color-scheme': 'color-scheme: light dark',
   'media-query': 'prefers-color-scheme',
   'media-and-attribute': 'prefers-color-scheme + attribute',
   'media-and-class': 'prefers-color-scheme + class',

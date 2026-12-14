@@ -8,7 +8,7 @@ export const COLOR_SCHEME_PREFERENCES: readonly ColorSchemePreference[] = ['syst
 /** Whether the framework's unmodified stylesheet can be forced into `scheme` regardless of the OS setting. */
 export function canForceScheme(fw: FrameworkDefinition, scheme: ForcedScheme): boolean {
   // Baselines set no colors, so the color-scheme property alone switches UA colors.
-  if (fw.paradigm === 'baseline' || fw.darkMode === 'light-dark-fn') {
+  if (fw.paradigm === 'baseline' || fw.darkMode === 'light-dark-fn' || fw.darkMode === 'color-scheme') {
     return true;
   }
   if (fw.darkMode === 'none') {

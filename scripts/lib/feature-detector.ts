@@ -43,6 +43,7 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
   let hasPrefersColorSchemeDark = false;
   let hasPrefersReducedMotion = false;
   let hasLightDarkFn = false;
+  let hasColorSchemeLightDark = false;
   let hasFluidTypography = false;
   let hasSystemFontStack = false;
   let hasCustomProperties = false;
@@ -92,6 +93,9 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
       if (val.includes('light-dark(')) {
         hasLightDarkFn = true;
       }
+      if (prop === 'color-scheme' && /\blight\b/.test(val) && /\bdark\b/.test(val)) {
+        hasColorSchemeLightDark = true;
+      }
       if (
         (prop === 'font-size' || prop.startsWith('--')) &&
         (val.includes('clamp(') || /\b\d+(\.\d+)?vw\b/i.test(val))
@@ -128,6 +132,8 @@ export function detectFrameworkFeatures(rawCss: string): ExtractedSelectorCatalo
     }
   } else if (attributes.has('data-theme=dark') || attributes.has('data-theme=light')) {
     detectedDarkMode = 'attribute';
+  } else if (hasColorSchemeLightDark) {
+    detectedDarkMode = 'color-scheme';
   }
 
   const features: FrameworkFeatureMatrix = {

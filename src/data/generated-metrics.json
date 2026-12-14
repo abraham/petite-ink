@@ -915,6 +915,67 @@
         "rtlSupport": false
       }
     },
+    "bedrocss": {
+      "id": "bedrocss",
+      "version": "1.0.1",
+      "license": "MIT",
+      "sizes": {
+        "rawBytes": 2039,
+        "minifiedBytes": 1969,
+        "gzipBytes": 878,
+        "brotliBytes": 683
+      },
+      "ast": {
+        "ruleCount": 26,
+        "selectorCount": 55,
+        "declarationCount": 52,
+        "importantCount": 6,
+        "customPropertyCount": 0,
+        "uniqueClassCount": 6,
+        "mediaQueryCount": 1,
+        "mediaQueryBreakdown": {
+          "breakpoints": 0,
+          "colorScheme": 0,
+          "reducedMotion": 1,
+          "print": 0,
+          "other": 0
+        },
+        "maxSpecificity": [
+          0,
+          1,
+          0
+        ],
+        "averageSpecificity": [
+          0,
+          0.16,
+          0.73
+        ]
+      },
+      "detectedDarkMode": "color-scheme",
+      "features": {
+        "darkModeSupport": true,
+        "fluidTypography": true,
+        "systemFontStack": true,
+        "cssCustomProperties": false,
+        "cssLayers": false,
+        "cssNesting": false,
+        "stylesDialog": false,
+        "stylesPopover": false,
+        "stylesDetailsSummary": true,
+        "stylesProgress": true,
+        "stylesMeter": true,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": false,
+        "stylesBlockquote": true,
+        "stylesRoleButton": false,
+        "stylesAriaBusy": false,
+        "stylesFocusVisible": false,
+        "stylesFormValidation": false,
+        "prefersReducedMotion": true,
+        "rtlSupport": true
+      }
+    },
     "pico-classless": {
       "id": "pico-classless",
       "version": "2.1.1",
