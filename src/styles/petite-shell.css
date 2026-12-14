@@ -27,6 +27,12 @@ body[data-workbench-wide='true'] > footer {
   box-sizing: border-box;
 }
 
+/* Prevent frameworks like awsm.css (`body header, body article { max-width: 40rem }`) from squeezing nested shell blocks */
+body[data-workbench-wide='true'] :is(header, article)[data-shell] {
+  max-width: none;
+  max-inline-size: none;
+}
+
 /* Prevent frameworks like Simple.css from hiding header/footer in print or narrow modes */
 :where([data-shell='site-header']),
 :where([data-shell='workbench-main']),
