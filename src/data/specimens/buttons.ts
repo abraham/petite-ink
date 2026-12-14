@@ -94,6 +94,29 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    nimble: {
+      note: 'Uses Nimble .secondary, .outline, .nc-button, .nc-join, and [aria-busy="true"].',
+      requiredClasses: ['secondary', 'outline', 'nc-button', 'nc-join'],
+      requiredAttributes: ['aria-busy=true'],
+      html: `<div>
+  <p>
+    <button type="button">Primary</button>
+    <button type="button" class="secondary">Secondary</button>
+    <button type="button" class="outline">Outline</button>
+    <button type="button" class="secondary outline">Secondary Outline</button>
+    <button type="button" disabled>Disabled</button>
+  </p>
+  <p>
+    <a href="#action" class="nc-button outline">Anchor .nc-button</a>
+    <button type="button" aria-busy="true">Processing</button>
+  </p>
+  <div class="nc-join" role="group" aria-label="Text alignment">
+    <button type="button">Left</button>
+    <button type="button" class="outline">Center</button>
+    <button type="button" class="outline">Right</button>
+  </div>
+</div>`,
+    },
     chota: {
       note: 'Uses Chota .button with .primary, .secondary, .dark, .error, .success, and .outline.',
       requiredClasses: ['button', 'primary', 'secondary', 'error', 'outline', 'clear'],

@@ -672,6 +672,54 @@
         "rtlSupport": true
       }
     },
+    "nimble": {
+      "id": "nimble",
+      "version": "0.25.0",
+      "license": "MIT",
+      "sizes": {
+        "rawBytes": 38838,
+        "minifiedBytes": 31907,
+        "gzipBytes": 5629,
+        "brotliBytes": 4972
+      },
+      "ast": {
+        "ruleCount": 202,
+        "selectorCount": 242,
+        "declarationCount": 560,
+        "importantCount": 6,
+        "customPropertyCount": 34,
+        "uniqueClassCount": 15,
+        "mediaQueryCount": 4,
+        "maxSpecificity": [
+          0,
+          6,
+          0
+        ]
+      },
+      "detectedDarkMode": "light-dark-fn",
+      "features": {
+        "darkModeSupport": true,
+        "fluidTypography": false,
+        "systemFontStack": true,
+        "cssCustomProperties": true,
+        "cssLayers": true,
+        "cssNesting": false,
+        "stylesDialog": true,
+        "stylesDetailsSummary": true,
+        "stylesProgress": true,
+        "stylesMeter": true,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": true,
+        "stylesBlockquote": true,
+        "stylesRoleButton": false,
+        "stylesAriaBusy": true,
+        "stylesFocusVisible": true,
+        "stylesFormValidation": true,
+        "prefersReducedMotion": true,
+        "rtlSupport": true
+      }
+    },
     "chota": {
       "id": "chota",
       "version": "0.9.2",
