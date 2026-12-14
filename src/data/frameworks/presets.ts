@@ -15,7 +15,7 @@ export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
     id: 'semantic-weights',
     label: 'Semantic + Light Component',
     description: 'Semantic-first frameworks with light attribute/class enhancements.',
-    frameworkIds: ['pico', 'blades', 'oat', 'missing', 'chota'],
+    frameworkIds: ['pico', 'blades', 'oat', 'missing', 'nimble', 'chota'],
   },
   {
     id: 'featherweights',

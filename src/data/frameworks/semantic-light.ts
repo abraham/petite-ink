@@ -94,4 +94,31 @@ export const SEMANTIC_LIGHT_FRAMEWORKS: readonly FrameworkDefinition[] = [
       },
     },
   },
+  {
+    id: 'nimble',
+    name: 'Nimble.css',
+    packageName: '@leftium/nimble.css',
+    stylesheetPath: 'dist/nimble.css',
+    homepageUrl: 'https://leftium.github.io/nimble.css/',
+    repoUrl: 'https://github.com/Leftium/nimble.css',
+    summary:
+      'Minimal cascade-layered CSS library combining Open Props surface tokens with Pico-inspired semantic defaults and opt-in layout/button helpers.',
+    paradigm: 'semantic-light',
+    paradigmLabel: 'Semantic + Light Classes',
+    selectorStrategy:
+      'Semantic HTML in @layer nimble.* + opt-in helpers (.nc-button, .nc-join, .secondary, .outline, .grid, .bleed-*, .no-nimble)',
+    layoutApproach: 'css-grid-column',
+    layoutSummary:
+      '3-column CSS Grid on body (60ch centered column) with .fluid, .container, .bleed-full/.bleed-wide/.bleed-edge, and auto-fit .grid.',
+    darkMode: 'light-dark-fn',
+    darkModeSummary:
+      'Native CSS light-dark() oklch surface tokens following prefers-color-scheme, with [data-theme="dark" | "light"] overrides.',
+    optionalJsNote: '0 B (pure CSS)',
+    hostAdapter: {
+      themeHtmlAttributes: {
+        light: { 'data-theme': 'light' },
+        dark: { 'data-theme': 'dark' },
+      },
+    },
+  },
 ];

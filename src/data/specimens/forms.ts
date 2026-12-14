@@ -153,6 +153,37 @@ export const formsSpecimen: SpecimenDefinition = {
   </fieldset>
 </form>`,
     },
+    nimble: {
+      note: 'Uses Nimble .grid for side-by-side fields, [role="switch"], and [aria-invalid].',
+      requiredClasses: ['grid'],
+      requiredAttributes: ['role=switch', 'aria-invalid=true', 'aria-invalid=false'],
+      html: `<form onsubmit="return false">
+  <fieldset>
+    <legend>Account Preferences</legend>
+    <div class="grid">
+      <label>
+        Full Name
+        <input type="text" value="Ada Lovelace" aria-invalid="false" />
+      </label>
+      <label>
+        Role
+        <select>
+          <option>Systems Architect</option>
+          <option>Design Engineer</option>
+        </select>
+      </label>
+    </div>
+    <label>
+      Invalid Handle
+      <input type="text" value="@ada!" aria-invalid="true" />
+    </label>
+    <p>
+      <label><input type="checkbox" checked /> Enable telemetry</label>
+      <label><input type="checkbox" role="switch" checked /> Dark appearance</label>
+    </p>
+  </fieldset>
+</form>`,
+    },
     pure: {
       note: 'Uses Pure.css .pure-form, .pure-form-stacked, .pure-checkbox, and .pure-button-primary.',
       requiredClasses: ['pure-form', 'pure-form-stacked', 'pure-checkbox', 'pure-button', 'pure-button-primary'],
