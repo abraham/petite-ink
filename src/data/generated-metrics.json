@@ -96,6 +96,54 @@
         "rtlSupport": false
       }
     },
+    "modern": {
+      "id": "modern",
+      "version": "0.1.1",
+      "license": "MIT",
+      "sizes": {
+        "rawBytes": 58446,
+        "minifiedBytes": 45451,
+        "gzipBytes": 9296,
+        "brotliBytes": 8257
+      },
+      "ast": {
+        "ruleCount": 371,
+        "selectorCount": 376,
+        "declarationCount": 976,
+        "importantCount": 0,
+        "customPropertyCount": 76,
+        "uniqueClassCount": 0,
+        "mediaQueryCount": 8,
+        "maxSpecificity": [
+          0,
+          2,
+          0
+        ]
+      },
+      "detectedDarkMode": "light-dark-fn",
+      "features": {
+        "darkModeSupport": true,
+        "fluidTypography": true,
+        "systemFontStack": true,
+        "cssCustomProperties": true,
+        "cssLayers": true,
+        "cssNesting": true,
+        "stylesDialog": true,
+        "stylesDetailsSummary": true,
+        "stylesProgress": true,
+        "stylesMeter": true,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": true,
+        "stylesBlockquote": true,
+        "stylesRoleButton": true,
+        "stylesAriaBusy": true,
+        "stylesFocusVisible": true,
+        "stylesFormValidation": true,
+        "prefersReducedMotion": true,
+        "rtlSupport": true
+      }
+    },
     "water": {
       "id": "water",
       "version": "2.1.1",

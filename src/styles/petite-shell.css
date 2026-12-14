@@ -335,7 +335,12 @@ li[data-shell='picker-item'] {
 }
 
 /* 5. Side-by-Side Isolated Component Specimen Grid */
+:where([data-shell='specimen-list']:not([hidden])) {
+  display: block;
+}
+
 :where([data-shell='specimen-card']) {
+  display: block;
   margin-block: 1.75rem;
   padding: 1rem;
   border: 1px solid color-mix(in srgb, currentColor 18%, transparent);

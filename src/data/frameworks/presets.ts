@@ -1,15 +1,15 @@
 import type { ComparisonPreset } from './types.ts';
 
-export const DEFAULT_COMPARISON_IDS: readonly string[] = ['water', 'pico', 'oat', 'chota'];
+export const DEFAULT_COMPARISON_IDS: readonly string[] = ['modern', 'pico', 'oat', 'chota'];
 
-export const DEFAULT_HOST_FRAMEWORK_ID = 'pico';
+export const DEFAULT_HOST_FRAMEWORK_ID = 'modern';
 
 export const COMPARISON_PRESETS: readonly ComparisonPreset[] = [
   {
     id: 'classless-showdown',
     label: 'Pure Classless Showdown',
     description: 'Zero-class frameworks that style bare HTML5 tags directly.',
-    frameworkIds: ['water', 'simple', 'sakura', 'mvp', 'newcss', 'holiday', 'pico-classless'],
+    frameworkIds: ['modern', 'water', 'simple', 'sakura', 'mvp', 'newcss', 'holiday', 'pico-classless'],
   },
   {
     id: 'semantic-weights',

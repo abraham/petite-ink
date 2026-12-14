@@ -22,6 +22,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@abraham/modern.css": "^0.1.1",
     "@exampledev/new.css": "^1.1.3",
     "@knadh/oat": "^1.0.1",
     "@picocss/pico": "^2.1.1",

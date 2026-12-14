@@ -82,6 +82,7 @@ export function mountSpecimenMatrix(mount: HTMLElement, store: ComparisonStore):
 
   const cards = SPECIMENS.map(createSpecimenCard);
   const cardList = document.createElement('div');
+  cardList.dataset.shell = 'specimen-list';
   cardList.append(...cards.map((card) => card.element));
 
   function renderAll(): void {

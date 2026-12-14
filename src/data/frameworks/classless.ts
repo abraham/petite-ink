@@ -2,6 +2,33 @@ import type { FrameworkDefinition } from './types.ts';
 
 export const CLASSLESS_FRAMEWORKS: readonly FrameworkDefinition[] = [
   {
+    id: 'modern',
+    name: 'modern.css',
+    packageName: '@abraham/modern.css',
+    stylesheetPath: 'dist/modern.css',
+    homepageUrl: 'https://modern.ink/',
+    repoUrl: 'https://github.com/abraham/modern.css',
+    summary:
+      'Modern classless CSS framework in zero-specificity @layer rules with light-dark() tokens, adaptive layouts, and float labels.',
+    paradigm: 'classless',
+    paradigmLabel: 'Pure Classless',
+    selectorStrategy: '100% bare HTML tags + ARIA/data attributes (0 classes, zero-specificity :where() in @layer)',
+    layoutApproach: 'css-grid-column',
+    layoutSummary:
+      'Centered 100ch column by default; auto-upgrades to sticky top bar and 3-column CSS Grid with body > nav or aside.',
+    darkMode: 'light-dark-fn',
+    darkModeSummary:
+      'Native CSS light-dark() oklch tokens following prefers-color-scheme, with [data-theme="dark" | "light"] overrides.',
+    optionalJsNote: '0 B (pure CSS)',
+    allowedClasses: [],
+    hostAdapter: {
+      themeHtmlAttributes: {
+        light: { 'data-theme': 'light' },
+        dark: { 'data-theme': 'dark' },
+      },
+    },
+  },
+  {
     id: 'water',
     name: 'Water.css',
     packageName: 'water.css',

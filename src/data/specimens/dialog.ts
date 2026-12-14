@@ -6,7 +6,7 @@ export const dialogSpecimen: SpecimenDefinition = {
   category: 'Interactive',
   description:
     'An open <dialog> with a header, body, and actions. Some frameworks render it as a full-screen modal overlay.',
-  sandboxMinHeight: '22rem',
+  sandboxMinHeight: '420px',
   semanticHtml: `<div>
   <p>Page content behind the dialog.</p>
   <dialog open>

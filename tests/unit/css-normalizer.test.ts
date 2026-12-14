@@ -12,6 +12,8 @@ describe('normalizeSelectorList', () => {
     ['html body p', ':host .sandbox-body p'],
     ['body::before', ':host > .sandbox-body::before'],
     [':where(:root), :where(:host)', ':host'],
+    [':where(:root, :host)', ':host'],
+    [':where(:root, :host, [data-theme])', ':host,:where([data-theme])'],
   ])('maps %s to %s', (input, expected) => {
     expect(normalizeSelectorList(input)).toBe(expected);
   });
@@ -34,6 +36,10 @@ describe('normalizeSelectorList', () => {
       ['[data-theme=dark] input', ':host([data-theme=dark]) input', ':host([data-sandbox-theme="dark"]) input'],
     ],
     ['[data-theme=light]', ['[data-theme=light]', ':host([data-theme=light])', ':host([data-sandbox-theme="light"])']],
+    [
+      ':where([data-theme="dark"])',
+      [':where([data-theme="dark"])', ':host([data-theme="dark"])', ':host([data-sandbox-theme="dark"])'],
+    ],
     [
       '.holiday-css-dark nav',
       ['.holiday-css-dark nav', ':host(.holiday-css-dark) nav', ':host([data-sandbox-theme="dark"]) nav'],
@@ -58,8 +64,25 @@ describe('normalizeCssForSandbox', () => {
   it('forces the sandbox color-scheme only when the root opts into both schemes', () => {
     const forced = ':host([data-sandbox-theme="dark"]) { color-scheme: dark; }';
     expect(compact(normalizeCssForSandbox(':root { color-scheme: light dark; }').sandboxCss)).toContain(forced);
+    expect(
+      compact(
+        normalizeCssForSandbox(':where(:root, :host, [data-theme]) { color-scheme: var(--scheme, light dark); }')
+          .sandboxCss,
+      ),
+    ).toContain(forced);
     expect(compact(normalizeCssForSandbox('body { color: #333; }').sandboxCss)).not.toContain(forced);
     expect(compact(normalizeCssForSandbox('.card { color-scheme: light dark; }').sandboxCss)).not.toContain(forced);
+  });
+
+  it('drops bare :host fallback rules when document html styles exist and isolates theme-only custom properties', () => {
+    const css = compact(
+      normalizeCssForSandbox(
+        ':where([data-theme="dark"]) { --scheme: dark; } :where(html) { background-color: var(--surface); } :where(:host) { background-color: transparent; }',
+      ).sandboxCss,
+    );
+    expect(css).toContain('@layer petite-isolation { :host { --scheme: initial; } }');
+    expect(css).toContain(':host { background-color: var(--surface); }');
+    expect(css).not.toContain('background-color: transparent');
   });
 
   it('removes @charset and hoists @property and @font-face', () => {

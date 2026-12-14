@@ -4,6 +4,60 @@ import { transformSingleSelector } from './segment-transform.ts';
 const NEEDS_SELECTOR_NORMALIZATION =
   /(^|[\s>+~(,:])(html|body|:root|:host|\.(holiday-css-dark|holiday-css-light|-dark-theme|-no-dark-theme))($|[\s>+~),:.[#])|\[data-theme\b/i;
 
+const ROOT_TOKENS = new Set([':root', ':host', 'html']);
+
+/**
+ * Splits top-level `:where(:root, :host, [data-theme])` / `:is(...)` wrappers so `:host`
+ * sits at top level (valid in Shadow DOM) while keeping `:where(...)` on remaining branches.
+ */
+function expandRootWrapperSelector(sel: Selector): Selector[] {
+  if (sel.nodes.length !== 1) return [sel];
+  const node = sel.nodes[0];
+  if (node?.type !== 'pseudo' || (node.value !== ':where' && node.value !== ':is') || node.nodes.length <= 1) {
+    return [sel];
+  }
+
+  let hasRootBranch = false;
+  const remaining: string[] = [];
+  for (const branch of node.nodes) {
+    const trimmed = branch.toString().trim();
+    if (ROOT_TOKENS.has(trimmed.toLowerCase())) {
+      hasRootBranch = true;
+    } else if (trimmed) {
+      remaining.push(trimmed);
+    }
+  }
+  if (!hasRootBranch) return [sel];
+
+  const expanded: Selector[] = [selectorParser().astSync(':host').nodes[0]!];
+  if (remaining.length > 0) {
+    const wrappedSel = selectorParser().astSync(`${node.value}(${remaining.join(', ')})`).nodes[0];
+    if (wrappedSel) {
+      expanded.push(wrappedSel);
+    }
+  }
+  return expanded;
+}
+
+const THEME_PREFIX_RE =
+  /^(\[data-theme=["']?(dark|light)["']?\]|\.(holiday-css-dark|holiday-css-light|dark|-dark-theme|-no-dark-theme))(?=$|[\s>+~:])/;
+
+function extractThemeMatch(text: string): { prefix: string; rest: string } | null {
+  const direct = THEME_PREFIX_RE.exec(text);
+  if (direct?.[1]) {
+    return { prefix: direct[1], rest: text.slice(direct[1].length) };
+  }
+  const wrapped = /^:(?:where|is)\(([^,)]+)\)(.*)$/.exec(text);
+  if (wrapped?.[1]) {
+    const inner = wrapped[1].trim();
+    const innerMatch = THEME_PREFIX_RE.exec(inner);
+    if (innerMatch?.[1] && innerMatch[1].length === inner.length) {
+      return { prefix: innerMatch[1], rest: wrapped[2] ?? '' };
+    }
+  }
+  return null;
+}
+
 export function normalizeSelectorList(selectorText: string): string {
   if (!NEEDS_SELECTOR_NORMALIZATION.test(selectorText)) {
     return selectorText;
@@ -12,38 +66,36 @@ export function normalizeSelectorList(selectorText: string): string {
     const seen = new Set<string>();
     const nextSelectors: Selector[] = [];
 
-    for (const sel of root.nodes) {
-      const transformed = transformSingleSelector(sel);
-      const rawText = transformed.toString().trim();
-      const text = rawText.replace(
-        /:host\(:not\(\[data-theme=["']?dark["']?\]\)\)/g,
-        ':host(:not([data-theme=dark]):not([data-sandbox-theme="dark"]))',
-      );
-      if (text && !seen.has(text)) {
-        seen.add(text);
-        const parsedNode = text === rawText ? transformed : selectorParser().astSync(text).nodes[0];
-        if (parsedNode) {
-          nextSelectors.push(parsedNode);
-        }
-      }
-
-      const themeMatch =
-        /^(\[data-theme=["']?(dark|light)["']?\]|\.(holiday-css-dark|holiday-css-light|dark|-dark-theme|-no-dark-theme))(?=$|[\s>+~:])/.exec(
-          text,
+    for (const originalSel of root.nodes) {
+      for (const sel of expandRootWrapperSelector(originalSel)) {
+        const transformed = transformSingleSelector(sel);
+        const rawText = transformed.toString().trim();
+        const text = rawText.replace(
+          /:host\(:not\(\[data-theme=["']?dark["']?\]\)\)/g,
+          ':host(:not([data-theme=dark]):not([data-sandbox-theme="dark"]))',
         );
-      if (themeMatch?.[1]) {
-        const prefix = themeMatch[1];
-        const rest = text.slice(prefix.length);
-        const isDark = prefix.includes('dark') && !prefix.includes('no-dark');
-        const sandboxAttr = isDark ? '[data-sandbox-theme="dark"]' : '[data-sandbox-theme="light"]';
+        if (text && !seen.has(text)) {
+          seen.add(text);
+          const parsedNode = text === rawText ? transformed : selectorParser().astSync(text).nodes[0];
+          if (parsedNode) {
+            nextSelectors.push(parsedNode);
+          }
+        }
 
-        for (const variantPrefix of [`:host(${prefix})`, `:host(${sandboxAttr})`]) {
-          const hostVariantText = `${variantPrefix}${rest}`;
-          if (!seen.has(hostVariantText)) {
-            seen.add(hostVariantText);
-            const parsedHostVariant = selectorParser().astSync(hostVariantText);
-            if (parsedHostVariant.nodes[0]) {
-              nextSelectors.push(parsedHostVariant.nodes[0]);
+        const themeMatch = extractThemeMatch(text);
+        if (themeMatch) {
+          const { prefix, rest } = themeMatch;
+          const isDark = prefix.includes('dark') && !prefix.includes('no-dark');
+          const sandboxAttr = isDark ? '[data-sandbox-theme="dark"]' : '[data-sandbox-theme="light"]';
+
+          for (const variantPrefix of [`:host(${prefix})`, `:host(${sandboxAttr})`]) {
+            const hostVariantText = `${variantPrefix}${rest}`;
+            if (!seen.has(hostVariantText)) {
+              seen.add(hostVariantText);
+              const parsedHostVariant = selectorParser().astSync(hostVariantText);
+              if (parsedHostVariant.nodes[0]) {
+                nextSelectors.push(parsedHostVariant.nodes[0]);
+              }
             }
           }
         }
