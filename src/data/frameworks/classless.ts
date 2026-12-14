@@ -236,6 +236,27 @@ export const CLASSLESS_FRAMEWORKS: readonly FrameworkDefinition[] = [
     hostAdapter: {},
   },
   {
+    id: 'almond',
+    name: 'Almond.CSS',
+    packageName: 'almond.css',
+    stylesheetPath: 'dist/almond.css',
+    homepageUrl: 'https://alvaromontoro.github.io/almond.css/demo/',
+    repoUrl: 'https://github.com/alvaromontoro/almond.css',
+    summary:
+      'Classless CSS collection powered by HSL custom properties, styled dialogs, and automatic link-protocol icons.',
+    paradigm: 'classless',
+    paradigmLabel: 'Pure Classless',
+    selectorStrategy: '100% bare HTML tags + link/ARIA attribute hooks (0 classes)',
+    layoutApproach: 'centered-column',
+    layoutSummary: 'Centers body at max-width: 920px (>=1024px) and 1080px (>=1200px) with 1rem padding.',
+    darkMode: 'none',
+    darkModeSummary:
+      'Light-only by default; customizable via :root HSL custom properties (--primaryH/S/L, --secondary-bg).',
+    optionalJsNote: '0 B',
+    allowedClasses: [],
+    hostAdapter: {},
+  },
+  {
     id: 'pico-classless',
     name: 'Pico Classless',
     packageName: '@picocss/pico',
