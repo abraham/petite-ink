@@ -166,6 +166,26 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </p>
 </div>`,
     },
+    spectre: {
+      note: 'Uses Spectre.css .btn variants (.btn-primary, .btn-success, .btn-error, .btn-link), .loading, and .btn-group.',
+      requiredClasses: ['btn', 'btn-primary', 'btn-success', 'btn-error', 'btn-link', 'loading', 'btn-group'],
+      html: `<div>
+  <p>
+    <button type="button" class="btn btn-primary">Primary</button>
+    <button type="button" class="btn">Default</button>
+    <button type="button" class="btn btn-success">Success</button>
+    <button type="button" class="btn btn-error">Error</button>
+    <button type="button" class="btn btn-link">Link</button>
+    <button type="button" class="btn" disabled>Disabled</button>
+    <button type="button" class="btn btn-primary loading">Loading</button>
+  </p>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary">Left</button>
+    <button type="button" class="btn">Center</button>
+    <button type="button" class="btn">Right</button>
+  </div>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
       requiredClasses: ['button'],

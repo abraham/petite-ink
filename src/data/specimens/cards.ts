@@ -70,6 +70,20 @@ export const cardsSpecimen: SpecimenDefinition = {
   </footer>
 </div>`,
     },
+    spectre: {
+      note: 'Uses Spectre.css .card (.card-header, .card-body, .card-footer) and .toast callout.',
+      requiredClasses: ['card', 'card-header', 'card-body', 'card-footer', 'toast', 'toast-primary'],
+      html: `<div>
+  <div class="card">
+    <div class="card-header"><strong>Spectre.css .card</strong></div>
+    <div class="card-body">Structured card surface using Spectre's <code>.card-*</code> slots.</div>
+    <div class="card-footer"><small>Updated 2 hours ago</small></div>
+  </div>
+  <div class="toast toast-primary">
+    <strong>Note:</strong> Contextual callout via <code>.toast.toast-primary</code>.
+  </div>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .notice callout alongside <article>.',
       requiredClasses: ['notice'],

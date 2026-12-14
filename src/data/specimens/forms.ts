@@ -228,5 +228,38 @@ export const formsSpecimen: SpecimenDefinition = {
   <button type="submit" class="button-primary">Save</button>
 </form>`,
     },
+    spectre: {
+      note: 'Uses Spectre.css .form-group, .form-label, .form-input, .form-select, .form-switch, and .btn-primary.',
+      requiredClasses: [
+        'form-group',
+        'form-label',
+        'form-input',
+        'form-select',
+        'form-switch',
+        'form-icon',
+        'btn',
+        'btn-primary',
+      ],
+      html: `<form onsubmit="return false">
+  <div class="form-group">
+    <label class="form-label" for="spec-spectre-name">Full Name</label>
+    <input class="form-input" id="spec-spectre-name" type="text" placeholder="Ada Lovelace" />
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="spec-spectre-role">Role</label>
+    <select class="form-select" id="spec-spectre-role">
+      <option>Systems Architect</option>
+      <option>Design Engineer</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-switch">
+      <input type="checkbox" checked />
+      <i class="form-icon"></i> Enable telemetry
+    </label>
+  </div>
+  <button type="submit" class="btn btn-primary">Save</button>
+</form>`,
+    },
   },
 };

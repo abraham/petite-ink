@@ -98,5 +98,34 @@ export const navigationStatusSpecimen: SpecimenDefinition = {
   </div>
 </div>`,
     },
+    spectre: {
+      note: 'Uses Spectre.css .navbar, .navbar-section, .navbar-brand, and .label badges.',
+      requiredClasses: [
+        'navbar',
+        'navbar-section',
+        'navbar-brand',
+        'btn',
+        'btn-link',
+        'label',
+        'label-primary',
+        'label-success',
+      ],
+      html: `<div>
+  <header class="navbar">
+    <section class="navbar-section">
+      <a href="#overview" class="navbar-brand">Petite Ink</a>
+      <a href="#matrix" class="btn btn-link">Matrix</a>
+      <a href="#specimens" class="btn btn-link">Specimens</a>
+    </section>
+    <section class="navbar-section">
+      <span class="label label-primary">Flexbox</span>
+      <span class="label label-success">Stable</span>
+    </section>
+  </header>
+  <p>
+    <label>Build Progress <progress value="72" max="100">72%</progress></label>
+  </p>
+</div>`,
+    },
   },
 };

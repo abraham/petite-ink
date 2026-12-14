@@ -81,4 +81,29 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
     optionalJsNote: '0 B',
     hostAdapter: {},
   },
+  {
+    id: 'spectre',
+    name: 'Spectre.css',
+    packageName: 'spectre.css',
+    stylesheetPath: 'dist/spectre.css',
+    homepageUrl: 'https://picturepan2.github.io/spectre/',
+    repoUrl: 'https://github.com/picturepan2/spectre',
+    summary:
+      'Lightweight Flexbox CSS framework with rich component classes (.btn, .card, .form-*, .table, .navbar, .toast).',
+    paradigm: 'micro-utility',
+    paradigmLabel: 'Micro Utility / Component',
+    selectorStrategy:
+      'Normalized base typography + explicit component classes (.btn, .form-input, .table, .card, .navbar, .columns)',
+    layoutApproach: 'flex-12-col',
+    layoutSummary: '12-column responsive Flexbox grid (.container, .columns, .column, .col-1..12).',
+    darkMode: 'none',
+    darkModeSummary: 'Light-only hardcoded palette (#5755d9 primary, #3b4351 text).',
+    optionalJsNote: '0 B',
+    hostAdapter: {
+      shellElementClasses: {
+        button: ['btn'],
+        table: ['table', 'table-striped'],
+      },
+    },
+  },
 ];
