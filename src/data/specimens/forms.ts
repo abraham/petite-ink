@@ -204,5 +204,29 @@ export const formsSpecimen: SpecimenDefinition = {
   </fieldset>
 </form>`,
     },
+    skeleton: {
+      note: 'Uses Skeleton .row / .six.columns grid, .u-full-width inputs, .label-body, and .button-primary.',
+      requiredClasses: ['row', 'six', 'columns', 'u-full-width', 'label-body', 'button-primary'],
+      html: `<form onsubmit="return false">
+  <div class="row">
+    <div class="six columns">
+      <label for="skel-name">Full Name</label>
+      <input class="u-full-width" id="skel-name" type="text" placeholder="Ada Lovelace" />
+    </div>
+    <div class="six columns">
+      <label for="skel-role">Role</label>
+      <select class="u-full-width" id="skel-role">
+        <option>Systems Architect</option>
+        <option>Design Engineer</option>
+      </select>
+    </div>
+  </div>
+  <label>
+    <input type="checkbox" checked />
+    <span class="label-body">Enable telemetry</span>
+  </label>
+  <button type="submit" class="button-primary">Save</button>
+</form>`,
+    },
   },
 };

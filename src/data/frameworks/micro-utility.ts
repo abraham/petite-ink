@@ -61,4 +61,24 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
       },
     },
   },
+  {
+    id: 'skeleton',
+    name: 'Skeleton',
+    packageName: 'skeleton-css',
+    stylesheetPath: 'css/skeleton.css',
+    homepageUrl: 'http://getskeleton.com/',
+    repoUrl: 'https://github.com/dhg/Skeleton',
+    summary:
+      'Classic responsive CSS boilerplate with a 12-column float grid, 62.5% rem scale, and clean form/button defaults.',
+    paradigm: 'micro-utility',
+    paradigmLabel: 'Micro Utility / Component',
+    selectorStrategy:
+      'Bare tag typography/buttons/forms + 12-column grid (.row, .six.columns) and .button-primary / .u-full-width',
+    layoutApproach: 'flex-12-col',
+    layoutSummary: '12-column percentage float grid (.container at 960px, .row, .one..twelve.columns, .offset-by-*).',
+    darkMode: 'none',
+    darkModeSummary: 'Light-only hardcoded palette (#222 text, #33c3f0 primary buttons).',
+    optionalJsNote: '0 B',
+    hostAdapter: {},
+  },
 ];

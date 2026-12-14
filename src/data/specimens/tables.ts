@@ -190,5 +190,31 @@ export const tablesSpecimen: SpecimenDefinition = {
   </tbody>
 </table>`,
     },
+    skeleton: {
+      note: 'Uses Skeleton .u-full-width on <table>.',
+      requiredClasses: ['u-full-width'],
+      html: `<table class="u-full-width">
+  <caption>Quarterly Bundle Budget</caption>
+  <thead>
+    <tr>
+      <th scope="col">Layer</th>
+      <th scope="col">Strategy</th>
+      <th scope="col">Gzip</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base Reset</td>
+      <td>Bare Tag Normalization</td>
+      <td>0.8 KB</td>
+    </tr>
+    <tr>
+      <td>Typography</td>
+      <td>Fluid Clamp Scale</td>
+      <td>1.2 KB</td>
+    </tr>
+  </tbody>
+</table>`,
+    },
   },
 };

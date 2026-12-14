@@ -1536,6 +1536,67 @@
         "prefersReducedMotion": false,
         "rtlSupport": false
       }
+    },
+    "skeleton": {
+      "id": "skeleton",
+      "version": "2.0.4",
+      "license": "MIT",
+      "sizes": {
+        "rawBytes": 11452,
+        "minifiedBytes": 5767,
+        "gzipBytes": 1610,
+        "brotliBytes": 1354
+      },
+      "ast": {
+        "ruleCount": 84,
+        "selectorCount": 179,
+        "declarationCount": 168,
+        "importantCount": 0,
+        "customPropertyCount": 0,
+        "uniqueClassCount": 41,
+        "mediaQueryCount": 8,
+        "mediaQueryBreakdown": {
+          "breakpoints": 8,
+          "colorScheme": 0,
+          "reducedMotion": 0,
+          "print": 0,
+          "other": 0
+        },
+        "maxSpecificity": [
+          0,
+          3,
+          1
+        ],
+        "averageSpecificity": [
+          0,
+          1.14,
+          0.66
+        ]
+      },
+      "detectedDarkMode": "none",
+      "features": {
+        "darkModeSupport": false,
+        "fluidTypography": false,
+        "systemFontStack": false,
+        "cssCustomProperties": false,
+        "cssLayers": false,
+        "cssNesting": false,
+        "stylesDialog": false,
+        "stylesPopover": false,
+        "stylesDetailsSummary": false,
+        "stylesProgress": false,
+        "stylesMeter": false,
+        "stylesTable": true,
+        "stylesFieldset": true,
+        "stylesKbdMark": false,
+        "stylesBlockquote": true,
+        "stylesRoleButton": false,
+        "stylesAriaBusy": false,
+        "stylesFocusVisible": false,
+        "stylesFormValidation": false,
+        "prefersReducedMotion": false,
+        "rtlSupport": false
+      }
     }
   }
 }
