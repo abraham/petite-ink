@@ -186,6 +186,25 @@ export const buttonsSpecimen: SpecimenDefinition = {
   </div>
 </div>`,
     },
+    mini: {
+      note: 'Uses mini.css .primary, .secondary, .tertiary, .inverse, .button, and .button-group classes.',
+      requiredClasses: ['primary', 'secondary', 'tertiary', 'inverse', 'button', 'button-group'],
+      html: `<div>
+  <p>
+    <button type="button" class="primary">Primary</button>
+    <button type="button" class="secondary">Secondary</button>
+    <button type="button" class="tertiary">Tertiary</button>
+    <button type="button" class="inverse">Inverse</button>
+    <button type="button" disabled>Disabled</button>
+    <a href="#action" class="button">Anchor .button</a>
+  </p>
+  <div class="button-group">
+    <button type="button" class="primary">Left</button>
+    <button type="button">Center</button>
+    <button type="button">Right</button>
+  </div>
+</div>`,
+    },
     simple: {
       note: 'Uses Simple.css .button class on anchor link alongside native <button>.',
       requiredClasses: ['button'],

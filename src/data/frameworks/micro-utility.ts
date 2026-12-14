@@ -106,4 +106,24 @@ export const MICRO_UTILITY_FRAMEWORKS: readonly FrameworkDefinition[] = [
       },
     },
   },
+  {
+    id: 'mini',
+    name: 'mini.css',
+    packageName: 'mini.css',
+    stylesheetPath: 'dist/mini-default.css',
+    homepageUrl: 'https://minicss.org/',
+    repoUrl: 'https://github.com/Chalarangelo/mini.css',
+    summary:
+      'Minimal, responsive, custom-property-driven CSS framework with Flexbox grid, cards, drawers, and flavors.',
+    paradigm: 'micro-utility',
+    paradigmLabel: 'Micro Utility / Component',
+    selectorStrategy:
+      'Styled HTML tags + concise classes (.primary, .secondary, .card, .button-group, .striped, .row/.col-*)',
+    layoutApproach: 'flex-12-col',
+    layoutSummary: '12-column Flexbox grid (.container, .row, .col-sm/md/lg-1..12) with responsive spacing utilities.',
+    darkMode: 'none',
+    darkModeSummary: 'Ships separate flavor builds (mini-dark.css, mini-nord.css) rather than prefers-color-scheme.',
+    optionalJsNote: '0 B',
+    hostAdapter: {},
+  },
 ];
