@@ -52,7 +52,7 @@
     "water.css": "^2.1.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.6",
     "lightningcss": "^1.33.0",
     "postcss": "^8.5.32",
